@@ -1,12 +1,14 @@
-# AIP-C01 · Service Selection Mental Models
+# AIP-C01 Prep
 
-An interactive study page for the **AWS Certified Generative AI Developer – Professional (AIP-C01)** exam: how to pick the right AWS service from the words in a scenario.
+Study tools for the **AWS Certified Generative AI Developer – Professional (AIP-C01)** exam.
 
-- 19 layers (model access, RAG, vector stores, agents, orchestration, compute, API, security, cost, evaluation, …), each with a decision ladder and a "scenario words → service → why → trap" table
-- Exam-phrase decoder, confusable pairs and a scenario drill
-- Search, ✓ memorised / ⚑ revise marks (saved in your browser), read-time estimates
-- Works on phones: open in Safari → Share → Add to Home Screen
+**Live site:** https://sharad-hub.github.io/AIP-C01-PREP/
 
-Live page: https://sharad-hub.github.io/aip-c01-mental-models/
+| Page | What it is |
+|---|---|
+| [Service Selection Mental Models](https://sharad-hub.github.io/AIP-C01-PREP/mental-models.html) | 19 layers with decision ladders and "scenario words → service → why → trap" tables, exam-phrase decoder, confusable pairs, scenario drill. ✓ memorised / ⚑ revise marks, read times, search. |
+| [Practice Questions](https://sharad-hub.github.io/AIP-C01-PREP/practice.html) | Three original 75-question sets in the exam style, with explanations, practice and timed mock modes, and links to AWS documentation. |
 
-Personal study notes written in original wording; not affiliated with AWS.
+Everything runs in the browser; progress is saved in `localStorage` on each device. Mobile friendly — on iPhone use Safari → Share → Add to Home Screen.
+
+Personal study material written in original wording. Not affiliated with or endorsed by AWS.

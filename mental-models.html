@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AIP Mental Models">
+<meta name="theme-color" content="#4f46e5">
+<title>AIP-C01 · Service Selection Mental Models</title>
+<style>
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--acc:#4f46e5;--ok:#047857;--bad:#b91c1c;--hl:#fef08a}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#312e81,#4f46e5 55%,#0ea5e9);color:#fff;padding:22px 24px 18px}
+header h1{margin:0 0 4px;font-size:1.55rem}
+header p{margin:0;opacity:.92;max-width:980px}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input{flex:1 1 320px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px}
+.bar .count{color:var(--muted);font-size:.9em;min-width:120px}
+.bar button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:.88em}
+.bar button:hover{background:#eef2ff}
+nav.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 24px 0}
+nav.chips a{font-size:.82em;text-decoration:none;color:#3730a3;background:#eef2ff;border:1px solid #c7d2fe;border-radius:999px;padding:3px 10px}
+main{max-width:1240px;margin:0 auto;padding:10px 24px 60px}
+section.layer,section.block{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+.lh{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;border-bottom:1px solid var(--line)}
+.lh h2{margin:0;font-size:1.12rem;flex:1}
+.lh .num{background:var(--acc);color:#fff;border-radius:8px;padding:2px 9px;font-weight:700;font-size:.9em}
+.lh .q{color:var(--muted);font-size:.9em}
+.lb{padding:12px 16px 16px}
+section.collapsed .lb{display:none}
+.ladder{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.ladder b.t{display:block;color:#5b21b6;margin-bottom:4px}
+.ladder ol{margin:0;padding-left:22px}
+.ladder li{margin:3px 0}
+.ladder .arrow{color:#7c3aed;font-weight:700}
+.ladder .svc{font-weight:650;color:#1e1b4b}
+table{border-collapse:collapse;width:100%;font-size:.93em}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left}
+th{background:#f1f5f9;font-weight:650}
+td.cue{width:30%}
+td.pick{width:19%;font-weight:650;color:#1e3a8a}
+td.why{width:27%}
+td.avoid{color:#7f1d1d;background:#fff7f7}
+tr.hide{display:none}
+mark{background:var(--hl);padding:0 1px;border-radius:3px}
+.tip{background:#ecfdf5;border-left:4px solid var(--ok);padding:8px 12px;border-radius:6px;margin-top:10px;font-size:.93em}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
+.pair{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.pair h3{margin:0 0 6px;font-size:1rem;color:#312e81}
+.pair .vs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair .vs div{background:#f8fafc;border-radius:8px;padding:6px 8px;font-size:.9em}
+.pair .vs b{display:block;color:#1e3a8a}
+.pair .rule{margin-top:6px;font-size:.88em;color:#065f46}
+.drill{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.card .tag{font-size:.75em;color:#6d28d9;background:#f5f3ff;border-radius:999px;padding:1px 8px}
+.card p{margin:6px 0}
+.card button{border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:8px;padding:5px 10px;cursor:pointer}
+.card .ans{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.card.open .ans{display:block}
+.card .ans b{color:var(--ok)}
+.card .ans .no{color:var(--bad)}
+.phr{columns:2 420px;column-gap:16px}
+.phr div{break-inside:avoid;margin:0 0 8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.phr b{color:#1e3a8a}
+.small{font-size:.86em;color:var(--muted)}
+.bar select{border:1px solid #cbd5e1;border-radius:8px;padding:7px 8px;font-size:.88em;background:#fff}
+.prog{flex-basis:100%;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:.86em;color:var(--muted)}
+.pbar{width:180px;height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#059669)}
+.lh .stat{display:flex;gap:6px;font-size:.8em}
+.lh .stat span{border-radius:999px;padding:1px 8px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.lh .stat .rt{color:#0369a1;border-color:#bae6fd;background:#f0f9ff}
+.lh .stat .mm{color:#047857;border-color:#a7f3d0;background:#ecfdf5}.lh .stat .mm.done{background:#10b981;color:#fff}
+.lh .stat .ff{color:#b45309;border-color:#fde68a;background:#fffbeb}
+.ctl{display:inline-flex;gap:4px;align-items:center;margin-right:6px;vertical-align:middle}
+.ctl label{display:inline-flex;align-items:center;cursor:pointer}
+.ctl input{width:16px;height:16px;accent-color:#059669;cursor:pointer;margin:0}
+.ctl label span{display:none}
+.ctl .flag{border:1px solid #e2e8f0;background:#fff;color:#cbd5e1;border-radius:6px;padding:0 5px;font-size:13px;line-height:18px;cursor:pointer}
+.ctl .flag.on{color:#fff;background:#f59e0b;border-color:#f59e0b}
+th.ctlh,td.ctlc{width:58px;text-align:center;white-space:nowrap}
+td.ctlc .ctl{margin:0}
+tr.memd td{background:#f0fdf4}tr.memd td.avoid{background:#ecfdf5}
+.row.memd:not(tr){background:#f0fdf4;border-color:#a7f3d0}
+tr.flagd td.ctlc{box-shadow:inset 4px 0 0 #f59e0b}.row.flagd:not(tr){box-shadow:inset 4px 0 0 #f59e0b}
+nav.chips a.done{background:#d1fae5;border-color:#6ee7b7;color:#065f46}nav.chips a.done::after{content:" ✓"}
+@media (max-width:760px){.lh{flex-wrap:wrap}.lh .q{flex-basis:100%}}
+
+/* ---------- phone (iPhone) layout ---------- */
+#top{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:#4f46e5;color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
+.mtools{display:none}
+@media (max-width:760px){
+ body{font-size:15.5px;-webkit-text-size-adjust:100%}
+ header{padding:calc(14px + env(safe-area-inset-top)) 16px 12px}
+ header h1{font-size:1.2rem} header p{font-size:.88em}
+ .bar{padding:8px 12px;gap:6px}
+ .bar input{flex:1 1 100%;font-size:16px;padding:10px 12px}          /* 16px stops iOS zooming in on focus */
+ .bar .count{min-width:0;font-size:.82em}
+ .bar select{font-size:16px;flex:1 1 auto;padding:8px}
+ .bar button{display:none}
+ .mtools{display:inline-flex;gap:6px}
+ .mtools button{display:inline-block!important;padding:8px 10px;font-size:.85em}
+ .prog{gap:8px;font-size:.8em}.pbar{width:100%;flex-basis:100%}
+ nav.chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 2px;scrollbar-width:none}
+ nav.chips::-webkit-scrollbar{display:none}
+ nav.chips a{white-space:nowrap;font-size:.8em;padding:5px 11px}
+ main{padding:4px 10px calc(70px + env(safe-area-inset-bottom))}
+ section.layer,section.block{margin:12px 0;border-radius:12px;scroll-margin-top:150px}
+ .lh{flex-wrap:wrap;padding:11px 12px;gap:6px}
+ .lh h2{font-size:1rem;flex:1 1 70%}
+ .lh .stat{flex-basis:100%;order:3}
+ .lh .q{flex-basis:100%;order:4;font-size:.82em}
+ .lb{padding:10px}
+ .ladder{padding:8px 10px}.ladder ol{padding-left:18px}
+ /* tables become cards */
+ table,tbody,tr,td{display:block;width:100%!important}
+ table tr:first-child{display:none}
+ table{border:0}
+ tr.row{position:relative;border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:10px 12px 8px;background:#fff}
+ tr.row td{border:0;padding:3px 0;background:none!important}
+ td.ctlc{position:absolute;top:8px;right:8px;width:auto!important}
+ td.cue{font-weight:600;padding-right:84px!important;color:#0f172a}
+ td.pick::before{content:"✅ Pick: ";color:#047857;font-weight:600}
+ td.why::before{content:"💡 Why: ";font-weight:600;color:#334155}
+ td.avoid::before{content:"⛔ Avoid: ";font-weight:600}
+ td.avoid{color:#991b1b}
+ tr.memd{background:#f0fdf4!important;border-color:#86efac}
+ tr.flagd{box-shadow:inset 4px 0 0 #f59e0b}
+ tr.flagd td.ctlc{box-shadow:none}
+ /* bigger tap targets */
+ .ctl{gap:8px}
+ .ctl input{width:24px;height:24px}
+ .ctl .flag{font-size:16px;line-height:26px;padding:0 8px;border-radius:8px}
+ .phr{columns:1}
+ .phr div{display:block}
+ .pair .vs{grid-template-columns:1fr}
+ .card button.show{padding:9px 14px;font-size:.95em}
+ #top{display:block}
+}
+@media print{#top,.mtools,.ctl,#prog,select{display:none!important}.bar,nav.chips,.card button{display:none}section.collapsed .lb,.card .ans{display:block!important}body{background:#fff}section{break-inside:auto}}
+</style>
+</head>
+<body>
+<header>
+<h1>🧭 AIP-C01 · Service Selection Mental Models</h1>
+<p>How to pick the right AWS service from the words in a scenario. Each layer has a <b>decision ladder</b> (ask the questions in order and stop at the first "yes") and a table of <b>scenario words → service</b>, with the trap to avoid. Search any keyword (e.g. <i>29 seconds</i>, <i>PII</i>, <i>least operational overhead</i>, <i>unlabelled</i>) to filter every table at once.</p>
+</header>
+<div class="bar">
+<input id="q" type="search" placeholder="Search a keyword or service… e.g. 'real-time', 'citations', 'scale to zero', 'Macie'" autocomplete="off">
+<span class="count" id="count"></span>
+<select id="flt" title="Show"><option value="all">Show: all</option><option value="todo">Not memorised yet</option><option value="flag">⚑ Flagged for revision</option><option value="mem">✓ Memorised</option></select>
+<button id="exp">Expand all</button><button id="col">Collapse all</button><button id="rev">Reveal all drill answers</button><button id="rst">Reset marks</button>
+<a href="index.html" style="font-size:.88em">🏠 Home</a> <a href="practice.html" style="font-size:.88em">📝 Practice</a>
+<span class="mtools"><button id="mexp">Open all</button><button id="mcol">Close all</button><button id="mrst">Reset</button></span>
+<div id="prog" class="prog"></div>
+</div>
+<nav class="chips" id="chips"></nav>
+<main id="main"></main>
+<button id="top" aria-label="Back to top">↑</button>
+
+<script>
+/* ------------------------------------------------------------------------------------------------
+   Data: every layer = {id, t (title), q (the question this layer answers), ladder:[[question, service]],
+   rows:[[scenario words, pick, why, avoid/trap]], tip}
+   ------------------------------------------------------------------------------------------------ */
+const LAYERS = [
+{id:"phrases", t:"Exam phrases decoder", q:"What is the question really optimising for?", special:"phrases"},
+
+{id:"model", t:"Model access & invocation", q:"How do I call a foundation model?",
+ ladder:[["Just need a strong general model behind an API, no infrastructure?","Amazon Bedrock (on-demand)"],
+  ["Need the same code to work across many models / easy model swap?","Converse API (ConverseStream for streaming)"],
+  ["Users wait for long answers in a chat UI?","ConverseStream / InvokeModelWithResponseStream"],
+  ["ThrottlingException at peak, need more throughput without commitment?","Cross-Region inference profile (+ retries with backoff)"],
+  ["Steady, high, predictable volume or a custom model that needs guaranteed capacity?","Provisioned Throughput"],
+  ["Thousands of prompts, results not needed now?","Batch inference (≈50% cheaper)"],
+  ["Must run an open-weights / your own fine-tuned model with full control of the container?","SageMaker AI endpoint (JumpStart / LMI)"]],
+ rows:[
+  ["Fully managed, serverless access to FMs from several providers; pay per token","Amazon Bedrock","No infrastructure; one API; data not used to train base models","SageMaker endpoints (you manage instances)"],
+  ["Switch models with minimal code change; unified message format; tool use","Converse API","Same request shape for every model; tools, guardrails, documents built in","InvokeModel (model-specific JSON bodies)"],
+  ["Reduce perceived latency / time-to-first-token in chat","Response streaming (ConverseStream)","Tokens shown as generated","Bigger instance or Provisioned Throughput (doesn't fix TTFT perception)"],
+  ["Spiky traffic, throttling, need higher throughput across Regions; data residency within a geography","Cross-Region inference profile (us./eu./apac. or global.)","Routes to Regions with capacity; geographic profiles keep data in that geography","Requesting a quota increase as the only fix"],
+  ["Estimate cost/size of a prompt before sending","CountTokens API","Token count for a given model, no charge for inference","Guessing from characters"],
+  ["Cheap, fast Amazon model family; multimodal understanding; image/video generation","Amazon Nova (Micro / Lite / Pro / Premier; Canvas, Reel, Sonic)","Micro = text-only, cheapest; Lite/Pro = multimodal; Sonic = speech-to-speech","Using the largest model for a simple classification"],
+  ["Create/modify resources (guardrails, KBs, custom models) vs run inference","bedrock (control plane) vs bedrock-runtime / bedrock-agent-runtime","IAM actions and endpoints differ","Granting runtime permissions for control-plane jobs"],
+  ["Import a model you fine-tuned elsewhere (e.g. Llama, Mistral weights) and serve it serverlessly","Bedrock Custom Model Import","Serverless inference on Bedrock for supported architectures","Running your own EC2 GPU fleet"],
+ ],
+ tip:"Default answer for 'call an FM' is Bedrock + Converse. Move to SageMaker only when the scenario demands control of the model/container/instance, or a model Bedrock doesn't offer."},
+
+{id:"adapt", t:"Adapting the model (prompting → RAG → customisation)", q:"How do I make the model fit my business?",
+ ladder:[["Can a better instruction, examples or format fix it?","Prompt engineering (cheapest, fastest)"],
+  ["Needs company/private or frequently changing facts, with citations?","RAG (Bedrock Knowledge Bases)"],
+  ["Big model is good but too slow/expensive; want similar quality cheaper?","Model distillation (teacher → student)"],
+  ["Need a consistent style/format/task behaviour learned from labelled examples?","Fine-tuning (prompt–completion pairs)"],
+  ["Need deep domain vocabulary from lots of unlabelled text?","Continued pre-training"],
+  ["Nothing above works and you have huge data and budget?","Train from scratch (rarely the exam answer)"]],
+ rows:[
+  ["'Without retraining', 'quickly', 'lowest cost to improve answers'","Prompt engineering (few-shot, role, format, chain-of-thought)","No training data or jobs","Fine-tuning for a formatting problem"],
+  ["Answers must use internal documents that change weekly; cite sources","RAG with Knowledge Bases","Fresh data via sync; citations; no model change","Fine-tuning (stale the moment docs change)"],
+  ["Labelled input/output examples; tone, structure or classification behaviour","Fine-tuning (Bedrock model customization or SageMaker)","Teaches behaviour/style","RAG (doesn't change behaviour, only facts)"],
+  ["Large unlabelled domain corpus (manuals, papers); model doesn't understand the jargon","Continued pre-training","Learns domain language from raw text","Fine-tuning (needs labelled pairs)"],
+  ["Keep near-large-model quality with lower latency and cost","Model distillation","Large model generates training data for a smaller one","Simply switching to a smaller model (quality drop)"],
+  ["Model must refuse to reveal facts it learned / needs RL from human preference","Fine-tune with preference data (RLHF/DPO-style) — usually SageMaker","Behavioural alignment","Guardrails alone if the need is model behaviour (but Guardrails is the usual exam fix for safety)"],
+ ],
+ tip:"Facts change → RAG. Behaviour/format → fine-tune. Language of the domain → continued pre-training. Cost/latency at same quality → distillation."},
+
+{id:"prompt", t:"Prompt layer", q:"How do I manage, reuse and tune prompts?",
+ ladder:[["Prompts shared across teams, need versions and approval?","Bedrock Prompt Management"],
+  ["Want Bedrock to rewrite a prompt to work better on a model?","Prompt optimization"],
+  ["Same long system prompt/context sent every call?","Prompt caching"],
+  ["Output too random / not reproducible?","Lower temperature / top-p; fix the format"]],
+ rows:[
+  ["Version, test and reuse prompt templates with variables; non-developers edit prompts","Bedrock Prompt Management","Versioned prompt resources usable from Converse, Flows and Agents","Hard-coding prompts in Lambda code"],
+  ["Automatically improve a prompt for a target model","Prompt optimization (Bedrock)","Rewrites the prompt for that model","Manual trial-and-error only"],
+  ["Deterministic, factual, repeatable output","temperature ≈ 0, lower top-p/top-k","Less randomness","Raising max tokens"],
+  ["Answer cut off mid-sentence; stopReason = max_tokens","Increase maxTokens (or ask for shorter output)","Generation limit reached","Changing the model"],
+  ["Model must return JSON matching a schema","Structured output via tool use (toolChoice) / JSON schema + validation","Forces the structure","Only saying 'please reply in JSON'"],
+  ["Complex reasoning, multi-step maths","Chain-of-thought / step-by-step prompting; or a reasoning model","Improves reasoning","Higher temperature"],
+  ["Prompt injection risk from user text or retrieved docs","Separate system vs user content, input tagging + Guardrails prompt-attack filter","Defence in depth","Trusting the model to ignore instructions"],
+ ],
+ tip:"Prompt Management = governance of prompts. Prompt caching = cost/latency of repeated prefixes. Don't mix them up."},
+
+{id:"data", t:"Data ingestion & preparation", q:"How do I get data into a usable shape?",
+ ladder:[["Documents/images/audio/video → structured output with one managed service?","Bedrock Data Automation (BDA)"],
+  ["Scanned forms, tables, key-value pairs from PDFs?","Amazon Textract"],
+  ["Audio/calls → text?","Amazon Transcribe (Call Analytics for contact centres)"],
+  ["Entities, sentiment, PII detection, language in text?","Amazon Comprehend (Medical for health text)"],
+  ["ETL, cleaning, data catalog, data quality rules at scale?","AWS Glue (+ DataBrew for no-code)"],
+  ["Find sensitive data sitting in S3 buckets?","Amazon Macie"]],
+ rows:[
+  ["Multimodal content (docs, images, audio, video) → structured insights with a blueprint; minimal code","Bedrock Data Automation","One managed pipeline, custom output schemas, also usable as KB parser","Stitching Textract + Transcribe + Rekognition yourself"],
+  ["Extract tables, forms, checkboxes, handwriting from scanned documents","Amazon Textract (AnalyzeDocument / AnalyzeExpense / AnalyzeID)","Purpose-built OCR + structure","Sending raw scans to an LLM only"],
+  ["Call recordings → transcripts, speaker labels, PII redaction","Amazon Transcribe (Call Analytics)","Speech-to-text with redaction","Comprehend (text only)"],
+  ["Detect/redact PII, sentiment, key phrases, custom classification in text","Amazon Comprehend","Managed NLP APIs","Macie (works on S3 objects, not a text API)"],
+  ["Medical entities (conditions, medications), PHI","Amazon Comprehend Medical","Health-specific NLP","Generic Comprehend"],
+  ["Translate content or user queries","Amazon Translate","Managed translation","Prompting an LLM for every translation at scale (cost)"],
+  ["Image/video labels, faces, unsafe content moderation","Amazon Rekognition","Vision APIs + content moderation","Textract (documents only)"],
+  ["Text-to-speech / chatbot voice","Amazon Polly (TTS); Amazon Lex (bots); Nova Sonic (speech-to-speech)","Managed speech","Transcribe (speech-to-text, opposite direction)"],
+  ["Serverless ETL, crawlers, Data Catalog, data quality checks before embedding","AWS Glue (Glue Data Quality, DataBrew)","Scalable, managed","Custom EC2 scripts"],
+  ["Fine-grained access control on data lake tables/columns","AWS Lake Formation","Column/row-level permissions over the Glue catalog","Bucket policies alone"],
+  ["Move on-prem files/SFTP to S3","AWS DataSync / AWS Transfer Family","Managed transfer","Custom copy scripts"],
+  ["Heavy custom data processing / feature engineering for ML","SageMaker Processing / Data Wrangler / AWS Batch","Managed compute for jobs","Lambda (15-min limit)"],
+  ["Training data is imbalanced, duplicated or noisy (bias, poor fine-tune results)","Clean and balance first: dedupe, filter, re-sample with Glue DataBrew / SageMaker Data Wrangler; check bias with Clarify","Garbage in, garbage out","Training on raw data and fixing afterwards"],
+  ["Durable, cheap store for documents, training sets and logs; retention and immutability","Amazon S3 (lifecycle rules, Intelligent-Tiering, versioning, Object Lock, S3 event notifications)","Data lake foundation","EBS volumes for shared data"],
+  ["Shared file system for training jobs or containers; high-throughput training data","Amazon EFS (shared POSIX) / FSx for Lustre (HPC/ML throughput, linked to S3) / EBS (single-instance block)","Right storage for compute","S3 when a POSIX mount is required"],
+ ],
+ tip:"Text API → Comprehend. Data at rest in S3 → Macie. Document structure → Textract. All modalities in one → BDA."},
+
+{id:"vector", t:"Embeddings & vector stores", q:"Where do the vectors live?",
+ ladder:[["Want lowest-cost, serverless vector storage, latency of hundreds of ms is fine?","Amazon S3 Vectors"],
+  ["Need low-latency, high-QPS search, hybrid (keyword + vector), aggregations?","OpenSearch Serverless / OpenSearch Service"],
+  ["Data already in PostgreSQL; want vectors next to relational data, SQL joins?","Aurora PostgreSQL with pgvector"],
+  ["Relationships between entities matter (multi-hop questions)?","Neptune Analytics (GraphRAG)"],
+  ["Microsecond/ms in-memory vector search, semantic caching?","MemoryDB / ElastiCache (Valkey) vector search"]],
+ rows:[
+  ["Turn text into vectors for semantic search; choose dimensions (256/512/1024) to trade cost vs accuracy","Titan Text Embeddings V2","Normalised vectors, configurable size","Using a text-generation model for embeddings"],
+  ["Multilingual or image+text embeddings","Cohere Embed (multilingual) / multimodal embedding models","Cross-language or image search","English-only embedding model"],
+  ["Cheapest durable store for large vector sets; infrequent queries; native S3 integration","Amazon S3 Vectors","Pay for storage + queries, no cluster","OpenSearch Serverless (always-on minimum OCUs)"],
+  ["Hybrid search, very low latency, high throughput, filtering, full-text","Amazon OpenSearch Serverless (vector engine) / OpenSearch Service","Mature search engine","DynamoDB (no vector similarity search)"],
+  ["Existing Aurora/RDS app; transactional data + embeddings together","Aurora PostgreSQL / RDS + pgvector","One database, SQL + vectors","Adding a separate vector DB just for small data"],
+  ["Connected data: 'which suppliers of parts used in product X had recalls?'","Neptune Analytics + Bedrock KB GraphRAG","Graph traversal + vectors","Plain vector similarity (misses multi-hop links)"],
+  ["Semantic cache of previous answers; in-memory speed","MemoryDB / ElastiCache for Valkey vector search","Microsecond-to-ms lookups","S3 Vectors (not built for this latency)"],
+  ["Embedding model changed","Re-embed the whole corpus and rebuild the index","Vectors from different models/dimensions are not comparable","Mixing old and new embeddings"],
+ ],
+ tip:"Cost → S3 Vectors. Speed/hybrid → OpenSearch. Already Postgres → pgvector. Relationships → Neptune. Cache → MemoryDB/Valkey."},
+
+{id:"rag", t:"Retrieval (RAG) design", q:"How do I retrieve the right context?",
+ ladder:[["Want managed RAG end-to-end (ingest, chunk, embed, store, retrieve, cite)?","Bedrock Knowledge Bases"],
+  ["Answers miss the right chunk because of exact terms (product codes, IDs)?","Hybrid search"],
+  ["Right docs retrieved but ranked badly?","Reranker model"],
+  ["Retrieval must respect department/date/tenant?","Metadata filtering"],
+  ["Questions over tables/warehouse data?","KB structured data store (NL → SQL on Redshift)"],
+  ["Enterprise search over many SaaS connectors with ACLs?","Amazon Kendra (GenAI index) / Amazon Q Business"]],
+ rows:[
+  ["Managed ingestion from S3/web/Confluence/SharePoint/Salesforce; citations; Retrieve or RetrieveAndGenerate","Bedrock Knowledge Bases","No glue code for the RAG pipeline","Building chunk/embed/store with Lambda yourself"],
+  ["Long documents with sections; need precise small chunks but broader context in the answer","Hierarchical chunking (parent/child)","Search on child, return parent","Fixed-size small chunks only"],
+  ["Meaning changes between paragraphs; topic-aware chunks","Semantic chunking","Splits at meaning boundaries","Fixed-size"],
+  ["Pre-chunked files or each file is one record","No chunking","Keep units intact","Default chunking"],
+  ["PDFs with tables, charts, images","Advanced parsing: BDA or a foundation-model parser","Understands layout and visuals","Default text parser"],
+  ["Exact keyword matches + meaning (SKUs, error codes)","Hybrid search (OpenSearch-backed KB)","Keyword + semantic","Increasing numberOfResults only"],
+  ["Improve ordering of retrieved chunks","Rerank model (Amazon Rerank / Cohere Rerank)","Re-scores relevance","More chunks into the prompt (cost, noise)"],
+  ["Restrict by department, year, customer (multi-tenant)","Metadata filters (.metadata.json)","Precision + data separation","Separate KB per small attribute"],
+  ["Complex multi-part question","Query decomposition / reformulation","Splits into sub-queries","One giant search query"],
+  ["'What were Q3 sales by region?' over a data warehouse","KB structured data (Redshift) — NL to SQL","Generates SQL instead of vector search","Vectorising tables"],
+  ["Keep the KB fresh when documents land","S3 event → Lambda → StartIngestionJob (or scheduled sync)","Incremental re-sync","Recreating the KB"],
+  ["Enterprise employee assistant over many apps with existing permissions; no code","Amazon Q Business","Managed connectors + ACL-aware answers","Building a custom RAG app"],
+ ],
+ tip:"Chunking and parsing are fixed per data source; changing them means a new data source and re-sync."},
+
+{id:"orch", t:"Orchestration layer", q:"Who decides the steps?",
+ ladder:[["One or two simple steps (call model, return)?","AWS Lambda"],
+  ["Only document Q&A, no actions?","Knowledge Base alone (no orchestration needed)"],
+  ["Model must decide which tools to call, in what order?","Agent (AgentCore / Strands; Bedrock Agents classic)"],
+  ["Human approval, retries, error handling, long-running, many AWS services?","AWS Step Functions"],
+  ["Fixed business process with an agentic step inside it?","Step Functions + agent"],
+  ["Visual, low-code GenAI pipeline (prompt → KB → condition → output)?","Bedrock Flows"],
+  ["React to events across services, fan out?","Amazon EventBridge"]],
+ rows:[
+  ["Predictable sequence with branches; analysts edit visually; prompt/KB/Lambda nodes","Bedrock Flows","Deterministic GenAI workflow, versioned + aliases","Agents (non-deterministic path)"],
+  ["Wait for manager approval; retries/backoff; parallel branches; run for days","AWS Step Functions (task token for human approval)","Durable state machine with error handling","Lambda chains (15 min, no state)"],
+  ["Open-ended request; the model plans and calls tools","Agent (AgentCore Runtime with Strands/LangGraph; or Bedrock Agents)","Reasoning loop (ReAct)","Flows (path fixed in advance)"],
+  ["Process each S3 upload / DynamoDB change","EventBridge / S3 events / DynamoDB Streams → Lambda","Event-driven","Polling"],
+  ["Many independent requests, smooth bursts, protect the model from throttling","SQS queue + workers","Buffering and retries","Calling the model directly from every request"],
+  ["Different questions to different models or specialist agents","Router: classifier prompt + Flows condition, or a supervisor agent","Right tool per task","One huge prompt for everything"],
+  ["Same model family, automatically pick cheaper vs stronger model per prompt","Bedrock Intelligent Prompt Routing","Cost/quality per request","Writing your own router for this"],
+ ],
+ tip:"Model decides → Agent. You decide → Flows (GenAI) or Step Functions (business workflow). Simple → Lambda."},
+
+{id:"agents", t:"Agents platform", q:"Where does the agent run and what does it need?",
+ ladder:[["Bring an existing LangGraph/Strands/CrewAI agent; need secure, scalable hosting?","AgentCore Runtime"],
+  ["Expose existing APIs/Lambda as tools to many agents?","AgentCore Gateway (MCP)"],
+  ["Remember users across sessions?","AgentCore Memory (long-term strategies)"],
+  ["Agent acts on behalf of a user in Slack/GitHub/Salesforce (OAuth)?","AgentCore Identity"],
+  ["Agent needs to run code or browse websites safely?","AgentCore Code Interpreter / Browser"],
+  ["Need traces, latency and token cost per step?","AgentCore Observability"]],
+ rows:[
+  ["Session isolation, long runs (hours), any framework/model, serverless","AgentCore Runtime","microVM per session, up to 8 h","Lambda (15 min, no session isolation)"],
+  ["Turn OpenAPI/Lambda/Smithy APIs into MCP tools behind one endpoint, with auth","AgentCore Gateway","Tool discovery, semantic tool search","Hand-writing tool wrappers per agent"],
+  ["Short-term conversation per session; long-term facts/preferences/summaries per user","AgentCore Memory (STM events; LTM strategies + namespaces)","Managed extraction and retrieval","Storing chat history in prompts only"],
+  ["Inbound auth (JWT/IAM) and outbound OAuth tokens to third-party apps","AgentCore Identity","Token vault, user-delegated access","Embedding API keys in code"],
+  ["Deterministic rules on which tools/actions an agent may use","AgentCore Policy","Enforced outside the model","Only prompt instructions"],
+  ["Low-code managed agent with Lambda action groups + KB, return of control, aliases (existing users)","Bedrock Agents (classic)","Configured, not coded — closed to new customers from 30 Jul 2026","—"],
+  ["Standard protocol for tools/context across apps and models","Model Context Protocol (MCP)","Interoperable tool servers","Custom per-app integration"],
+  ["Open-source, model-driven agent SDK on AWS","Strands Agents","Few lines: model + tools + prompt","Writing the ReAct loop yourself"],
+  ["Several specialist agents; a coordinator delegates","Multi-agent (supervisor/collaborators; Agent Squad)","Separation of concerns","One agent with 40 tools"],
+  ["Business users build agents/automations with no code","Amazon Quick Suite (Quick Flows / Automate)","Business-user tooling","AgentCore (developer platform)"],
+  ["Describe a REST API so the agent knows which operations and parameters exist","OpenAPI schema (or function details) in an action group / Gateway target","Machine-readable tool contract","Describing the API only in the prompt"],
+  ["Agent needs to run Python to analyse a CSV, or browse a website, safely","AgentCore Code Interpreter / AgentCore Browser","Sandboxed tools, isolated sessions","Running generated code inside your Lambda"],
+ ],
+ tip:"Agent asks for an action the app must run itself (e.g. UI confirmation) → return of control. Sensitive action → require human confirmation."},
+
+{id:"compute", t:"Compute layer", q:"Where does my code / model run?",
+ ladder:[["Short (≤15 min), event-driven, bursty, calls Bedrock?","AWS Lambda"],
+  ["Long-running service, containers, steady traffic, RAG app servers?","ECS on Fargate (EKS if Kubernetes)"],
+  ["Self-hosted model needs GPUs/Inferentia, full control?","EC2 (or SageMaker endpoints)"],
+  ["Self-hosted model inference with managed scaling and MLOps?","SageMaker AI endpoints"],
+  ["Must run on-premises or very close to users/devices?","Outposts / Local Zones / Wavelength"]],
+ rows:[
+  ["Event-driven, unpredictable bursts, short tasks, no servers","AWS Lambda","Pay per use, scales to zero","Long jobs, model hosting (15-min limit)"],
+  ["Containers without managing servers; long-lived APIs; steady load","ECS + Fargate","Serverless containers","Lambda for >15 min work"],
+  ["Kubernetes standard across teams; GPU node groups","Amazon EKS","K8s ecosystem","EKS when the team has no K8s need (overhead)"],
+  ["Simplest way to run a containerised web app/API","AWS App Runner","Minimal config","EKS (overkill)"],
+  ["Real-time, low-latency self-hosted model","SageMaker real-time endpoint","Always-on instances, autoscaling","Serverless inference (cold starts, no GPU)"],
+  ["Intermittent traffic, tolerate cold starts, CPU models","SageMaker Serverless Inference","Scale to zero","Real-time endpoint idling 24/7"],
+  ["Large payloads (up to 1 GB), long processing, queue requests, scale to zero","SageMaker Asynchronous Inference","Queue + S3 output + notifications","Real-time (60 s timeout)"],
+  ["Score a whole dataset offline","SageMaker Batch Transform","No endpoint left running","Real-time endpoint loop"],
+  ["Many models on one endpoint, share GPUs","SageMaker inference components / multi-model endpoints","Better utilisation","One endpoint per model"],
+  ["Cheapest high-throughput inference/training on AWS silicon","Inferentia (Inf2) / Trainium (Trn1/2) + Neuron SDK","Price-performance","Assuming GPUs are always needed"],
+  ["Data must stay on-prem / ultra-low latency to devices or 5G","Outposts / Local Zones / Wavelength","Edge or on-prem AWS","Region-only deployment"],
+ ],
+ tip:"Calling Bedrock doesn't need GPUs: Lambda or Fargate is enough. GPUs/Inferentia matter only when YOU host the model."},
+
+{id:"api", t:"API & front-end layer", q:"How do clients reach my GenAI app?",
+ ladder:[["Simple, cheap, low-latency HTTP API?","API Gateway HTTP API"],
+  ["Need API keys, usage plans, throttling per client, request validation, WAF?","API Gateway REST API"],
+  ["Two-way persistent connection, push tokens to a chat UI?","API Gateway WebSocket API"],
+  ["GraphQL, real-time subscriptions, mobile/offline?","AWS AppSync"],
+  ["Responses take longer than the API Gateway integration timeout?","Lambda response streaming / async pattern / ALB + containers"]],
+ rows:[
+  ["Lowest cost and latency, JWT auth, simple proxy to Lambda","API Gateway HTTP API","Lightweight","REST API when no extra features are needed"],
+  ["Per-customer quotas, API keys, usage plans, caching, request validation","API Gateway REST API","Full feature set","HTTP API (lacks usage plans)"],
+  ["Streaming chat tokens to browser, server push","API Gateway WebSocket API / Lambda response streaming (function URL) / AppSync subscriptions","Persistent or streamed responses","REST request/response waiting for the full answer"],
+  ["Default 29-second integration timeout is hit by long generations","Stream the response, or go async (SQS + poll/notify), or ALB → ECS","Avoid timeouts","Just retrying"],
+  ["GraphQL API, real-time dashboards, offline mobile sync","AWS AppSync","Managed GraphQL + subscriptions","WebSocket API with custom routing"],
+  ["User sign-up/sign-in, JWT tokens, federated login","Amazon Cognito","User pools + identity pools","IAM users for customers"],
+  ["Host a web front end with CI/CD quickly","AWS Amplify","Managed hosting + auth integration","EC2 web servers"],
+  ["Global users, cache static content, edge logic","CloudFront (+ Lambda@Edge / CloudFront Functions)","Edge performance","Single-Region ALB only"],
+  ["Block bots/SQL injection, rate-limit abusive clients","AWS WAF (+ Shield for DDoS)","Layer-7 protection","Guardrails (content, not traffic)"],
+  ["Long-lived connections/inference in containers behind a load balancer","Application Load Balancer + ECS/EC2","No 29 s API limit","API Gateway for very long requests"],
+  ["Multi-Region active/passive failover; route users to the closest healthy Region","Route 53 (latency/failover routing, health checks) / Global Accelerator (static anycast IPs)","Resilience + performance","Single-Region deployment for a DR requirement"],
+ ],
+ tip:"Guardrails protect content; WAF protects traffic; Cognito authenticates users; IAM authorises AWS calls."},
+
+{id:"integ", t:"Integration & enterprise patterns", q:"How do pieces talk to each other?",
+ ladder:[["Decouple producer and consumer, absorb bursts, retry?","Amazon SQS"],
+  ["Fan out one message to many subscribers (email/SMS/Lambda)?","Amazon SNS"],
+  ["Route events by content between services/SaaS, schedules?","Amazon EventBridge"],
+  ["Real-time ordered stream, many consumers, replay?","Amazon Kinesis Data Streams"],
+  ["Change config/feature flags (e.g. model ID) without redeploying?","AWS AppConfig"]],
+ rows:[
+  ["Smooth traffic to Bedrock, avoid throttling, retry failed jobs, DLQ","Amazon SQS (+ DLQ)","Buffer + backpressure","Synchronous fan-in"],
+  ["Notify many endpoints at once","Amazon SNS","Pub/sub fan-out","SQS alone (single consumer group)"],
+  ["Event bus with rules, cross-account, SaaS events, cron schedules","Amazon EventBridge (+ Scheduler, Pipes)","Content-based routing","Hard-coded service-to-service calls"],
+  ["Clickstream/IoT/real-time stream processing with replay","Kinesis Data Streams / Firehose (delivery to S3, OpenSearch)","Ordered shards, retention","SQS (no replay)"],
+  ["Swap model ID, prompt version or feature flag safely at runtime","AWS AppConfig","Validated, gradual config deployment","Redeploying Lambda for every change"],
+  ["Escalate to a human agent from a chatbot; contact centre","Amazon Connect (+ Lex, Q in Connect)","Human handoff with context","Email the conversation"],
+  ["Low-latency hybrid connectivity to on-prem data","AWS Direct Connect (+ VPN backup)","Private, consistent bandwidth","Public internet"],
+  ["Developer coding assistant in IDE","Amazon Q Developer","Code generation, transformation, reviews","Q Business (enterprise knowledge)"],
+ ],
+ tip:"SQS = queue (one consumer per message). SNS = broadcast. EventBridge = smart router. Kinesis = ordered stream with replay."},
+
+{id:"safety", t:"Safety & responsible AI", q:"How do I keep outputs safe and grounded?",
+ ladder:[["Block harmful content, denied topics, PII, prompt attacks — same policy for any model?","Bedrock Guardrails"],
+  ["Text not from a Bedrock model (SageMaker/third-party/user upload)?","ApplyGuardrail API"],
+  ["Detect hallucinations against a source in RAG?","Contextual grounding check"],
+  ["Prove answers follow formal rules/policies (mathematically)?","Automated Reasoning checks"],
+  ["Measure bias in data or model?","SageMaker Clarify / Bedrock model evaluation"],
+  ["Low-confidence outputs need human review?","Amazon A2I (Augmented AI)"]],
+ rows:[
+  ["Hate, insults, sexual, violence, misconduct filters; deny topics like investment advice","Bedrock Guardrails (content filters, denied topics)","Configurable, versioned, model-independent","IAM (controls access, not content)"],
+  ["Mask or block emails, phone numbers, card numbers, custom IDs","Guardrails sensitive-information filters (PII + regex: mask/block)","Inline redaction","Comprehend post-processing everywhere"],
+  ["Block a code name or profanity","Guardrails word filters (custom + managed profanity list)","Exact-match blocking","Denied topics (for meanings, not words)"],
+  ["Users try 'ignore previous instructions'","Guardrails prompt-attack filter + input tagging","Input-only filter","Longer system prompt"],
+  ["Check answer is supported by retrieved source and relevant to the query","Contextual grounding check (grounding + relevance thresholds)","Hallucination control","Lower temperature alone"],
+  ["Verify claims against policy rules with logic (e.g. eligibility rules)","Automated Reasoning checks","Formal verification: valid / invalid / satisfiable","Grounding check (statistical)"],
+  ["Use the same safety policy for a SageMaker or external model","ApplyGuardrail API","Guardrail without calling a Bedrock model","Re-implementing filters"],
+  ["Bias/fairness and explainability reports","SageMaker Clarify (also FM evaluation)","Bias metrics, SHAP explanations","Model Monitor (drift, not bias design)"],
+  ["Human review when confidence is low","Amazon A2I","Human-in-the-loop workflows","Ignoring low-confidence outputs"],
+ ],
+ tip:"Guardrails must be versioned for production; filters apply to input and/or output; prompt attack is input only."},
+
+{id:"security", t:"Security, privacy & governance", q:"Who can do what, and how is data protected?",
+ ladder:[["Who may call which model/KB/agent?","IAM policies (resource ARNs, conditions)"],
+  ["Traffic must not traverse the internet?","VPC interface endpoints (PrivateLink)"],
+  ["Customer-controlled encryption keys / key rotation audit?","AWS KMS customer managed keys"],
+  ["Prevent any account in the org from using certain models/Regions?","SCPs (AWS Organizations)"],
+  ["Who called what API, when?","AWS CloudTrail"],
+  ["Find PII in S3 before ingestion?","Amazon Macie"]],
+ rows:[
+  ["Least privilege: allow only specific model IDs / KBs","IAM identity policies with resource ARNs and conditions","Fine-grained access","AdministratorAccess"],
+  ["Org-wide preventive control: deny certain models or Regions","Service control policies","Guardrail at account level","Per-user IAM edits"],
+  ["Private connectivity from VPC to Bedrock/S3; no internet gateway","VPC interface endpoints (AWS PrivateLink) + endpoint policies","Traffic stays on AWS network","NAT gateway"],
+  ["Encrypt KBs, custom models, logs, S3 with your own keys","AWS KMS customer managed keys","Control, rotation, audit via CloudTrail","AWS-owned keys when the scenario demands control"],
+  ["Store DB passwords / API keys used by tools","AWS Secrets Manager (rotation)","No secrets in code/env vars","Parameter Store plain strings for rotating secrets"],
+  ["Discover PII/sensitive data in S3 buckets","Amazon Macie","Automated discovery","Comprehend (text API)"],
+  ["Audit trail of API calls (who created/changed/invoked)","AWS CloudTrail","Governance and forensics","CloudWatch metrics"],
+  ["Full prompts and responses for audit","Bedrock model invocation logging (S3/CloudWatch Logs)","Content-level record","CloudTrail (no prompt bodies)"],
+  ["Compliance reports (SOC, ISO) for auditors","AWS Artifact","Download AWS compliance docs","Audit Manager (your own evidence)"],
+  ["Continuous evidence collection and compliance status","AWS Audit Manager / AWS Config rules","Assess your resources","Artifact"],
+  ["Find resources shared publicly or cross-account; validate policies","IAM Access Analyzer","External access findings","Manual review"],
+  ["Workforce SSO to console/apps","IAM Identity Center","Central identities","IAM users"],
+  ["Temporary credentials, cross-account roles","AWS STS (AssumeRole)","Short-lived access","Long-lived access keys"],
+  ["Document intended use, risks, evaluation of a model","SageMaker Model Cards (+ Model Registry for versions/approval)","Governance documentation","Wiki pages"],
+  ["Pre-approved, self-service GenAI stacks for teams","AWS Service Catalog / Control Tower","Governed provisioning","Ad-hoc CloudFormation"],
+  ["Encrypt data client-side before sending/storing","AWS Encryption SDK","Envelope encryption in app","Relying only on S3 SSE"],
+  ["Review a GenAI workload against AWS best practices","AWS Well-Architected Tool with the Generative AI Lens","Structured review across the pillars","Ad-hoc checklists"],
+  ["Recommendations on cost, security, limits and fault tolerance across the account","AWS Trusted Advisor","Automated checks","Manual audits"],
+  ["Repeatable, reviewed infrastructure (KBs, guardrails, roles) across accounts","CloudFormation / AWS CDK","Infrastructure as code, drift detection","Console clicks"],
+ ],
+ tip:"Bedrock doesn't use your prompts/outputs to train base models and doesn't share them with model providers. That's a frequent distractor."},
+
+{id:"monitor", t:"Monitoring & observability", q:"How do I see what's happening?",
+ ladder:[["Latency, invocations, throttles, token counts, alarms?","CloudWatch metrics + alarms"],
+  ["The actual prompt and response text?","Model invocation logging"],
+  ["Query logs ad hoc?","CloudWatch Logs Insights"],
+  ["Step-by-step trace across services/agent steps?","X-Ray / OpenTelemetry / AgentCore Observability"],
+  ["Who changed a guardrail?","CloudTrail"],
+  ["Self-hosted model quality drifting?","SageMaker Model Monitor"]],
+ rows:[
+  ["Alarm when InvocationThrottles or latency rises; token usage per model","CloudWatch metrics (AWS/Bedrock) + alarms","Operational health","CloudTrail"],
+  ["Capture input/output text for debugging, audit, evaluation datasets","Bedrock model invocation logging → S3 / CloudWatch Logs","Full payloads","Turning on X-Ray"],
+  ["Search logs: slowest requests, errors by model","CloudWatch Logs Insights","Ad-hoc queries","Exporting to Excel"],
+  ["Which agent step/tool call is slow or failing","AgentCore Observability / X-Ray / ADOT (OpenTelemetry) → CloudWatch GenAI Observability","Distributed traces + spans","Only application logs"],
+  ["Bedrock Agent reasoning, tool calls and KB lookups","Agent trace (enableTrace)","Rationale + invocation inputs","Invocation logs only"],
+  ["Synthetic checks that the chatbot endpoint answers","CloudWatch Synthetics canaries","Proactive testing","Waiting for user complaints"],
+  ["Dashboards across data sources for operators","Amazon Managed Grafana / CloudWatch dashboards","Visualisation","—"],
+  ["Data/model drift for a SageMaker endpoint","SageMaker Model Monitor","Baseline + scheduled checks","Clarify (bias reports)"],
+  ["Track user satisfaction with answers","Thumbs up/down feedback stored (DynamoDB) + custom CloudWatch metrics","Real quality signal","Only latency metrics"],
+  ["Send alarms to the ops team in Slack/Teams; run runbooks automatically","Amazon Q Developer in chat applications (formerly AWS Chatbot) + Systems Manager Automation","ChatOps + automated remediation","Email-only alerts"],
+ ],
+ tip:"CloudWatch = metrics/logs. CloudTrail = who did what (API audit). Invocation logging = what was said."},
+
+{id:"cost", t:"Cost & performance optimisation", q:"How do I make it cheaper or faster?",
+ ladder:[["Same long prefix (system prompt, document) every call?","Prompt caching"],
+  ["Results not needed in real time?","Batch inference"],
+  ["Task is simple?","Smaller model (Nova Micro/Lite) or distillation"],
+  ["Mixed easy/hard prompts in one family?","Intelligent prompt routing"],
+  ["Need guaranteed throughput for steady load / custom model?","Provisioned Throughput"],
+  ["Latency-critical with supported models?","Latency-optimised inference / Priority tier"],
+  ["Repeated identical or similar questions?","Semantic/response cache (ElastiCache/MemoryDB)"]],
+ rows:[
+  ["Repeated long context → lower cost and latency for input tokens","Prompt caching (cache checkpoints)","Cached tokens are cheaper and faster","Provisioned Throughput"],
+  ["Large offline jobs (summarise 100k docs overnight)","Bedrock batch inference","≈50% lower price than on-demand","On-demand loop with retries"],
+  ["Choose the cheapest model that meets quality","Model evaluation → smaller model / distillation","Right-size","Always the biggest model"],
+  ["Cut output cost","Lower maxTokens, ask for concise answers, stop sequences","Fewer output tokens (most expensive)","Only shortening inputs"],
+  ["Predictable high volume or custom model hosting","Provisioned Throughput (model units, commitment terms)","Reserved capacity","On-demand during constant heavy load"],
+  ["Non-urgent workloads at lower price / urgent ones first","Service tiers: Flex (cheaper) vs Priority (faster) vs Standard","Price vs latency per request","One tier for everything"],
+  ["ThrottlingException / quota exceeded","Retries with exponential backoff + jitter, cross-Region inference, quota increase, SQS buffering","Resilience","Bigger Lambda memory"],
+  ["Detect unexpected spend; alert at 80% of budget","AWS Budgets + Cost Anomaly Detection; Cost Explorer by tag","Cost governance","Monthly bill review only"],
+  ["Allocate cost per team/app","Application inference profiles + cost allocation tags","Chargeback","One shared account view"],
+  ["Self-hosted model too big/slow","Quantization/pruning, LMI containers, Inferentia + Neuron, SageMaker Neo","Smaller, faster models","Larger GPU only"],
+  ["SageMaker endpoint traffic varies","Application Auto Scaling (target tracking on invocations)","Pay for what you use","Fixed instance count"],
+ ],
+ tip:"Output tokens cost more than input tokens. Caching helps repeated input; batch helps non-urgent volume; smaller models help everything."},
+
+{id:"trouble", t:"Troubleshooting map", q:"Symptom → likely cause → fix",
+ ladder:[["Error mentions throttling/quota?","Backoff + jitter, cross-Region, quota increase, SQS buffering"],
+  ["AccessDeniedException?","IAM policy, model access, KMS key policy, SCP, VPC endpoint policy"],
+  ["Answer wrong but plausible?","Check retrieval first (chunks), then prompt/model"],
+  ["Answer cut off?","stopReason = max_tokens → raise maxTokens"],
+  ["Slow?","Streaming, smaller model, caching, cross-Region, latency-optimised"]],
+ rows:[
+  ["ThrottlingException / TooManyRequests at peak","Retries with exponential backoff + jitter; cross-Region inference; SQS; request quota increase; PT for steady load","Requests exceed TPM/RPM quotas","Retrying immediately in a tight loop"],
+  ["AccessDeniedException calling a model","IAM permission on the model/profile ARN; model access enabled; SCP; KMS key policy; VPC endpoint policy","Missing permission in one of the layers","Re-creating the client"],
+  ["ValidationException","Wrong model ID/Region, unsupported parameter, payload too large, inference profile ID required","Request doesn't fit the model","Retrying the same request"],
+  ["ModelTimeoutException / 504 at the API","Stream, async pattern, shorter output, smaller model","Generation exceeds the timeout","Longer API Gateway timeout as the only fix"],
+  ["RAG returns irrelevant chunks","Chunking strategy, metadata filters, hybrid search, reranking, better embeddings, query reformulation","Retrieval quality","Swapping the generation model"],
+  ["KB answers outdated","Run an ingestion job (sync); automate on S3 events","Index not refreshed","Fine-tuning"],
+  ["Agent calls the wrong tool or wrong parameters","Clearer tool descriptions/schema, fewer tools, examples in instructions; check the trace","Tool contract unclear","Raising temperature"],
+  ["Guardrail blocks good answers (false positives)","Lower filter strength, refine denied-topic definition/examples, adjust grounding threshold; new guardrail version","Policy too strict","Removing the guardrail"],
+  ["Same question, different answers each time","Lower temperature/top-p; fixed prompt version","Sampling randomness","Bigger model"],
+  ["Costs suddenly increased","Cost Explorer by tag / application inference profile; invocation logs for token spikes; Cost Anomaly Detection","Find the source first","Cutting all usage"],
+ ],
+ tip:"Read the error type first: throttling = capacity, access denied = permissions, validation = request shape, timeout = latency path."},
+
+{id:"eval", t:"Evaluation & testing", q:"How do I know it's good (and stays good)?",
+ ladder:[["Compare models on my task with metrics?","Bedrock model evaluation (automatic / LLM-as-a-judge / human)"],
+  ["Is my RAG retrieving and answering correctly?","Bedrock Knowledge Base (RAG) evaluation"],
+  ["Evaluate agents' tool use and goal success?","AgentCore Evaluations"],
+  ["Catch regressions when the prompt/model changes?","Golden dataset + automated tests in CI/CD"],
+  ["Try a new model safely with real traffic?","A/B, shadow or canary deployment"]],
+ rows:[
+  ["Accuracy, robustness, toxicity on built-in or custom datasets","Bedrock model evaluation — automatic","Repeatable metrics","Ad-hoc manual checks"],
+  ["Judge correctness, helpfulness, faithfulness at scale without humans","LLM-as-a-judge evaluation","Scales qualitative scoring","Human eval for thousands of samples"],
+  ["Subjective quality (brand tone, empathy) needs people","Human evaluation (your team or AWS-managed workforce)","Human judgement","BLEU/ROUGE"],
+  ["Retrieval precision/recall, context relevance, faithfulness of RAG answers","Knowledge Base evaluation (retrieve-only or retrieve-and-generate)","RAG-specific metrics","Generic model evaluation"],
+  ["Summaries vs reference text","ROUGE (recall-oriented, summarisation)","n-gram overlap","Accuracy"],
+  ["Translation vs reference","BLEU","Precision-oriented overlap","ROUGE"],
+  ["Semantic similarity even with different wording","BERTScore / embedding similarity","Meaning not words","Exact match"],
+  ["Prompt or model change must not break known cases","Golden dataset + regression tests in CodePipeline","Release safety","Testing only new cases"],
+  ["Validate new model on live traffic without user impact","Shadow testing (SageMaker shadow variants)","Compare offline","Direct cut-over"],
+  ["Gradually shift traffic, auto-rollback on alarms","Canary / linear (SageMaker deployment guardrails, Lambda aliases)","Limited blast radius","All-at-once"],
+ ],
+ tip:"Evaluate retrieval and generation separately: bad answer + bad chunks = retrieval problem; bad answer + good chunks = prompt/model problem."},
+
+{id:"mlops", t:"Customisation & MLOps on SageMaker", q:"How do I build, ship and govern models?",
+ ladder:[["Start from a pre-trained open model quickly?","SageMaker JumpStart"],
+  ["Labelled data needed?","SageMaker Ground Truth"],
+  ["Repeatable train → evaluate → register → deploy?","SageMaker Pipelines + Model Registry"],
+  ["Huge distributed training, resilient clusters?","SageMaker HyperPod"],
+  ["Business analysts, no code ML?","SageMaker Canvas"],
+  ["One studio for data, analytics and AI (incl. Bedrock apps)?","SageMaker Unified Studio"]],
+ rows:[
+  ["Deploy/fine-tune open-source FMs with one click","SageMaker JumpStart","Model hub + notebooks","Building containers from scratch"],
+  ["Create labelled datasets with humans (and active learning)","SageMaker Ground Truth","Managed labelling","Spreadsheets"],
+  ["Version and approve models before production","SageMaker Model Registry (approval status)","Governed promotion","S3 folders"],
+  ["CI/CD for ML: automate training and deployment","SageMaker Pipelines + CodePipeline/CodeBuild","Repeatable MLOps","Manual notebooks"],
+  ["Train very large models across many accelerators with auto-recovery","SageMaker HyperPod","Resilient distributed training","Single training job"],
+  ["Consistent features for training and inference","SageMaker Feature Store","Online/offline feature store","Recomputing features per app"],
+  ["Safe endpoint updates with rollback","SageMaker deployment guardrails (blue/green, canary, linear, auto-rollback)","Managed traffic shifting","Replacing the endpoint in place"],
+  ["Customise a Bedrock model without managing infrastructure","Bedrock model customization (fine-tuning, continued pre-training, distillation)","Managed jobs, private copy of the model","SageMaker when Bedrock supports the model and need"],
+ ],
+ tip:"Bedrock customisation = least operational overhead for supported models. SageMaker = full control and any open model."},
+];
+
+/* Confusable pairs: [title, A name, A when, B name, B when, rule] */
+const PAIRS = [
+ ["Agents vs Flows vs Step Functions","Agent","Model decides the path; open-ended tasks with tools","Flows / Step Functions","You define the path. Flows = GenAI low-code; Step Functions = business workflows, approvals, retries","Who decides the next step? Model → agent. You → workflow."],
+ ["Bedrock Agents (classic) vs AgentCore","Bedrock Agents","Configured agent: instructions, Lambda action groups, KB, aliases","AgentCore","Hosts your own agent code (any framework/model) + Memory, Gateway, Identity, Observability","'Existing LangGraph/Strands agent', 'session isolation', '8 hours' → AgentCore."],
+ ["Knowledge Bases vs Kendra vs Q Business","Bedrock KB","Developer-built RAG with chosen model, chunking, vector store","Kendra / Q Business","Enterprise search with connectors + ACLs (Kendra) / ready-made employee assistant (Q Business)","'No code assistant for employees' → Q Business. 'Build RAG into my app' → KB."],
+ ["S3 Vectors vs OpenSearch Serverless","S3 Vectors","Lowest cost, large scale, moderate latency","OpenSearch Serverless","Low latency, high QPS, hybrid keyword + vector search","'Cost-effective', 'infrequent' → S3 Vectors. 'Hybrid', 'millisecond' → OpenSearch."],
+ ["Fine-tuning vs continued pre-training","Fine-tuning","Labelled prompt–completion pairs; teaches task/style","Continued pre-training","Unlabelled domain text; teaches vocabulary/knowledge","'Labelled' → fine-tune. 'Unlabelled corpus' → continued pre-training."],
+ ["RAG vs fine-tuning","RAG","Facts change often, need citations, no training","Fine-tuning","Behaviour, tone, format; facts fixed","'Up to date', 'cite sources' → RAG."],
+ ["Distillation vs smaller model","Distillation","Train a small model on a big model's outputs: keeps quality","Smaller model","Just switch: cheapest effort, may drop quality","'Similar quality at lower cost/latency' → distillation."],
+ ["Prompt caching vs semantic cache","Prompt caching","Bedrock caches a repeated prompt prefix; the model still answers","Semantic cache","Your app returns a stored answer for a similar question; no model call","'Same long context every call' → prompt caching. 'Same questions repeated' → semantic cache."],
+ ["Provisioned Throughput vs cross-Region inference vs batch","Provisioned Throughput","Committed capacity, steady high load, custom models","Cross-Region / Batch","Burst handling without commitment / offline cheap processing","Steady + guaranteed → PT. Spiky → cross-Region. Not urgent → batch."],
+ ["Guardrails vs IAM","Guardrails","What content may go in/out","IAM","Who may call which API/resource","Content problem → Guardrails. Access problem → IAM."],
+ ["Contextual grounding vs Automated Reasoning","Grounding check","Is the answer supported by the provided source? (score threshold)","Automated Reasoning","Does the answer satisfy formal policy rules? (logic proof)","'Hallucination vs retrieved docs' → grounding. 'Provably comply with rules' → Automated Reasoning."],
+ ["CloudTrail vs CloudWatch vs invocation logging","CloudTrail","Who called which API, when (audit)","CloudWatch / invocation logs","Metrics, alarms, logs / the full prompt and response text","Audit of actions → CloudTrail. Content → invocation logging. Health → CloudWatch."],
+ ["Comprehend vs Macie","Comprehend","Analyse/redact PII in text you send it (API)","Macie","Discover sensitive data stored in S3","Text stream → Comprehend. Buckets → Macie."],
+ ["Textract vs BDA","Textract","OCR, forms, tables from documents","Bedrock Data Automation","All modalities to structured output with blueprints; can parse KB documents","Only documents → Textract. Docs + audio + video, GenAI insights → BDA."],
+ ["HTTP vs REST vs WebSocket API","HTTP / REST","Request–response; REST adds usage plans, API keys, validation","WebSocket","Persistent two-way connection for chat/streaming","Per-client quotas → REST. Cheapest → HTTP. Push tokens → WebSocket."],
+ ["Lambda vs Fargate","Lambda","≤15 min, event-driven, bursty","Fargate","Long-running containers, steady services","'Long-running', 'container' → Fargate."],
+ ["SageMaker real-time vs serverless vs async vs batch","Real-time / Serverless","Always-on low latency / intermittent with cold starts","Async / Batch","Big payloads, long processing, queue / whole dataset offline","'1 GB payload', 'minutes per request' → async. 'Nightly dataset' → batch transform."],
+ ["SQS vs SNS vs EventBridge vs Kinesis","SQS / SNS","Queue for workers / broadcast to many","EventBridge / Kinesis","Rule-based event routing / ordered real-time stream with replay","Buffer → SQS. Fan-out → SNS. Route → EventBridge. Stream → Kinesis."],
+ ["Hierarchical vs semantic chunking","Hierarchical","Parent/child: precise match, wider context returned","Semantic","Split where meaning changes","'Need surrounding context' → hierarchical. 'Topic boundaries' → semantic."],
+ ["Hybrid search vs reranking","Hybrid search","Retrieve with keyword + vector together","Reranking","Re-order already retrieved results by relevance","'Exact codes missed' → hybrid. 'Right docs, wrong order' → rerank."],
+ ["Clarify vs Model Monitor","Clarify","Bias detection and explainability","Model Monitor","Drift and data-quality monitoring of live endpoints","Fairness → Clarify. Drift over time → Model Monitor."],
+ ["Q Developer vs Q Business","Q Developer","Coding assistant (IDE, CLI, code transformation)","Q Business","Enterprise knowledge assistant over company data","Developers → Q Developer. Employees' documents → Q Business."],
+ ["Artifact vs Audit Manager vs Config","Artifact","Download AWS's own compliance reports","Audit Manager / Config","Collect evidence about YOUR resources / track config compliance","AWS's certificates → Artifact. Your evidence → Audit Manager."],
+];
+
+/* Exam phrases → what they usually point to */
+const PHRASES = [
+ ["Least operational overhead / fully managed","Managed or serverless option: Bedrock over SageMaker, KB over custom RAG, Lambda/Fargate over EC2, Q Business over building an app."],
+ ["Most cost-effective","Smallest model that works, prompt engineering before training, batch inference, prompt caching, S3 Vectors, scale to zero."],
+ ["Lowest latency","Streaming, smaller model, prompt caching, latency-optimised inference, in-memory cache, provisioned capacity, nearby Region/edge."],
+ ["Without retraining / without changing the model","Prompt engineering or RAG."],
+ ["Up-to-date information / changes frequently","RAG + scheduled or event-driven KB sync."],
+ ["Cite sources / show where the answer came from","Knowledge Bases RetrieveAndGenerate citations."],
+ ["Hallucinations","RAG + contextual grounding check, lower temperature, 'say you don't know' instruction, Automated Reasoning for rules."],
+ ["PII / sensitive data","Guardrails PII masking (in-flight), Comprehend (text API), Macie (S3 discovery), KMS encryption, no logging of secrets."],
+ ["Data must not leave the VPC / no internet","VPC interface endpoints (PrivateLink) + endpoint policies."],
+ ["Customer-managed keys / control over encryption","AWS KMS customer managed keys."],
+ ["Audit who did what","CloudTrail. (Audit of what was said → invocation logging.)"],
+ ["Throttling / ThrottlingException / spikes","Exponential backoff + jitter, cross-Region inference, SQS buffering, quota increase, Provisioned Throughput for steady load."],
+ ["Timeout after 29 seconds","API Gateway integration limit → stream, go async, or ALB + containers."],
+ ["More than 15 minutes","Not Lambda → Step Functions, Fargate/ECS, AgentCore Runtime, SageMaker async."],
+ ["Human approval / human in the loop","Step Functions task token, A2I, agent user confirmation, return of control."],
+ ["Model decides / autonomous / multi-step tool use","Agents (AgentCore / Bedrock Agents)."],
+ ["Deterministic / predefined steps / visual builder","Bedrock Flows (GenAI) or Step Functions (business)."],
+ ["Switch models easily / model-agnostic code","Converse API, Prompt Management, AppConfig for model IDs."],
+ ["Different teams / chargeback / cost per app","Application inference profiles + cost allocation tags."],
+ ["Real-time chat UI","Streaming via WebSocket API / Lambda response streaming / AppSync subscriptions."],
+ ["Remember the user across sessions","AgentCore Memory long-term strategies (or DynamoDB for simple history)."],
+ ["Exact product codes not found by search","Hybrid search (keyword + semantic)."],
+ ["Questions over a data warehouse / SQL","KB structured data store (NL → SQL on Redshift)."],
+ ["Relationships between entities / multi-hop","GraphRAG with Neptune Analytics."],
+ ["Labelled examples","Fine-tuning. Unlabelled domain text → continued pre-training."],
+ ["Same quality, smaller/cheaper model","Model distillation."],
+ ["Compare models objectively","Bedrock model evaluation (automatic, LLM-as-a-judge, human)."],
+ ["Gradual rollout / test new model safely","Canary/linear (deployment guardrails), shadow testing, A/B with aliases or AppConfig."],
+];
+
+/* Scenario drill: [layer tag, scenario, answer, why, wrong-choice note] */
+const DRILL = [
+ ["RAG","An insurer wants a chatbot that answers from 20,000 policy PDFs that change monthly, with citations, and least operational overhead.","Bedrock Knowledge Bases + scheduled sync, RetrieveAndGenerate","Managed RAG with citations; sync keeps it fresh.","Fine-tuning goes stale and gives no citations."],
+ ["RAG","Users search for part numbers like 'ZX-4410-B' and semantic search returns similar but wrong parts.","Hybrid search (keyword + vector) on an OpenSearch-backed KB","Keyword matching catches exact codes.","Bigger embedding dimensions don't fix exact matches."],
+ ["Vector","A startup stores 200 million embeddings queried a few times per hour and wants the lowest cost.","Amazon S3 Vectors","Serverless, storage-priced, fine for infrequent queries.","OpenSearch Serverless has an always-on minimum."],
+ ["Vector","An app already on Aurora PostgreSQL wants semantic search joined with customer tables.","pgvector on Aurora PostgreSQL","Vectors next to relational data, SQL joins.","A separate vector DB adds sync and ops."],
+ ["Adapt","A hospital wants clinical notes in a strict house style; it has 5,000 labelled before/after examples.","Fine-tuning","Labelled pairs teach format and tone.","RAG doesn't change style."],
+ ["Adapt","An engineering firm has 2 GB of unlabelled turbine manuals; the model misunderstands the jargon.","Continued pre-training","Learns domain language from unlabelled text.","Fine-tuning needs labelled pairs."],
+ ["Adapt","Nova Pro gives great answers but is too slow and expensive for 1M chats a day.","Model distillation (Pro teacher → Lite/Micro student)","Keeps quality, cuts latency and cost.","Provisioned Throughput doesn't reduce per-token cost."],
+ ["Cost","Every request sends the same 8,000-token product manual plus a short question.","Prompt caching on the manual prefix","Cached input tokens are cheaper and faster.","Batch inference doesn't fit interactive chat."],
+ ["Cost","Summarise 500,000 support tickets by next morning at the lowest cost.","Bedrock batch inference","About 50% cheaper; asynchronous.","An on-demand loop is more expensive and will throttle."],
+ ["Cost","Prompts vary from trivial to complex; the team wants an automatic cheaper-vs-stronger choice within one model family.","Intelligent prompt routing","Routes per prompt to balance quality and cost.","A hand-built classifier has more overhead."],
+ ["Model","Peak traffic causes ThrottlingException; the team won't commit to capacity.","Cross-Region inference profile + exponential backoff with jitter","Spreads load across Regions without commitment.","Provisioned Throughput needs a commitment."],
+ ["Model","A team must switch between Anthropic, Meta and Amazon models with minimal code changes.","Converse API","One request format for all models.","InvokeModel has model-specific bodies."],
+ ["Orch","A loan process: extract data with GenAI, wait for an officer's approval, retry failed steps, run up to 3 days.","AWS Step Functions (task token) with Bedrock steps","Durable state, human approval, retries.","Agents are non-deterministic; Lambda times out at 15 minutes."],
+ ["Orch","Analysts want to visually build classify → retrieve → answer pipelines and version them.","Bedrock Flows","Low-code visual GenAI workflow with versions and aliases.","Step Functions is aimed at developers and general workflows."],
+ ["Agents","A team has a LangGraph agent that must run for up to 2 hours per user with isolated sessions.","AgentCore Runtime","microVM per session, long runs, any framework.","Lambda is capped at 15 minutes."],
+ ["Agents","Expose 30 internal REST APIs as tools to several agents with central auth.","AgentCore Gateway (MCP)","Turns APIs into MCP tools behind one endpoint.","Copying tool code into each agent."],
+ ["Agents","The assistant must remember a user's seat and meal preferences next week in a new session.","AgentCore Memory with long-term strategies","Extracts preferences per actor across sessions.","Session state in the runtime is lost when the session ends."],
+ ["Agents","Before a refund, the agent's action must be confirmed in the company's own UI, not executed by Lambda.","Return of control (or user confirmation)","The app runs or approves the action.","Direct Lambda execution with no human check."],
+ ["Safety","Block investment advice, mask emails, and stop jailbreak attempts for every model the company uses.","Bedrock Guardrails (denied topic, PII mask, prompt attack) + ApplyGuardrail for non-Bedrock models","One policy, model-independent.","System prompt rules alone are bypassable."],
+ ["Safety","The RAG bot sometimes states numbers not found in the retrieved documents.","Contextual grounding check","Blocks answers not grounded in the sources.","A word filter can't detect unsupported claims."],
+ ["Safety","Responses about benefits eligibility must provably follow the HR policy rules.","Automated Reasoning checks","Formal verification against policy logic.","A grounding check is similarity-based."],
+ ["Security","Lambda in a private subnet must call Bedrock with no internet access.","VPC interface endpoint (PrivateLink) for bedrock-runtime","Private connectivity.","A NAT gateway uses an internet path."],
+ ["Security","Only allow a specific model ID for a team; deny others across all accounts.","IAM policy with resource ARN + SCP deny in Organizations","Least privilege + org guardrail.","Bedrock Guardrails controls content, not access."],
+ ["Security","Find which S3 buckets used for KB ingestion contain credit card numbers.","Amazon Macie","Discovers sensitive data in S3.","Comprehend is a text API."],
+ ["Monitor","Compliance needs the exact prompts and responses for 1 year.","Model invocation logging to S3 (with KMS + lifecycle)","Captures full content.","CloudTrail doesn't store prompt bodies."],
+ ["Monitor","Find which tool call in a multi-step agent is slow.","AgentCore Observability / X-Ray traces (OpenTelemetry)","Spans per step and tool.","CloudWatch metrics are aggregates only."],
+ ["API","Chat answers take 45 seconds and API Gateway returns 504.","Stream the response (Lambda response streaming / WebSocket) or go async","Avoids the 29 s integration timeout.","Increasing Lambda memory."],
+ ["API","Give each partner an API key with its own request quota.","API Gateway REST API with usage plans","Per-client throttling and keys.","HTTP API lacks usage plans."],
+ ["Compute","A self-hosted model processes 500 MB video files taking ~10 minutes each; traffic is sporadic.","SageMaker Asynchronous Inference","Large payloads, long processing, scale to zero.","A real-time endpoint times out and idles."],
+ ["Compute","A simple GenAI feature: on S3 upload, summarise the document with Bedrock.","S3 event → Lambda → Bedrock","Event-driven, short, serverless.","An EC2 or EKS cluster is overkill."],
+ ["Eval","Choose between three models for a support use case using the company's own test prompts, at scale.","Bedrock model evaluation (LLM-as-a-judge with a custom dataset)","Objective comparison without humans.","Manual spot checks."],
+ ["Eval","RAG answers are wrong although the right chunks are retrieved.","Fix the prompt/model (generation), verified with KB evaluation","Retrieval is fine; generation fails.","Re-chunking won't help if the retrieved chunks are correct."],
+ ["Data","Extract fields from scanned invoices with tables and checkboxes.","Amazon Textract (AnalyzeExpense / AnalyzeDocument)","Purpose-built document extraction.","Rekognition is for images and faces."],
+ ["Data","A media company wants structured insights from documents, images, audio and video with one service and custom output schema.","Bedrock Data Automation","Multimodal, blueprints, minimal code.","Chaining several AI services yourself."],
+ ["Integ","Change the model used by 40 Lambda functions without redeploying them.","AWS AppConfig (feature flag / config)","Central runtime configuration with safe rollout.","Environment variables need a redeploy."],
+ ["Integ","Burst of 10,000 requests per minute would overwhelm Bedrock quotas.","SQS queue + worker concurrency control","Buffers and smooths load.","SNS fan-out increases the burst."],
+ ["MLOps","Roll a new SageMaker model version to 10% of traffic and roll back automatically on errors.","SageMaker deployment guardrails (canary) with CloudWatch alarms","Managed traffic shifting + rollback.","All-at-once update."],
+ ["MLOps","Employees want a no-code assistant over SharePoint, Confluence and email with existing permissions.","Amazon Q Business","Managed connectors and ACL-aware answers.","A custom KB app needs development."],
+];
+
+/* --------------------------- render ---------------------------------- */
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const CTL = '<span class="ctl"><label title="I have memorised this"><input type="checkbox" class="mem"><span>✓</span></label><button class="flag" title="Flag for revision">⚑</button></span>';
+const main = document.getElementById('main'), chips = document.getElementById('chips');
+let html = '';
+const head = (id, num, t, q) => `<div class="lh"><span class="num">${num}</span><h2>${t}</h2><span class="stat" id="st-${id}"></span><span class="q">${q}</span></div>`;
+LAYERS.forEach((L, i) => {
+  chips.insertAdjacentHTML('beforeend', `<a href="#${L.id}" id="ch-${L.id}">${i}. ${L.t}</a>`);
+  html += `<section class="layer" id="${L.id}">${head(L.id, i, L.t, L.q)}<div class="lb">`;
+  if (L.special === 'phrases') {
+    html += `<p class="small">The last sentence of a question usually sets the tie-breaker. Map the phrase first, then pick the service.</p><div class="phr">` +
+      PHRASES.map((p, j) => `<div class="row" data-key="${L.id}-${j}">${CTL}<b>"${esc(p[0])}"</b> → ${esc(p[1])}</div>`).join('') + `</div>`;
+  } else {
+    html += `<div class="ladder"><b class="t">Decision ladder: ask in order, stop at the first yes</b><ol>` +
+      L.ladder.map(l => `<li>${esc(l[0])} <span class="arrow">→</span> <span class="svc">${esc(l[1])}</span></li>`).join('') + `</ol></div>`;
+    html += `<table><tr><th class="ctlh" title="✓ memorised · ⚑ revise">✓ ⚑</th><th>If the scenario says…</th><th>Pick</th><th>Why</th><th>Avoid / trap</th></tr>` +
+      L.rows.map((r, j) => `<tr class="row" data-key="${L.id}-${j}"><td class="ctlc">${CTL}</td><td class="cue">${esc(r[0])}</td><td class="pick">${esc(r[1])}</td><td class="why">${esc(r[2])}</td><td class="avoid">${esc(r[3])}</td></tr>`).join('') + `</table>`;
+    if (L.tip) html += `<div class="tip">💡 ${esc(L.tip)}</div>`;
+  }
+  html += `</div></section>`;
+});
+chips.insertAdjacentHTML('beforeend', `<a href="#pairs" id="ch-pairs">Confusable pairs</a><a href="#drill" id="ch-drill">Scenario drill</a>`);
+html += `<section class="block" id="pairs">${head('pairs', '⚖', 'Confusable pairs', 'The distractors the exam loves')}<div class="lb"><div class="pairs">` +
+  PAIRS.map((p, j) => `<div class="pair row" data-key="pairs-${j}"><h3>${CTL}${esc(p[0])}</h3><div class="vs"><div><b>${esc(p[1])}</b>${esc(p[2])}</div><div><b>${esc(p[3])}</b>${esc(p[4])}</div></div><div class="rule">✔ ${esc(p[5])}</div></div>`).join('') + `</div></div></section>`;
+html += `<section class="block" id="drill">${head('drill', '🎯', 'Scenario drill', 'Pick the service, then reveal')}<div class="lb"><div class="drill">` +
+  DRILL.map((d, i) => `<div class="card row" data-key="drill-${i}">${CTL}<span class="tag">${esc(d[0])}</span><p>${i + 1}. ${esc(d[1])}</p><button class="show">Show answer</button><div class="ans"><b>✔ ${esc(d[2])}</b><br>${esc(d[3])}<br><span class="no">✘ ${esc(d[4])}</span></div></div>`).join('') + `</div></div></section>`;
+main.innerHTML = html;
+
+/* --------------------------- read time ------------------------------- */
+const WPM = 150;                                   // careful study reading, not skimming
+const words = el => (el.textContent.match(/\S+/g) || []).length;
+const mins = w => Math.max(1, Math.round(w / WPM));
+const rows = [...document.querySelectorAll('.row')];
+rows.forEach(r => { r.dataset.w = words(r) + (r.classList.contains('card') ? 20 : 0); });   // +20 ≈ time to think before revealing
+const SEC = [...document.querySelectorAll('main section')].map(sec => ({
+  sec, id: sec.id, rows: [...sec.querySelectorAll('.row')],
+  base: words(sec.querySelector('.ladder') || document.createElement('i')) + words(sec.querySelector('.tip') || document.createElement('i')) + 15
+}));
+
+/* --------------------------- progress state -------------------------- */
+const KEY = 'aip_mm_state';
+let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => localStorage.setItem(KEY, JSON.stringify(ST));
+function paint(r) {
+  const s = ST[r.dataset.key] || {};
+  const cb = r.querySelector('.mem'), fl = r.querySelector('.flag');
+  if (cb) cb.checked = !!s.m;
+  if (fl) fl.classList.toggle('on', !!s.f);
+  r.classList.toggle('memd', !!s.m); r.classList.toggle('flagd', !!s.f);
+}
+main.addEventListener('change', e => {
+  if (!e.target.classList.contains('mem')) return;
+  const r = e.target.closest('.row'), k = r.dataset.key;
+  ST[k] = {...ST[k], m: e.target.checked}; if (!ST[k].m && !ST[k].f) delete ST[k];
+  save(); paint(r); stats(); refresh();
+});
+main.addEventListener('click', e => {
+  const t = e.target;
+  if (t.classList.contains('flag')) {
+    const r = t.closest('.row'), k = r.dataset.key;
+    ST[k] = {...ST[k], f: !(ST[k] && ST[k].f)}; if (!ST[k].m && !ST[k].f) delete ST[k];
+    save(); paint(r); stats(); refresh(); e.stopPropagation(); return;
+  }
+  if (t.classList.contains('show')) {
+    const c = t.closest('.card'); c.classList.toggle('open'); t.textContent = c.classList.contains('open') ? 'Hide answer' : 'Show answer'; return;
+  }
+  const h = t.closest('.lh'); if (h) h.parentElement.classList.toggle('collapsed');
+});
+const fmt = m => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
+function stats() {
+  let tm = 0, tf = 0, tw = 0, lw = 0;
+  SEC.forEach(S => {
+    const n = S.rows.length, m = S.rows.filter(r => (ST[r.dataset.key] || {}).m).length, f = S.rows.filter(r => (ST[r.dataset.key] || {}).f).length;
+    const w = S.base + S.rows.reduce((a, r) => a + +r.dataset.w, 0);
+    const left = S.base * (m === n ? 0 : 1) + S.rows.filter(r => !(ST[r.dataset.key] || {}).m).reduce((a, r) => a + +r.dataset.w, 0);
+    tm += m; tf += f; tw += w; lw += left;
+    const done = n && m === n;
+    document.getElementById('st-' + S.id).innerHTML =
+      `<span class="rt" title="Estimated read time">⏱ ${mins(w)} min</span><span class="mm${done ? ' done' : ''}" title="Memorised">✓ ${m}/${n}</span>` + (f ? `<span class="ff" title="Flagged for revision">⚑ ${f}</span>` : '');
+    const ch = document.getElementById('ch-' + S.id); if (ch) ch.classList.toggle('done', done);
+  });
+  const N = rows.length, pct = Math.round(100 * tm / N);
+  document.getElementById('prog').innerHTML =
+    `<div class="pbar"><i style="width:${pct}%"></i></div><span>✓ <b>${tm}</b>/${N} memorised (${pct}%)</span><span>⚑ <b>${tf}</b> to revise</span><span>⏱ total ${fmt(mins(tw))} · left ${fmt(lw ? mins(lw) : 0)}</span>`;
+}
+
+/* --------------------------- search + filter -------------------------- */
+rows.forEach(r => r.dataset.orig = r.innerHTML);
+const q = document.getElementById('q'), count = document.getElementById('count'), flt = document.getElementById('flt');
+function refresh() {
+  const term = q.value.trim().toLowerCase(), mode = flt.value;
+  let n = 0;
+  rows.forEach(r => {
+    const wasOpen = r.classList.contains('open');
+    r.innerHTML = r.dataset.orig; paint(r);
+    const s = ST[r.dataset.key] || {};
+    const okMode = mode === 'all' || (mode === 'todo' && !s.m) || (mode === 'flag' && s.f) || (mode === 'mem' && s.m);
+    const okTerm = !term || r.textContent.toLowerCase().includes(term);
+    const show = okMode && okTerm;
+    r.style.display = show ? '' : 'none';
+    if (show) n++;
+    if (show && term) {
+      const re = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      r.querySelectorAll('td,div,b,p,span,h3').forEach(el => {
+        if (el.children.length === 0 && !el.closest('.ctl')) el.innerHTML = el.innerHTML.replace(re, '<mark>$1</mark>');
+      });
+    }
+    if (r.classList.contains('card')) {
+      const open = wasOpen || (show && !!term);
+      r.classList.toggle('open', open);
+      const b = r.querySelector('.show'); if (b) b.textContent = open ? 'Hide answer' : 'Show answer';
+    }
+  });
+  const filtering = term || mode !== 'all';
+  document.querySelectorAll('main section').forEach(sec => {
+    const vis = [...sec.querySelectorAll('.row')].some(r => r.style.display !== 'none');
+    sec.style.display = filtering && !vis ? 'none' : '';
+    if (filtering && vis) sec.classList.remove('collapsed');
+  });
+  count.textContent = filtering ? `${n} shown` : `${rows.length} entries`;
+}
+q.addEventListener('input', refresh); flt.addEventListener('change', refresh);
+document.getElementById('exp').onclick = () => document.querySelectorAll('section').forEach(s => s.classList.remove('collapsed'));
+document.getElementById('col').onclick = () => document.querySelectorAll('section').forEach(s => s.classList.add('collapsed'));
+document.getElementById('rev').onclick = () => document.querySelectorAll('.card').forEach(c => { c.classList.add('open'); const b = c.querySelector('.show'); if (b) b.textContent = 'Hide answer'; });
+document.getElementById('rst').onclick = () => { if (confirm('Clear all ✓ memorised and ⚑ revision marks?')) { ST = {}; save(); stats(); refresh(); } };
+document.getElementById('mexp').onclick = () => document.getElementById('exp').click();
+document.getElementById('mcol').onclick = () => document.getElementById('col').click();
+document.getElementById('mrst').onclick = () => document.getElementById('rst').click();
+document.getElementById('top').onclick = () => window.scrollTo({top: 0, behavior: 'smooth'});
+/* on a phone start with everything collapsed: tap a chip or a header to open one section */
+if (matchMedia('(max-width:760px)').matches) document.querySelectorAll('main section').forEach(sec => sec.classList.add('collapsed'));
+document.querySelectorAll('nav.chips a').forEach(a => a.addEventListener('click', () => { const t = document.querySelector(a.getAttribute('href')); if (t) t.classList.remove('collapsed'); }));
+stats(); refresh();
+
+</script>
+</body>
+</html>
