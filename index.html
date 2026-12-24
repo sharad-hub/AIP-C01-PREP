@@ -55,6 +55,16 @@ footer{color:#94a3b8;font-size:.8em;text-align:center;margin-top:20px}
 <div class="prog" id="p-nt"></div>
 <span class="go">Read →</span>
 </a>
+<a class="card" href="book.html">
+<div class="ic">📘</div>
+<h2>Course Companion Checklist</h2>
+<p>Simplified list of every service and key concept from the AWS classroom course, module by module (M1–M10).</p>
+<ul><li>One-line explanations in my own words</li>
+<li>Filter services only / concepts only, by domain, by status</li>
+<li>✓ know it, 🔖 bookmark, ★–★★★ revisit</li></ul>
+<div class="prog" id="p-bk"></div>
+<span class="go">Check off →</span>
+</a>
 <a class="card" href="practice.html">
 <div class="ic">📝</div>
 <h2>Practice Questions</h2>
@@ -95,6 +105,9 @@ try {
   const nt = JSON.parse(localStorage.getItem('aip_notes_state') || '{}');
   const nd = Object.values(nt).filter(v => v.d).length, nb = Object.values(nt).filter(v => v.b).length, ns = Object.values(nt).filter(v => v.s).length;
   if (nd || nb || ns) document.getElementById('p-nt').textContent = `✓ ${nd}/100 done · 🔖 ${nb} · ★ ${ns}`;
+  const bk = JSON.parse(localStorage.getItem('aip_book_state') || '{}');
+  const bd = Object.values(bk).filter(v => v.d).length, bb = Object.values(bk).filter(v => v.b).length;
+  if (bd || bb) document.getElementById('p-bk').textContent = `✓ ${bd} done · 🔖 ${bb}`;
 } catch (e) {}
 </script>
 </body>
