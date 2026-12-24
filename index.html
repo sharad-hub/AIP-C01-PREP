@@ -55,6 +55,16 @@ footer{color:#94a3b8;font-size:.8em;text-align:center;margin-top:20px}
 <div class="prog" id="p-pq"></div>
 <span class="go">Start →</span>
 </a>
+<a class="card" href="tutorials.html">
+<div class="ic">🎯</div>
+<h2>Weak-Area Tutorials</h2>
+<p>In-depth notes on the 12 concept areas I missed in a 75-question practice exam (43/75).</p>
+<ul><li>Concept → remember → rule → trap → self-check for each topic</li>
+<li>10 answer-picking patterns from my mistakes</li>
+<li>✓ done, 🔖 bookmark, ★–★★★ revisit; filters by status, domain and type</li></ul>
+<div class="prog" id="p-tu"></div>
+<span class="go">Study →</span>
+</a>
 </div>
 <div class="tips">
 <h3>📱 Use it on iPhone</h3>
@@ -69,6 +79,9 @@ try {
   if (n || f) document.getElementById('p-mm').textContent = `✓ ${n} memorised · ⚑ ${f} to revise`;
   const k = Object.keys(localStorage).filter(k => k.startsWith('aipq_'));
   if (k.length) document.getElementById('p-pq').textContent = '✓ You have saved practice progress';
+  const tu = JSON.parse(localStorage.getItem('aip_tut_state') || '{}');
+  const td = Object.values(tu).filter(v => v.d).length, tb = Object.values(tu).filter(v => v.b).length, ts = Object.values(tu).filter(v => v.s).length;
+  if (td || tb || ts) document.getElementById('p-tu').textContent = `✓ ${td} done · 🔖 ${tb} · ★ ${ts}`;
 } catch (e) {}
 </script>
 </body>

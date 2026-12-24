@@ -7,6 +7,7 @@ Study tools for the **AWS Certified Generative AI Developer – Professional (AI
 | Page | What it is |
 |---|---|
 | [Service Selection Mental Models](https://sharad-hub.github.io/AIP-C01-PREP/mental-models.html) | 19 layers with decision ladders and "scenario words → service → why → trap" tables, exam-phrase decoder, confusable pairs, scenario drill. ✓ memorised / ⚑ revise marks, read times, search. |
+| [Weak-Area Tutorials](https://sharad-hub.github.io/AIP-C01-PREP/tutorials.html) | In-depth notes on 12 concept areas missed in a practice exam: concept, what to remember, decision rule, trap, self-check. ✓ / 🔖 / ★ marks with filters. |
 | [Practice Questions](https://sharad-hub.github.io/AIP-C01-PREP/practice.html) | 255 original questions (a 105-question topic bank + two 75-question mock exams), with explanations, practice and timed mock modes, and links to AWS documentation. |
 
 Everything runs in the browser; progress is saved in `localStorage` on each device. Mobile friendly — on iPhone use Safari → Share → Add to Home Screen.
