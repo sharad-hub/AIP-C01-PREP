@@ -98,13 +98,18 @@ mark{background:#fef08a;border-radius:3px;padding:0 1px}
 .item .ih h3{font-size:.97rem}
 .item .bd{margin-top:2px;font-size:.94em;color:#334155}
 .intro{background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:8px 12px;font-size:.93em;margin-bottom:8px}
+.k-d{background:#e0e7ff;color:#3730a3}
+.dg{width:100%;height:auto;display:block;margin:4px auto;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.dgw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cap{font-size:.9em;color:#334155;background:#f8fafc;border-left:4px solid #6366f1;padding:5px 10px;border-radius:6px;margin-top:4px}
+@media (max-width:760px){.dg{min-width:560px}}
 .note{font-size:.82em;color:var(--muted);margin:10px 0 0}
 </style>
 </head>
 <body>
 <header>
 <h1>📘 AIP-C01 · Course Companion Checklist</h1>
-<p>A simplified checklist of every service and key concept, following the module order of the AWS classroom course <i>Advanced Generative AI Development on AWS</i>. Each line is a short explanation in my own words. Tick ✓ when you know it, 🔖 bookmark it, ★ / ★★ / ★★★ to revisit. Marks are saved on this device.</p>
+<p>A simplified checklist of every service and key concept, following the module order of the AWS classroom course <i>Advanced Generative AI Development on AWS</i>. Each line is a short explanation in my own words, and every module opens with original diagrams that show how the pieces fit together. Tick ✓ when you know it, 🔖 bookmark it, ★ / ★★ / ★★★ to revisit. Marks are saved on this device.</p>
 <nav><a href="index.html">🏠 Home</a><a href="notes.html">📚 Notes</a><a href="mental-models.html">🧭 Mental models</a><a href="tutorials.html">🎯 Tutorials</a><a href="practice.html">📝 Practice</a></nav>
 </header>
 
@@ -117,7 +122,7 @@ mark{background:#fef08a;border-radius:3px;padding:0 1px}
 <button data-v="all" class="on">All domains</button><button data-v="1">D1</button><button data-v="2">D2</button><button data-v="3">D3</button><button data-v="4">D4</button><button data-v="5">D5</button>
 </div>
 <div class="seg" id="kindf">
-<button data-v="all" class="on">Services + concepts</button><button data-v="s">🧩 Services only</button><button data-v="c">💡 Concepts only</button>
+<button data-v="all" class="on">Services + concepts</button><button data-v="s">🧩 Services only</button><button data-v="c">💡 Concepts only</button><button data-v="d">🖼️ Diagrams only</button>
 </div>
 <button class="tool" id="exp">Open all</button><button class="tool" id="col">Close all</button><button class="tool" id="rst">Reset marks</button>
 <div class="prog" id="prog"></div>
@@ -127,13 +132,46 @@ mark{background:#fef08a;border-radius:3px;padding:0 1px}
 <button id="top" aria-label="Back to top">↑</button>
 
 <script src="book_data.js"></script>
+<script src="book_dia.js"></script>
 <script>
+/* ---------- diagram renderer: nodes [id,x,y,w,h,label,color], edges [from,to,label,dashed] ---------- */
+const PAL = {b:['#eff6ff','#3b82f6'], t:['#f0fdfa','#0d9488'], o:['#fff7ed','#ea580c'], p:['#f5f3ff','#7c3aed'], g:['#f0fdf4','#16a34a'],
+  r:['#fef2f2','#dc2626'], y:['#fefce8','#ca8a04'], s:['#f8fafc','#64748b']};
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function dg(D, uid) {
+  const N = {}; D.n.forEach(a => N[a[0]] = {x: a[1], y: a[2], w: a[3], h: a[4], t: a[5], c: a[6]});
+  let s = `<div class="dgw"><svg class="dg" viewBox="0 0 ${D.W} ${D.H}" style="max-width:${D.W}px" role="img" aria-label="${esc(D.h)}">
+<defs><marker id="ar${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#475569"/></marker></defs>`;
+  (D.e || []).forEach(([f, t, lb, dash]) => {
+    const a = N[f], b = N[t]; if (!a || !b) return;
+    const ax = a.x + a.w / 2, ay = a.y + a.h / 2, bx = b.x + b.w / 2, by = b.y + b.h / 2, dx = bx - ax, dy = by - ay;
+    let x1, y1, x2, y2;
+    if (Math.abs(dx) / (a.w + b.w) >= Math.abs(dy) / (a.h + b.h)) {
+      x1 = dx > 0 ? a.x + a.w : a.x; x2 = dx > 0 ? b.x : b.x + b.w;
+      const lo = Math.max(a.y, b.y), hi = Math.min(a.y + a.h, b.y + b.h);
+      if (hi - lo > 12) { y1 = y2 = (lo + hi) / 2; } else { y1 = ay; y2 = by; }
+    } else {
+      y1 = dy > 0 ? a.y + a.h : a.y; y2 = dy > 0 ? b.y : b.y + b.h;
+      const lo = Math.max(a.x, b.x), hi = Math.min(a.x + a.w, b.x + b.w);
+      if (hi - lo > 12) { x1 = x2 = (lo + hi) / 2; } else { x1 = ax; x2 = bx; }
+    }
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#475569" stroke-width="1.6" ${dash ? 'stroke-dasharray="5 4"' : ''} marker-end="url(#ar${uid})"/>`;
+    if (lb) s += `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 5}" text-anchor="middle" font-size="11" fill="#334155" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(lb)}</text>`;
+  });
+  D.n.forEach(([id, x, y, w, h, t, c]) => {
+    const [fill, st] = PAL[c] || PAL.s, L = t.split('\n'), lh = 14.5, y0 = y + h / 2 - (L.length - 1) * lh / 2 + 4.5;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${fill}" stroke="${st}" stroke-width="1.6"/>` +
+      `<text text-anchor="middle" font-size="12.5" fill="#0f172a">` + L.map((l, i) => `<tspan x="${x + w / 2}" y="${y0 + i * lh}" ${i === 0 ? 'font-weight="700"' : ''}>${esc(l)}</tspan>`).join('') + `</text>`;
+  });
+  return s + `</svg></div>`;
+}
+
 const KEY = 'aip_book_state';
 let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 const save = () => localStorage.setItem(KEY, JSON.stringify(ST));
 const get = k => ST[k] || {};
 const setv = (k, p) => { ST[k] = {...ST[k], ...p}; const s = ST[k]; if (!s.d && !s.b && !s.s) delete ST[k]; save(); };
-const KL = {s: 'Service', c: 'Concept'};
+const KL = {s: 'Service', c: 'Concept', d: 'Diagram'};
 const main = document.getElementById('main'), toc = document.getElementById('toc');
 let H = '', nS = 0, nC = 0;
 BOOK.forEach(M => {
@@ -141,6 +179,9 @@ BOOK.forEach(M => {
   H += `<section class="topic" id="${M.id}" data-dom="${M.d.join(',')}"><div class="th"><span class="n">M${M.n}</span><h2>${M.t}</h2>` +
     M.d.map(d => `<span class="chip d">D${d}</span>`).join('') + `<span class="chip rt" id="rt-${M.id}"></span><span class="chip ok" id="ok-${M.id}"></span></div><div class="tb">` +
     `<div class="intro">${M.intro}</div>` +
+    (BOOK_DIA[M.id] || []).map((D, j) => `<div class="item" data-key="${M.id}-d${j}" data-kind="d" data-w="40">
+<div class="ih"><span class="kind k-d">${KL.d}</span><h3>${D.h}</h3><span class="ctl"><input type="checkbox" class="done" title="Understood"><button class="bm" title="Bookmark">🔖</button><span class="stars" title="Revisit priority">${[1, 2, 3].map(n => `<b data-n="${n}">★</b>`).join('')}</span></span></div>
+<div class="bd">${dg(D, M.id + j)}<div class="cap">💡 ${D.cap}</div></div></div>`).join('') +
     M.items.map(([k, h, b], j) => {
       k === 's' ? nS++ : nC++;
       return `<div class="item" data-key="${M.id}-${j}" data-kind="${k}" data-w="${(h + ' ' + b).split(/\s+/).length}">
@@ -173,7 +214,7 @@ function stats() {
   });
   items.forEach(x => { const g = get(x.dataset.key); d += !!g.d; b += !!g.b; s += (g.s || 0) > 0; });
   const pct = Math.round(100 * d / items.length);
-  document.getElementById('prog').innerHTML = `<div class="pbar"><i style="width:${pct}%"></i></div><span>✓ <b>${d}</b>/${items.length} (${pct}%)</span><span>🔖 <b>${b}</b></span><span>★ <b>${s}</b> starred</span><span>🧩 ${nS} services · 💡 ${nC} concepts · ${BOOK.length} modules</span><span>⏱ ${mins(tw)} min · left ${lw ? mins(lw) : 0} min</span>`;
+  document.getElementById('prog').innerHTML = `<div class="pbar"><i style="width:${pct}%"></i></div><span>✓ <b>${d}</b>/${items.length} (${pct}%)</span><span>🔖 <b>${b}</b></span><span>★ <b>${s}</b> starred</span><span>🧩 ${nS} services · 💡 ${nC} concepts · 🖼️ ${items.length - nS - nC} diagrams · ${BOOK.length} modules</span><span>⏱ ${mins(tw)} min · left ${lw ? mins(lw) : 0} min</span>`;
 }
 const F = {show: 'all', dom: 'all', kind: 'all'};
 ['show', 'dom', 'kindf'].forEach(id => document.getElementById(id).addEventListener('click', e => {
