@@ -45,6 +45,16 @@ footer{color:#94a3b8;font-size:.8em;text-align:center;margin-top:20px}
 <div class="prog" id="p-mm"></div>
 <span class="go">Open →</span>
 </a>
+<a class="card" href="notes.html">
+<div class="ic">📚</div>
+<h2>Service Notes</h2>
+<p>Detailed notes on 39 services and the key concepts, in 20 chapters by architecture layer.</p>
+<ul><li>A diagram for every chapter (RAG, agents, guardrails, VPC, ML lifecycle…)</li>
+<li>Each service: what it is · key facts · exam cues · don't confuse with</li>
+<li>✓ done, 🔖 bookmark, ★–★★★ revisit; filters by status, domain and card type</li></ul>
+<div class="prog" id="p-nt"></div>
+<span class="go">Read →</span>
+</a>
 <a class="card" href="practice.html">
 <div class="ic">📝</div>
 <h2>Practice Questions</h2>
@@ -82,6 +92,9 @@ try {
   const tu = JSON.parse(localStorage.getItem('aip_tut_state') || '{}');
   const td = Object.values(tu).filter(v => v.d).length, tb = Object.values(tu).filter(v => v.b).length, ts = Object.values(tu).filter(v => v.s).length;
   if (td || tb || ts) document.getElementById('p-tu').textContent = `✓ ${td} done · 🔖 ${tb} · ★ ${ts}`;
+  const nt = JSON.parse(localStorage.getItem('aip_notes_state') || '{}');
+  const nd = Object.values(nt).filter(v => v.d).length, nb = Object.values(nt).filter(v => v.b).length, ns = Object.values(nt).filter(v => v.s).length;
+  if (nd || nb || ns) document.getElementById('p-nt').textContent = `✓ ${nd}/100 done · 🔖 ${nb} · ★ ${ns}`;
 } catch (e) {}
 </script>
 </body>
