@@ -51,7 +51,7 @@ section.collapsed .tb{display:none}
 .item .ih h3{margin:0;font-size:.98rem;flex:1}
 .kind{font-size:.68em;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 6px;white-space:nowrap;margin-top:2px}
 .k-concept{background:#e0f2fe;color:#075985}.k-remember{background:#dcfce7;color:#166534}.k-rule{background:#ede9fe;color:#5b21b6}
-.k-trap{background:#fee2e2;color:#991b1b}.k-check{background:#fef9c3;color:#854d0e}.k-flow{background:#ccfbf1;color:#115e59}
+.k-trap{background:#fee2e2;color:#991b1b}.k-pick{background:#ffedd5;color:#9a3412}.k-check{background:#fef9c3;color:#854d0e}.k-flow{background:#ccfbf1;color:#115e59}
 .item .bd{margin-top:6px}
 .item .bd p{margin:.35em 0}.item .bd ul{margin:.3em 0;padding-left:20px}.item .bd li{margin:2px 0}
 .item table{border-collapse:collapse;width:100%;font-size:.92em;margin:.4em 0}
@@ -92,6 +92,13 @@ mark{background:#fef08a;border-radius:3px;padding:0 1px}
 }
 @media print{.bar,#top,nav.toc,.ctl,.reveal{display:none!important}section.collapsed .tb,.ans{display:block!important}}
 
+.tells{margin:.3em 0;padding-left:1.2em}.tells li{margin:.15em 0}.tells li::marker{content:"✘ ";color:#dc2626}
+.ex{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px}.ex>p{margin:0 0 4px}
+.opts{list-style:none;margin:0;padding:0}.opts li{border:1px solid var(--line);border-radius:8px;padding:5px 8px;margin:4px 0;background:#fff}
+.opts li span{display:none;font-size:.9em;color:#475569}.item.open .opts li span{display:block}
+.item.open .opts li.right{background:#dcfce7;border-color:#86efac}.item.open .opts li.right span{color:#166534;font-weight:600}
+.item.open .opts li.wrong{background:#fef2f2;border-color:#fecaca}
+.dec{border-collapse:collapse;width:100%;font-size:.92em}.dec th,.dec td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.dec td:first-child{font-weight:600}
 /* compact print / PDF */
 @media print{
  @page{size:A4;margin:9mm 8mm}
@@ -111,12 +118,14 @@ mark{background:#fef08a;border-radius:3px;padding:0 1px}
  .item .ih{flex-wrap:nowrap;gap:6px}.item .ih h3{font-size:10.6px;flex-basis:auto;order:0}
  .kind{font-size:7.5px;padding:1px 4px}
  .item .bd{margin-top:2px}.item .bd p,.item .bd ul,.item .bd ol{margin:.2em 0}.item .bd li{margin:0}
- .item table{font-size:9px;margin:.25em 0}.item th,.item td{padding:2px 5px}
+ .item table,.dec{font-size:9px;margin:.25em 0}.item th,.item td,.dec th,.dec td{padding:2px 5px}
  .mn{padding:2px 7px;margin:.25em 0}.flow{margin:.25em 0;gap:4px}.flow span{padding:1px 6px}
  .sv h4{margin:.3em 0 .05em;font-size:8px}.sv .not{padding:2px 7px;margin-top:.3em}.one{margin:0 0 .15em}
  .cap{padding:2px 7px;margin-top:2px}
  .dgw{overflow:visible}.dg{min-width:0!important;max-width:540px!important;margin:2px auto}
  .ans{border-top:1px dashed #cbd5e1;padding-top:2px;margin-top:3px}
+ .item[data-kind=pick]{break-inside:auto}.ex{padding:3px 6px;margin-top:3px;break-inside:avoid}.opts li{padding:1px 6px;margin:2px 0}.opts li span{display:inline!important}.opts li span::before{content:' → '}.opts li br{display:none}
+ .opts li.right{background:#dcfce7!important;border-color:#86efac!important}.tells{margin:.15em 0}
 }
 </style>
 </head>
@@ -136,7 +145,7 @@ mark{background:#fef08a;border-radius:3px;padding:0 1px}
 <button data-v="all" class="on">All domains</button><button data-v="1">D1</button><button data-v="2">D2</button><button data-v="3">D3</button><button data-v="4">D4</button><button data-v="5">D5</button>
 </div>
 <div class="seg" id="kindf">
-<button data-v="all" class="on">All types</button><button data-v="concept">Concept</button><button data-v="remember">Remember</button><button data-v="rule">Rule</button><button data-v="trap">Trap</button><button data-v="check">Self-check</button>
+<button data-v="all" class="on">All types</button><button data-v="concept">Concept</button><button data-v="remember">Remember</button><button data-v="rule">Rule</button><button data-v="trap">Trap</button><button data-v="pick">🎯 How to pick</button><button data-v="check">Self-check</button>
 </div>
 <button class="tool" id="exp">Open all</button><button class="tool" id="col">Close all</button><button class="tool" id="rst">Reset marks</button>
 <div class="prog" id="prog"></div>
@@ -422,6 +431,89 @@ const TOPICS = [
 ];
 
 /* =============================================================================================
+   HOW TO PICK — per topic: signal words → answer, wrong-answer tells, worked example (original)
+   ============================================================================================= */
+const METHOD = [
+ ["Read the last sentence first.", "It names what is being asked (which service, which change, which TWO steps). Then read the scenario looking only for facts that matter to that ask."],
+ ["Underline the constraint words.", "\"least operational overhead\", \"most cost-effective\", \"without storing\", \"existing\", \"before deployment\", \"in the EU\". Usually one or two of these decide the answer; everything else is background."],
+ ["Name the problem type in 3 words.", "e.g. \"retrieval misses IDs\", \"PII before model\", \"cap total wait\". Each topic below has a table that maps this to a feature."],
+ ["Eliminate, don't hunt.", "Cross out options that (a) break a constraint, (b) rebuild something that exists, (c) add custom code where a setting exists, (d) work after the fact when the ask is before."],
+ ["Choose between the last two with the constraint word.", "Both may work. The winner is the one that best fits the underlined word, usually the managed or native feature, or the one that changes the least."],
+];
+const DECODE = [
+ ["Least operational overhead / least effort / fewest changes", "Managed feature or a single parameter. Not Lambda glue, custom pipelines or self-hosting."],
+ ["Most cost-effective", "On-demand / batch / caching / smaller model / serverless. Provisioned Throughput only for steady, high load."],
+ ["Lowest latency", "Streaming, smaller model, prompt caching, latency-optimised inference, keep it in one call."],
+ ["Must not store / must not reach", "Transform before the call or emit numbers only. Eliminates invocation logging of bodies."],
+ ["Existing X / without changing clients", "Keep X; add a feature to it. Options that migrate or replace X are distractors."],
+ ["Before deployment / release gate / prove", "Offline evaluation or pipeline test. Not runtime filters, alarms or audit logs."],
+ ["Audit / evidence / who did what", "CloudTrail (API actions), Audit Manager (assessments), invocation logs (content)."],
+ ["Data residency / stay in region or geography", "Geographic inference profile, Region choice, SCP/IAM allow-list. Not the global profile."],
+ ["Exact codes, IDs, SKUs not found", "Hybrid search (keyword + vector)."],
+ ["Choose TWO", "Usually one fix per layer (e.g. search type + filter, IAM + SCP). Two options from the same layer are rarely both right."],
+];
+const PICK = {
+obs:{sig:[["exact prompt / response, replay, compare outputs","Model invocation logging (+ requestMetadata)"],["latency, tokens, throttles, errors, dashboard, alarm","CloudWatch runtime metrics (AWS/Bedrock)"],["who called / changed / deleted","CloudTrail"],["a score Bedrock doesn't produce (confidence, rating, grounding)","Custom CloudWatch metric from your app"],["agent reasoning, which tool, step-by-step","Agent trace / AgentCore Observability spans"],["documents failed during sync","KB ingestion job stats + ingestion logs"]],
+ tells:["The option uses CloudTrail to read prompt text, which CloudTrail never contains.","The option enables invocation logging when the stem says bodies can't be stored.","The option builds a Lambda to copy requests to S3, when invocation logging already does it.","The option uses evaluation jobs to watch live traffic, but they score a fixed dataset."],
+ ex:{q:"A support bot runs on Converse. Ops wants a weekly report of average output tokens and throttles per model, and compliance forbids keeping any customer text. Least effort?",o:["Enable invocation logging to S3 and query token counts with Athena","Use CloudWatch AWS/Bedrock metrics (OutputTokenCount, InvocationThrottles) on a dashboard","Turn on CloudTrail data events and count InvokeModel calls","Write a Lambda wrapper that records tokens into DynamoDB"],a:1,
+ why:["Stores customer text, which breaks the compliance constraint.","✔ Built in, numbers only, per-model dimension, no code.","Gives call counts only: no token counts or throttle detail, no bodies.","Works, but it's custom code when the metric already exists."]}},
+pii:{sig:[["must never reach the model / be logged / be stored","Redact or pseudonymise in the app before the call (Comprehend / regex)"],["must not be shown to the user","Guardrails sensitive-information filter on output (ANONYMIZE / BLOCK)"],["find PII sitting in S3 buckets","Amazon Macie"],["mask PII in model input and output, logging not mentioned","Guardrails sensitive-information filter"]],
+ tells:["The option relies on a guardrail to keep PII out of invocation logs; logs store the original request.","The option calls ApplyGuardrail but then sends the original text anyway.","The option uses Macie on live requests, but Macie scans stored data.","The option turns logging off when the stem says logging must stay on for audit."],
+ ex:{q:"A clinic's assistant must keep invocation logging enabled for audit. Patient IDs (format P-12345) must never appear in any Bedrock log. Best approach?",o:["Guardrail with a regex sensitive-info filter set to ANONYMIZE","Detect and replace patient IDs with placeholders in the app before calling Bedrock; keep the mapping in a KMS-encrypted table","Disable invocation logging and use CloudTrail instead","Run Macie on the invocation-log bucket daily and delete findings"],a:1,
+ why:["Masks what the model sees and returns, but the log still has the original input.","✔ The ID never leaves the app, and logging stays on.","Breaks the 'keep logging' requirement.","Detects after the fact; the data was already stored."]}},
+prompt:{sig:[["many apps share the same instructions; values differ per call","Managed prompt + {{variables}}"],["compare wording / models / settings before approval","Prompt variants"],["release, roll back, know what ran","Immutable numbered prompt versions"],["apps shouldn't hold prompt text","Prompt version ARN as modelId + promptVariables"],["versioned preprocessing step before generation","Prompt node inside a Flow"]],
+ tells:["The option stores templates in S3 or Parameter Store with custom substitution code.","The option creates a new prompt version per customer or language, where variables should be used.","The option claims Guardrails store or version prompts.","The option adds Comprehend or Lambda to 'normalise' text a prompt can handle."],
+ ex:{q:"Four microservices embed the same long system prompt. Product wants to change it centrally, roll back quickly, and keep services free of prompt text. Which design?",o:["Store the prompt in Parameter Store; services fetch and substitute it","Prompt Management: create versions; services call Converse with the prompt version ARN as modelId and pass promptVariables","Create a Bedrock Agent per service with the prompt as instructions","Put the prompt in a guardrail's denied-topics definition"],a:1,
+ why:["Works, but it's custom code, with no variants or managed versions.","✔ Central change, immutable versions for rollback, no prompt text in services.","Heavy, and it changes the architecture.","Guardrails filter content; they don't hold prompts."]}},
+kb:{sig:[["exact code / SKU / error ID not matched","overrideSearchType = HYBRID"],["only this tenant / product / year","Metadata filter (from .metadata.json)"],["show sources / citations, no custom code","RetrieveAndGenerate citations"],["right docs, poor order","Reranking"],["multi-part / complex questions","Query decomposition (multi-step retrieval)"],["CSV: embed one column, filter by others","Record-based CSV metadata file"],["questions over warehouse tables","Structured data store (NL → SQL)"]],
+ tells:["The option queries OpenSearch directly with a custom hybrid pipeline.","The option raises numberOfResults to fix a precision problem.","The option rebuilds citations from logs or request metadata.","The option re-embeds with a bigger model when the issue is keyword matching or scope."],
+ ex:{q:"A parts catalogue KB returns similar but wrong items when users type part numbers like 'XR-2209-B'. Results must also respect the user's region. Which TWO changes?",o:["Switch to a larger embedding model and re-sync","Set overrideSearchType to HYBRID","Add a metadata filter on region using .metadata.json attributes","Increase numberOfResults to 50","Add reranking"],a:[1,2],
+ why:["Doesn't help with exact-token matching, and costs a full re-sync.","✔ The keyword half matches the exact part number.","✔ Scopes results to the region; one fix per layer.","More noise, not more precision.","Re-orders results, but can't add the exact match if retrieval missed it."]}},
+chunk:{sig:[["long text, topic shifts, no headings (transcripts)","Semantic chunking + max size"],["structured docs, need context around a small match","Hierarchical chunking"],["one FAQ / item per file already","No chunking"],["scans, tables, images, forms","Advanced parser (BDA or FM parser) before chunking"],["own splitting logic","Custom chunking Lambda"]],
+ tells:["The option uses 'no chunking' because the embedding model accepts long input.","The option uses fixed-size chunking for topic-shifting text.","The option changes embedding dimensions to fix a parsing problem.","The option expects to change chunking on an existing data source without re-ingesting."],
+ ex:{q:"A KB over scanned insurance forms returns garbled text in answers. What fixes it with least effort?",o:["Switch to hierarchical chunking","Enable the Bedrock Data Automation (or FM) parser on a new data source and re-sync","Increase embedding dimensions to 1024","Run Textract in a custom Lambda before upload"],a:1,
+ why:["Chunking runs on already garbled text.","✔ Parsing is the broken layer; use the managed parser.","Vectors of bad text are still bad.","Works, but it's custom code where a managed option exists."]}},
+eval:{sig:[["compare models / FM swap on your dataset with reference answers","Automatic model evaluation job"],["quality like correctness, helpfulness, harmfulness scored by an LLM","Model-as-a-judge evaluation"],["is retrieval the problem?","Retrieve-only RAG evaluation (ContextRelevance / Coverage)"],["is the final RAG answer grounded?","Retrieve-and-generate evaluation (Faithfulness, Correctness)"],["tone, brand voice, subjective","Human evaluation"],["block release if jailbreaks pass","Attack-prompt suite in CI/CD through the guardrail path"]],
+ tells:["The option uses the contextual grounding check, a runtime filter, as a benchmark.","The option uses Automated Reasoning checks for prompt injection.","The option uses GuardDuty, CloudTrail or alarms as a pre-release gate.","The option uses RetrieveAndGenerate evaluation when the stem says 'isolate retrieval'."],
+ ex:{q:"After re-chunking documents, RAG answers got worse. The team wants to know if retrieval quality dropped before touching the prompt. What should they run?",o:["Retrieve-and-generate evaluation with Faithfulness","Retrieve-only evaluation with ContextRelevance and ContextCoverage","Enable contextual grounding check in the guardrail","Human evaluation of final answers"],a:1,
+ why:["Mixes generation into the measurement.","✔ Measures retrieval alone.","Filters at runtime; it doesn't diagnose.","Slow, and still mixes in generation."]}},
+gov:{sig:[["recurring assessment, evidence, auditors, responsible AI","Audit Manager + GenAI Best Practices framework"],["prevent / block / only allow","SCPs, IAM conditions, org Bedrock policies, Config rules"],["many teams, consistent builds, teams own deployments","IaC modules / reference architectures (Service Catalog, CDK)"],["review one workload's design","Well-Architected Tool + Generative AI Lens"]],
+ tells:["The option uses an SCP when the ask is to assess and report.","The option offers a shared checklist or wiki when the ask is consistent implementation.","The option has a central team building everything, against 'teams own deployments'.","The option offers centralised logging as 'evidence'; it shows visibility, not an assessment workflow."],
+ ex:{q:"30 product teams will build RAG apps. Leadership wants every app to use approved guardrails, encryption and logging, with minimal central effort, and teams keep ownership. Best approach?",o:["Publish a best-practice checklist on the wiki","Central platform team deploys every app","Provide approved IaC modules (Service Catalog / CDK) that include the controls","Audit Manager assessment each quarter"],a:2,
+ why:["Guidance only; nothing is implemented for the teams.","Bottleneck, and against 'teams keep ownership'.","✔ Controls built in, self-service.","Assesses after the fact; doesn't make builds consistent."]}},
+wf:{sig:[["human approval, wait days, callback","Step Functions Standard + .waitForTaskToken"],["high-volume, short (< 5 min), at-least-once","Step Functions Express"],["cap total task time","TimeoutSeconds"],["detect a stuck / dead worker","HeartbeatSeconds"],["PutEvents 200 but some failed","Check FailedEntryCount; retry only failed entries"],["BDA processing","InvokeDataAutomationAsync → invocationArn → GetDataAutomationStatus → S3"]],
+ tells:["The option uses an Express workflow for a human approval.","The option raises the heartbeat to limit total time.","The option fixes producer PutEvents failures with target-side DLQs or retries.","The option uses custom DynamoDB polling where task tokens exist.","The option rebuilds a working agent in Flows just to add deterministic steps."],
+ ex:{q:"A content-review step waits for an editor's decision, which may take up to 3 days. The workflow must resume automatically when the editor clicks Approve. Which design?",o:["Express workflow with a Wait state polling DynamoDB","Standard workflow with a .waitForTaskToken task; the approval UI calls SendTaskSuccess","SQS queue with a 3-day visibility timeout","Lambda that sleeps until approval"],a:1,
+ why:["Express runs at most 5 minutes, and polling is custom code.","✔ Native callback pattern; Standard workflows run up to a year.","Not a workflow, and the visibility timeout has a lower maximum.","Lambda runs at most 15 minutes."]}},
+stream:{sig:[["keep existing REST API (usage plans, validation) + stream","API Gateway REST response streaming"],["new simple endpoint, stream","Lambda function URL streaming"],["two-way, persistent chat","WebSocket API"],["GraphQL real-time","AppSync subscriptions"],["stream tokens and switch models freely","ConverseStream"]],
+ tells:["The option moves clients to a new endpoint when the stem says 'existing API'.","The option uses InvokeModelWithResponseStream when the stem says 'switch models without code changes'.","The option polls for partial results instead of streaming."],
+ ex:{q:"A partner-facing REST API with usage plans calls Bedrock and times out on long answers. Partners must keep the same endpoint and see tokens as they arrive. Best fix?",o:["Move to a Lambda function URL with streaming","Enable REST API response streaming with Lambda proxy calling ConverseStream","Switch to a WebSocket API","Increase the API Gateway timeout and return the full answer"],a:1,
+ why:["Changes the endpoint and loses usage plans.","✔ Same API and features, tokens streamed.","New endpoint and protocol, so clients must change.","Still waits for the full answer; no streaming."]}},
+mcp:{sig:[["many agents share tools via MCP, one auth","AgentCore Gateway (MCP URL)"],["existing MCP servers","Add as Gateway MCP targets (or host on AgentCore Runtime)"],["turn a Lambda / OpenAPI / Smithy API into tools","Gateway targets"],["client connection","MCP client, Streamable HTTP transport"]],
+ tells:["The option builds a custom MCP proxy on Lambda or ECS.","The option merges tool lists in every client.","The option uses Converse toolConfig as if it were an MCP server.","The option rebuilds an existing API as a Knowledge Base."],
+ ex:{q:"Agents built with two frameworks need the same five internal REST APIs as tools, with OAuth, without writing an MCP server. Which service?",o:["Write an MCP server on ECS that wraps the APIs","AgentCore Gateway with OpenAPI targets; agents connect to its MCP URL","Bedrock Knowledge Base over the API docs","Add the APIs to each agent's Converse toolConfig"],a:1,
+ why:["Custom protocol code you must maintain.","✔ Managed MCP, auth and tool discovery.","A KB retrieves text; it can't call APIs.","Duplicated in each agent, with no shared auth."]}},
+cris:{sig:[["bursty / unpredictable load + stay in geography","Geographic cross-Region inference profile (eu./us./apac.)"],["steady, predictable high load, guaranteed capacity","Provisioned Throughput"],["AccessDenied with an inference profile","IAM on profile + model ARNs in destination Regions; SCP allows those Regions"],["no residency constraint, max availability","Global inference profile"]],
+ tells:["The option uses Provisioned Throughput for spiky traffic.","The option uses the global profile when data must stay in the EU.","The option allows only the profile ARN in IAM and forgets the destination model ARNs.","The option builds custom multi-Region routing with Lambda."],
+ ex:{q:"An EU app hits throttling during unpredictable spikes. Data must stay in the EU, with minimal ops. Which TWO actions?",o:["Purchase Provisioned Throughput","Call the model via the eu. geographic inference profile","Update IAM/SCPs to allow Bedrock in the EU destination Regions","Use the global inference profile","Build a Lambda that retries in another Region"],a:[1,2],
+ why:["Suits steady load, and is costly when idle.","✔ Spreads load across EU Regions.","✔ Without it, calls fail with AccessDenied.","May leave the EU.","Custom code; the profile already does this."]}},
+sm:{sig:[["run existing container, batch, hours, data prep","SageMaker Processing job"],["Spark ETL, Data Catalog","AWS Glue"],["short event-driven < 15 min","Lambda"],["endpoint rejects input","Send the ContentType / format the container expects (e.g. text/csv, feature order)"]],
+ tells:["The option uses Glue for a non-Spark container job.","The option uses Lambda for multi-hour runs.","The option adds an adapter service or retrains when callers can send the correct format."],
+ ex:{q:"A team has a Docker image that cleans and chunks 2 TB of documents nightly (about 4 hours). They want managed compute that shuts down after the run. Best choice?",o:["Lambda with Step Functions Map","SageMaker Processing job using the image","Glue Python shell job","Always-on EC2 instance with cron"],a:1,
+ why:["15-minute limit per invocation; awkward to split.","✔ Runs your container; instances are released when it ends.","Not built to run your own Docker image.","Always on, so you pay while idle and manage the server."]}},
+};
+TOPICS.forEach(T => {
+  T.items.forEach((x, j) => { x.id = x.id || `${T.id}-${j}`; });
+  const P = PICK[T.id]; if (!P) return;
+  const ans = Array.isArray(P.ex.a) ? P.ex.a : [P.ex.a], L = 'ABCDE';
+  const b = `<p><b>🔑 Clue words → answer</b></p><table><tr><th>If the question says…</th><th>Pick</th></tr>${P.sig.map(s => `<tr><td>${s[0]}</td><td><b>${s[1]}</b></td></tr>`).join('')}</table>
+<p><b>❌ Signs an option is wrong</b></p><ul class="tells">${P.tells.map(t => `<li>${t}</li>`).join('')}</ul>
+<div class="ex"><p><b>📝 Worked example.</b> ${P.ex.q}</p><ul class="opts">${P.ex.o.map((o, i) => `<li class="${ans.includes(i) ? 'right' : 'wrong'}"><b>${L[i]}.</b> ${o}<br><span>${P.ex.why[i]}</span></li>`).join('')}</ul></div>`;
+  const at = T.items.findIndex(x => x.k === 'check');
+  T.items.splice(at < 0 ? T.items.length : at, 0, {k: 'pick', id: `${T.id}-pick`, h: 'How to pick the answer: clue words, wrong-answer signs, worked example', b});
+});
+
+/* =============================================================================================
    RENDER
    ============================================================================================= */
 const KEY = 'aip_tut_state';
@@ -429,13 +521,15 @@ let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e)
 const save = () => localStorage.setItem(KEY, JSON.stringify(ST));
 const get = k => ST[k] || {};
 const setv = (k, p) => { ST[k] = {...ST[k], ...p}; const s = ST[k]; if (!s.d && !s.b && !s.s) delete ST[k]; save(); };
-const KLBL = {concept:'Concept', remember:'Remember', rule:'Rule', trap:'Trap', check:'Self-check'};
+const KLBL = {pick:'How to pick', concept:'Concept', remember:'Remember', rule:'Rule', trap:'Trap', check:'Self-check'};
 const words = h => (h.replace(/<[^>]+>/g, ' ').match(/\S+/g) || []).length;
 
 const main = document.getElementById('main'), toc = document.getElementById('toc');
 let H = `<div class="card0"><h2>📊 My result: ${RESULT.score}/${RESULT.total} (${Math.round(100 * RESULT.score / RESULT.total)}%)</h2><div class="doms">` +
   RESULT.doms.map(([n, ok, all]) => `<div class="dm"><b>${n}</b>: ${ok}/${all} correct, <span style="color:#b91c1c">${all - ok} wrong</span><div class="b"><i style="width:${100 * ok / all}%"></i></div></div>`).join('') +
   `</div><p class="legend">Weakest: D1, 13 of 23 wrong. The 12 topics below cover all 32 missed questions.</p></div>`;
+H += `<div class="card0"><h2>🪜 5-step method for every question</h2><ol class="pat">` + METHOD.map(p => `<li><b>${p[0]}</b> ${p[1]}</li>`).join('') + `</ol></div>`;
+H += `<div class="card0"><h2>🔎 Constraint-word decoder</h2><table class="dec"><tr><th>The question says…</th><th>So the answer is usually…</th></tr>` + DECODE.map(d => `<tr><td>${d[0]}</td><td>${d[1]}</td></tr>`).join('') + `</table><p class="legend">Each topic below also has a 🎯 <b>How to pick</b> card with clue words, signs an option is wrong, and a worked example. Use the "🎯 How to pick" filter to see only those.</p></div>`;
 H += `<div class="card0"><h2>🧠 How to pick the right answer: patterns from my mistakes</h2><ol class="pat">` +
   PATTERNS.map(p => `<li><b>${p[0]}</b> ${p[1]}</li>`).join('') + `</ol></div>`;
 TOPICS.forEach((T, i) => {
@@ -444,10 +538,10 @@ TOPICS.forEach((T, i) => {
     T.d.map(d => `<span class="chip d">D${d}</span>`).join('') + `<span class="chip m">missed ${T.missed}</span><span class="chip rt" id="rt-${T.id}"></span><span class="chip ok" id="ok-${T.id}"></span></div><div class="tb">` +
     `<div class="miss"><b>Why I missed it:</b> ${T.why}</div>` +
     T.items.map((it, j) => {
-      const key = `${T.id}-${j}`;
+      const key = it.id;
       return `<div class="item" data-key="${key}" data-kind="${it.k}" data-w="${words(it.b + (it.a || '')) + (it.k === 'check' ? 25 : 0)}">
 <div class="ih"><span class="kind k-${it.k}">${KLBL[it.k]}</span><h3>${it.h}</h3><span class="ctl"><input type="checkbox" class="done" title="Understood / done"><button class="bm" title="Bookmark">🔖</button><span class="stars" title="Revisit priority">${[1, 2, 3].map(n => `<b data-n="${n}">★</b>`).join('')}</span></span></div>
-<div class="bd">${it.b}</div>${it.k === 'check' ? `<button class="reveal">Show answer</button><div class="ans">✔ ${it.a}</div>` : ''}</div>`;
+<div class="bd">${it.b}</div>${it.k === 'check' ? `<button class="reveal">Show answer</button><div class="ans">✔ ${it.a}</div>` : it.k === 'pick' ? `<button class="reveal">Show answer</button>` : ''}</div>`;
     }).join('') + `</div></section>`;
 });
 main.innerHTML = H;
