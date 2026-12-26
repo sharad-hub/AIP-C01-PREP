@@ -1,0 +1,8 @@
+{"prompt": "How many days of annual leave does a new Zenko Labs employee get?", "referenceResponse": "New employees get 20 days of paid annual leave per year, pro-rated in the first year; it rises to 25 days after three years.", "category": "hr"}
+{"prompt": "How many unused leave days can be carried over and until when?", "referenceResponse": "Up to 5 unused days can be carried over and must be used by 31 March.", "category": "hr"}
+{"prompt": "What is the hotel cap in London?", "referenceResponse": "London is a tier-1 city, so the nightly cap is USD 220 before taxes.", "category": "finance"}
+{"prompt": "Within how many days must expense claims be submitted?", "referenceResponse": "Within 30 days of returning; claims older than 90 days are rejected.", "category": "finance"}
+{"prompt": "Can I paste customer personal data into an external AI chatbot?", "referenceResponse": "No. Customer personal data is Restricted and must never be pasted into external AI tools; only the approved internal assistant may be used with internal or confidential data.", "category": "it"}
+{"prompt": "What does error E104 on the Sweep X2 mean and how do I fix it?", "referenceResponse": "E104 means the side brush is blocked: remove it with a coin, clear hair and threads, refit and restart; if it happens three times in a week replace the side brush (part SB-22).", "category": "support"}
+{"prompt": "How long is the Sweep X2 battery covered by warranty?", "referenceResponse": "The battery is covered for 12 months; the robot itself has a 2-year limited warranty.", "category": "support"}
+{"prompt": "Which Wi-Fi band does the Sweep X2 support?", "referenceResponse": "Only 2.4 GHz Wi-Fi networks.", "category": "support"}

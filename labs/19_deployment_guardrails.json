@@ -1,0 +1,14 @@
+{
+  "BlueGreenUpdatePolicy": {
+    "TrafficRoutingConfiguration": {
+      "Type": "CANARY",
+      "CanarySize": {"Type": "CAPACITY_PERCENT", "Value": 10},
+      "WaitIntervalInSeconds": 600
+    },
+    "TerminationWaitInSeconds": 300,
+    "MaximumExecutionTimeoutInSeconds": 3600
+  },
+  "AutoRollbackConfiguration": {
+    "Alarms": [{"AlarmName": "zenko-endpoint-5xx"}, {"AlarmName": "zenko-endpoint-latency-p90"}]
+  }
+}

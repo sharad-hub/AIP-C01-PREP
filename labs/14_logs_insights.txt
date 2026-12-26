@@ -1,0 +1,8 @@
+# Tokens per model
+fields modelId, input.inputTokenCount as inTok, output.outputTokenCount as outTok
+| stats count(*) as calls, sum(inTok) as input_tokens, sum(outTok) as output_tokens by modelId
+
+# Find requests from the Lab 13 app using requestMetadata
+fields @timestamp, requestId, requestMetadata.app, input.inputTokenCount
+| filter requestMetadata.app = "zenko-chat"
+| sort @timestamp desc | limit 20

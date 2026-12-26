@@ -1,0 +1,1 @@
+{"schemaVersion": "bedrock-conversation-2024", "system": [{"text": "You are Zenko Labs' support assistant."}], "messages": [{"role": "user", "content": [{"text": "My Sweep X2 shows E104"}]}, {"role": "assistant", "content": [{"text": "E104 means the side brush is blocked. Remove the brush, clear hair, refit it and restart."}]}]}

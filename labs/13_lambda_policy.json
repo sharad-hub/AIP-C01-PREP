@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InvokeNovaLiteThroughProfileWithGuardrail",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+      "Resource": [
+        "arn:aws:bedrock:us-west-2:ACCOUNT:inference-profile/us.amazon.nova-lite-v1:0",
+        "arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0"
+      ],
+      "Condition": {
+        "StringEquals": {"bedrock:GuardrailIdentifier": "arn:aws:bedrock:us-west-2:ACCOUNT:guardrail/GUARDRAIL_ID:1"}
+      }
+    },
+    {
+      "Sid": "UseTheGuardrail",
+      "Effect": "Allow",
+      "Action": "bedrock:ApplyGuardrail",
+      "Resource": "arn:aws:bedrock:us-west-2:ACCOUNT:guardrail/GUARDRAIL_ID"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Zenko Sweep X2 Robot Vacuum - Support FAQ
+
+Warranty. The Sweep X2 has a 2-year limited warranty from the date of purchase. The battery is covered for 12 months. To claim, open a ticket at support.zenkolabs.example with the serial number (on the underside, starting with SX2-) and proof of purchase.
+Refunds. Unused units can be returned within 30 days for a full refund. Opened units can be returned within 30 days minus a 10 percent restocking fee.
+
+Error codes
+E101 - Wheel stuck. Lift the robot, remove debris from both wheels, and restart.
+E102 - Cliff sensor dirty. Wipe the four cliff sensors underneath with a dry cloth.
+E103 - Dustbin missing. Re-insert the dustbin until it clicks.
+E104 - Side brush blocked. Remove the side brush with a coin, clear hair and threads, refit it, and restart. If E104 returns three times in a week, replace the side brush (part SB-22).
+E105 - Low battery during cleaning. Place the robot on the dock manually; check the dock contacts are clean.
+E201 - Wi-Fi setup failed. The Sweep X2 supports 2.4 GHz networks only; move closer to the router and retry in the app.
+
+Maintenance. Empty the bin after each run, clean the filter weekly, replace the filter every 3 months and the side brush every 6 months.
