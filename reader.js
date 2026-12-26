@@ -29,7 +29,7 @@ tr.rd-cur td{background:#fef08a!important}
 #rdp{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:40;display:none;
  flex-direction:column;gap:6px;width:min(96vw,640px);padding:8px 10px;border-radius:14px;
  background:#0f172a;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:13px}
-#rdp.on{display:flex}
+#rdp.on{display:flex}body.rd-on{padding-bottom:240px}
 #rdp .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
 #rdp button{border:0;background:#1e293b;color:#fff;border-radius:9px;min-width:38px;height:34px;font-size:16px;cursor:pointer;padding:0 9px}
 #rdp button#rdPlay{background:#14b8a6;min-width:50px}
@@ -291,14 +291,14 @@ tr.rd-cur td{background:#fef08a!important}
     if (!list.length) return;
     SS.cancel(); gen++;
     queue = list; playing = true; startFresh = true;
-    $('rdp').classList.add('on');
+    $('rdp').classList.add('on'); document.body.classList.add('rd-on');
     setBtn(); if (loadItem(i)) run();
   }
   function pause() { playing = false; gen++; clearTimeout(timer); clearInterval(tick); SS.cancel(); setBtn(); status('⏸ Paused'); }
   function resume() { if (!queue.length) { readFromTop(); return; } playing = true; setBtn(); status(''); run(); }
   function stop() {
     playing = false; gen++; clearTimeout(timer); clearInterval(tick); SS.cancel(); queue = []; steps = []; quiz = null;
-    markItem(null); qButtons(''); status(''); setBtn(); $('rdp').classList.remove('on');
+    markItem(null); qButtons(''); status(''); setBtn(); $('rdp').classList.remove('on'); document.body.classList.remove('rd-on');
   }
   const setBtn = () => { const b = $('rdPlay'); if (b) b.textContent = playing ? '⏸' : '▶'; };
   function readFromTop() {
