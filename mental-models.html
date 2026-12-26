@@ -44,6 +44,8 @@ td.why{width:27%}
 td.avoid{color:#7f1d1d;background:#fff7f7}
 tr.hide{display:none}
 mark{background:var(--hl);padding:0 1px;border-radius:3px}
+.sn{font-weight:700;color:#64748b;font-size:.85em;margin-right:4px}
+td.ctlc .sn{display:block;text-align:center;margin:0 0 2px}
 .tip{background:#ecfdf5;border-left:4px solid var(--ok);padding:8px 12px;border-radius:6px;margin-top:10px;font-size:.93em}
 .pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
 .pair{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
@@ -655,19 +657,19 @@ LAYERS.forEach((L, i) => {
   html += `<section class="layer" id="${L.id}">${head(L.id, i, L.t, L.q)}<div class="lb">`;
   if (L.special === 'phrases') {
     html += `<p class="small">The last sentence of a question usually sets the tie-breaker. Map the phrase first, then pick the service.</p><div class="phr">` +
-      PHRASES.map((p, j) => `<div class="row" data-key="${L.id}-${j}">${CTL}<b>"${esc(p[0])}"</b> → ${esc(p[1])}</div>`).join('') + `</div>`;
+      PHRASES.map((p, j) => `<div class="row" data-key="${L.id}-${j}">${CTL}<span class="sn">${j + 1}.</span> <b>"${esc(p[0])}"</b> → ${esc(p[1])}</div>`).join('') + `</div>`;
   } else {
     html += `<div class="ladder"><b class="t">Decision ladder: ask in order, stop at the first yes</b><ol>` +
       L.ladder.map(l => `<li>${esc(l[0])} <span class="arrow">→</span> <span class="svc">${esc(l[1])}</span></li>`).join('') + `</ol></div>`;
-    html += `<table><tr><th class="ctlh" title="✓ memorised · ⚑ revise">✓ ⚑</th><th>If the scenario says…</th><th>Pick</th><th>Why</th><th>Avoid / trap</th></tr>` +
-      L.rows.map((r, j) => `<tr class="row" data-key="${L.id}-${j}"><td class="ctlc">${CTL}</td><td class="cue">${esc(r[0])}</td><td class="pick">${esc(r[1])}</td><td class="why">${esc(r[2])}</td><td class="avoid">${esc(r[3])}</td></tr>`).join('') + `</table>`;
+    html += `<table><tr><th class="ctlh" title="# · ✓ memorised · ⚑ revise"># ✓ ⚑</th><th>If the scenario says…</th><th>Pick</th><th>Why</th><th>Avoid / trap</th></tr>` +
+      L.rows.map((r, j) => `<tr class="row" data-key="${L.id}-${j}"><td class="ctlc"><span class="sn">${j + 1}</span>${CTL}</td><td class="cue">${esc(r[0])}</td><td class="pick">${esc(r[1])}</td><td class="why">${esc(r[2])}</td><td class="avoid">${esc(r[3])}</td></tr>`).join('') + `</table>`;
     if (L.tip) html += `<div class="tip">💡 ${esc(L.tip)}</div>`;
   }
   html += `</div></section>`;
 });
 chips.insertAdjacentHTML('beforeend', `<a href="#pairs" id="ch-pairs">Confusable pairs</a><a href="#drill" id="ch-drill">Scenario drill</a>`);
 html += `<section class="block" id="pairs">${head('pairs', '⚖', 'Confusable pairs', 'The distractors the exam loves')}<div class="lb"><div class="pairs">` +
-  PAIRS.map((p, j) => `<div class="pair row" data-key="pairs-${j}"><h3>${CTL}${esc(p[0])}</h3><div class="vs"><div><b>${esc(p[1])}</b>${esc(p[2])}</div><div><b>${esc(p[3])}</b>${esc(p[4])}</div></div><div class="rule">✔ ${esc(p[5])}</div></div>`).join('') + `</div></div></section>`;
+  PAIRS.map((p, j) => `<div class="pair row" data-key="pairs-${j}"><h3>${CTL}<span class="sn">${j + 1}.</span> ${esc(p[0])}</h3><div class="vs"><div><b>${esc(p[1])}</b>${esc(p[2])}</div><div><b>${esc(p[3])}</b>${esc(p[4])}</div></div><div class="rule">✔ ${esc(p[5])}</div></div>`).join('') + `</div></div></section>`;
 html += `<section class="block" id="drill">${head('drill', '🎯', 'Scenario drill', 'Pick the service, then reveal')}<div class="lb"><div class="drill">` +
   DRILL.map((d, i) => `<div class="card row" data-key="drill-${i}">${CTL}<span class="tag">${esc(d[0])}</span><p>${i + 1}. ${esc(d[1])}</p><button class="show">Show answer</button><div class="ans"><b>✔ ${esc(d[2])}</b><br>${esc(d[3])}<br><span class="no">✘ ${esc(d[4])}</span></div></div>`).join('') + `</div></div></section>`;
 main.innerHTML = html;
@@ -780,6 +782,7 @@ document.querySelectorAll('nav.chips a').forEach(a => a.addEventListener('click'
 stats(); refresh();
 
 </script>
-<script src="bar.js?v=5"></script>
+<script src="bar.js?v=6"></script>
+<script src="reader.js?v=6"></script>
 </body>
 </html>

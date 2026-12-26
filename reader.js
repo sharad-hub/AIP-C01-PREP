@@ -21,9 +21,9 @@
 .rd,.rdt{border:1px solid var(--line,#e2e8f0);background:#fff;border-radius:7px;font-size:14px;line-height:22px;padding:0 6px;cursor:pointer}
 .rdt{font-size:.8em;line-height:20px;padding:1px 8px;border-radius:999px;white-space:nowrap}
 .rd:hover,.rdt:hover{background:#f0fdfa;border-color:#5eead4}
-.item.reading{outline:3px solid #14b8a6;outline-offset:2px}
-.rd-cur{background:#fef08a!important;box-shadow:0 0 0 3px #fef08a;border-radius:4px;transition:background .2s}
-tr.rd-cur td{background:#fef08a!important}
+.reading{outline:3px solid #14b8a6!important;outline-offset:2px}
+.rd-cur{background:#fef08a!important;box-shadow:0 0 0 3px #fef08a;border-radius:4px}
+tr.rd-cur td,main tr.row td.rd-cur{background:#fef08a!important}
 .item th.sn,.item td.sn{width:1.8em;text-align:center;color:#64748b;font-weight:700;padding-left:3px;padding-right:3px}
 .item.reading .bd tr,.item.reading .bd li,.item.reading .bd p{cursor:pointer}
 .item.quizzing .opts li{cursor:pointer}.item.quizzing .opts li:hover{border-color:#14b8a6}
@@ -63,9 +63,15 @@ tr.rd-cur td{background:#fef08a!important}
   /* ---------- text helpers ---------- */
   const clean = s => s
     .replace(/\p{Extended_Pictographic}|\uFE0F/gu, ' ')
+    .replace(/\be\.g\.,?/gi, 'for example,').replace(/\bi\.e\.,?/gi, 'that is,').replace(/\bvs\.?(?=\s)/gi, 'versus').replace(/\betc\./gi, 'and so on.')
+    .replace(/≈\s*/g, 'about ').replace(/~(?=\d)/g, 'about ').replace(/×/g, ' times ').replace(/\s&\s|&amp;/g, ' and ').replace(/…/g, '')
+    .replace(/\b(us|eu|apac|global|jp|au|ca)\.(?=[\s/),])/g, '$1 dot').replace(/\bw\/\s/g, 'with ')
+    .replace(/\bKBs\b/g, 'knowledge bases').replace(/\bKB\b/g, 'knowledge base').replace(/\bFMs\b/g, 'foundation models').replace(/\bFM\b/g, 'foundation model')
+    .replace(/\ban (foundation|knowledge)/gi, 'a $1').replace(/\bIaC\b/g, 'infrastructure as code').replace(/\bTTFT\b/g, 'time to first token').replace(/\bPOC\b/g, 'proof of concept')
+    .replace(/\(\+\s*/g, '(plus ').replace(/([\w)])\s*\+\s*(?=[\w(])/g, '$1 plus ')
     .replace(/\band\/or\b/g, 'and or').replace(/\s*→\s*(then\s+)?/g, ', then ').replace(/[✔✓✘✗]/g, ' ')
     .replace(/≤/g, ' up to ').replace(/≥/g, ' at least ').replace(/\s<\s?/g, ' less than ').replace(/\s>\s?/g, ' more than ')
-    .replace(/\{\{(\w+)\}\}/g, ' $1 ').replace(/\s\/\s|\b\/\b/g, ' or ').replace(/\s\+\s/g, ' plus ').replace(/\s=\s/g, ' set to ')
+    .replace(/\{\{(\w+)\}\}/g, ' $1 ').replace(/\s\/\s|\b\/\b/g, ' or ').replace(/\s\+\s/g, ' plus ').replace(/\s=\s/g, ': ')
     .replace(/[_`|]/g, ' ').replace(/\s+/g, ' ').trim();
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const BLOCK = 'p,ul,ol,table,div,li,tr,h2,h3,h4,h5,pre';
@@ -89,7 +95,9 @@ tr.rd-cur td{background:#fef08a!important}
     trap: ['Careful. These are the traps.', 'Watch out for these traps.'],
     pick: ['Now let\'s practise picking the answer.', 'Let\'s see how to pick the right option.'],
     check: ['Quick check.', 'Let\'s test you.', 'Time for a quick question.'],
-    svc: ['Next service.', 'Let\'s look at this service.'], d: ['Look at this diagram.'],
+    svc: ['Next service.', 'Let\'s look at this service.'], s: ['Next service.', 'Let\'s look at this service.'],
+    c: ['Here\'s a concept.', 'Let\'s understand this.'], cmp: ['Let\'s compare.', 'Here\'s a comparison.'], mm: ['Here\'s a memory hook.', 'An easy way to remember this.'],
+    d: ['Look at this diagram.', 'Picture this.'], dia: ['Look at this diagram.', 'Let\'s picture the big picture.'],
   };
   function say(S, text, el, after = 700) {
     const ss = sentences(clean(text));
@@ -121,7 +129,13 @@ tr.rd-cur td{background:#fef08a!important}
       if (n.nodeType === 3) { inline += n.textContent; return; }
       if (n.nodeType !== 1) return;
       const tag = n.tagName;
-      if (/^(BUTTON|INPUT|SCRIPT|STYLE|svg|SVG)$/.test(tag) || n.classList.contains('ctl') || n.classList.contains('dgw')) return;
+      if (n.classList.contains('dgw')) {
+        const labels = [...n.querySelectorAll('text')].map(t => { const ts = t.querySelectorAll('tspan'); return clean(ts.length ? [...ts].map(x => x.textContent).join(' ') : t.textContent); }).filter(x => /\w/.test(x));
+        const uniq = [...new Set(labels)].slice(0, 14);
+        if (uniq.length) say(S, 'The diagram shows: ' + uniq.join(', ') + '.', n, 1000);
+        return;
+      }
+      if (/^(BUTTON|INPUT|SCRIPT|STYLE|svg|SVG)$/.test(tag) || n.classList.contains('ctl')) return;
       if (!n.matches(BLOCK) && isLeaf(n)) { inline += n.textContent; return; }
       flush();
       if (tag === 'TABLE') {
@@ -155,20 +169,22 @@ tr.rd-cur td{background:#fef08a!important}
     lis.forEach(li => { const sp = li.querySelector('span'); if (sp) say(S, letter(li) + ': ' + sp.textContent, li, 800); });
   }
   function topicIntro(S, sec, idx) {
-    const h = sec.querySelector('.th h2'), n = sec.querySelector('.th .n'), why = sec.querySelector('.miss,.intro');
-    S.push({t: 'say', text: (idx ? 'Next topic. ' : '') + (n ? 'Topic ' + n.textContent + '. ' : '') + clean(h ? h.textContent : '') + '.', el: h, after: 1100});
+    const h = sec.querySelector('.th h2, .lh h2'), n = sec.querySelector('.th .n, .lh .num'), why = sec.querySelector('.miss,.intro,.lb > p.small'), q = sec.querySelector('.lh .q');
+    const num = n && /\w/.test(n.textContent) ? (MM ? 'Layer ' : 'Topic ') + n.textContent.trim() + '. ' : '';
+    S.push({t: 'say', text: (idx ? 'Next topic. ' : '') + num + clean(h ? h.textContent : '') + '.', el: h, after: 1100});
+    if (q) say(S, 'The question it answers: ' + q.textContent, q, 1000);
     if (why && P.teach) say(S, why.textContent, why, 1200);
   }
   function lesson(el, newTopic, idx) {
     const S = [], kind = el.dataset.kind, sec = el.closest('section');
     if (newTopic && sec) topicIntro(S, sec, idx);
+    if (MM) { mmLesson(el, S); S.push({t: 'wait', ms: 1100}); return S; }
     const h = el.querySelector('h3'), kl = el.querySelector('.kind');
     const ht = h ? clean(h.textContent) : '', kt = kl ? kl.textContent.trim() : '';
     if (P.teach && INTRO[kind]) S.push({t: 'say', text: pick(INTRO[kind]), el: kl || h, after: 450});
     else if (!P.teach && kt && kt !== ht) S.push({t: 'say', text: kt + '.', el: kl, after: 300});
     if (ht && ht !== kt && !/^self-check$/i.test(ht)) S.push({t: 'say', text: ht + '.', el: h, after: 900});
     const bd = el.querySelector('.bd'); if (bd) walk(S, bd);
-    const cap = el.querySelector('.cap'); if (cap) say(S, cap.textContent, cap, 900);
     const ans = el.querySelector('.ans');
     if (ans && P.ans) {
       S.push({t: 'think', item: el});
@@ -180,11 +196,68 @@ tr.rd-cur td{background:#fef08a!important}
     return S;
   }
 
+  /* ---------- page mode ---------- */
+  const MM = !!document.querySelector('main section.layer');            // mental-models page
+  const UNIT = MM ? 'main .ladder, main .row, main .tip' : 'main .item';
+  const isUnit = el => el && el.matches && el.matches(UNIT);
+
+  /* mental-models lessons: ladder · scenario row · phrase · pair · drill card · tip */
+  const txt = el => { if (!el) return ''; const c = el.cloneNode(true); c.querySelectorAll('.ctl,.sn,button').forEach(x => x.remove()); return c.textContent.trim(); };
+  function mmLesson(el, S) {
+    const sn = el.querySelector('.sn'), n = sn ? sn.textContent.replace(/\D/g, '') : '';
+    if (el.classList.contains('ladder')) {
+      const t = el.querySelector('.t');
+      if (P.teach) S.push({t: 'say', text: 'Let\'s start with the decision ladder.', el: t, after: 450});
+      S.push({t: 'say', text: 'Ask these questions in order, and stop at the first yes.', el: t, after: 900});
+      [...el.querySelectorAll('li')].forEach((li, i) => {
+        const svc = li.querySelector('.svc'), qn = li.textContent.replace(svc ? svc.textContent : '', '').replace(/→/g, '');
+        say(S, `Question ${i + 1}. ${qn}`, li, 700);
+        if (svc) say(S, `If yes, pick: ${svc.textContent}.`, li, 1000);
+      });
+    } else if (el.tagName === 'TR') {
+      const tbl = el.closest('table'), first = tbl && tbl.querySelector('tr.row') === el;
+      if (first && P.teach) S.push({t: 'say', text: 'Now the scenario table. Each row gives the clue words, the pick, the reason, and the trap to avoid.', el: tbl.rows[0], after: 900});
+      const get = c => { const x = el.querySelector('.' + c); return x ? clean(x.textContent).replace(/[.;,]+$/, '') : ''; };
+      say(S, `Scenario ${n}. If the scenario says: ${get('cue')}.`, el.querySelector('.cue'), 800);
+      say(S, `Pick: ${get('pick')}.`, el.querySelector('.pick'), 600);
+      say(S, `Why: ${get('why')}.`, el.querySelector('.why'), 600);
+      say(S, `Avoid: ${get('avoid')}.`, el.querySelector('.avoid'), 900);
+    } else if (el.classList.contains('pair')) {
+      const h = el.querySelector('h3');
+      if (P.teach && n === '1') S.push({t: 'say', text: 'Now the confusable pairs. These are the distractors the exam loves.', el: h, after: 800});
+      say(S, `Pair ${n}. ${txt(h)}.`, h, 800);
+      el.querySelectorAll('.vs > div').forEach(d => { const b = d.querySelector('b'); say(S, (b ? b.textContent + ': ' + d.textContent.replace(b.textContent, '') : d.textContent), d, 700); });
+      const r = el.querySelector('.rule'); if (r) say(S, 'The rule: ' + r.textContent, r, 1000);
+    } else if (el.classList.contains('card')) {
+      const tag = el.querySelector('.tag'), q = el.querySelector('p'), ans = el.querySelector('.ans');
+      if (P.teach) S.push({t: 'say', text: pick(['Quick check.', 'Let\'s test you.', 'Your turn.']), el: tag, after: 450});
+      if (tag) say(S, `Drill ${(q.textContent.match(/^\s*(\d+)/) || ['', ''])[1]}, on ${txt(tag)}.`, tag, 500);
+      say(S, txt(q).replace(/^\s*\d+\.\s*/, ''), q, 900);
+      if (ans && P.ans) {
+        S.push({t: 'think', item: el}); S.push({t: 'reveal', item: el});
+        const b = ans.querySelector('b'), no = ans.querySelector('.no');
+        if (b) say(S, (P.teach ? 'Here\'s the answer. ' : 'Answer: ') + b.textContent, b, 700);
+        const why = ans.textContent.replace(b ? b.textContent : '', '').replace(no ? no.textContent : '', '');
+        if (/\w/.test(why)) say(S, why, ans, 700);
+        if (no) say(S, 'Not: ' + no.textContent, no, 900);
+        if (P.teach) S.push({t: 'rate', item: el});
+      }
+    } else if (el.classList.contains('tip')) {
+      say(S, (P.teach ? 'And a final tip. ' : 'Tip. ') + txt(el), el, 1000);
+    } else {                                                   // phrase rows
+      const b = el.querySelector('b');
+      if (P.teach && n === '1') S.push({t: 'say', text: 'Let\'s decode the common exam phrases.', el, after: 700});
+      const rest = txt(el).replace(b ? b.textContent : '', '').replace(/^\s*→\s*/, '');
+      say(S, `Phrase ${n}. ${b ? b.textContent : ''}`, el, 500);
+      say(S, `It means: ${rest}`, el, 1000);
+    }
+  }
+
   /* ---------- player state ---------- */
   let queue = [], qi = 0, steps = [], si = 0, playing = false, gen = 0, timer = 0, tick = 0, voices = [], quiz = null, startFresh = true;
   const $ = id => document.getElementById(id);
-  const visible = el => el.style.display !== 'none' && (!el.closest('section') || el.closest('section').style.display !== 'none');
-  const allItems = () => [...document.querySelectorAll('.item')].filter(visible);
+  const visible = el => { for (let n = el; n && n !== document.body; n = n.parentElement) if (n.style && n.style.display === 'none') return false; return true; };
+  const allItems = () => [...document.querySelectorAll(UNIT)].filter(visible);
   const status = t => { $('rdSay').textContent = t || ''; };
 
   function loadVoices() {
@@ -200,14 +273,16 @@ tr.rd-cur td{background:#fef08a!important}
     if (el && el !== queue[qi]) el.classList.add('rd-cur');
   }
   function markItem(el) {
-    document.querySelectorAll('.item.reading').forEach(x => x.classList.remove('reading', 'quizzing'));
+    document.querySelectorAll('.reading').forEach(x => x.classList.remove('reading', 'quizzing'));
     hl(null);
     if (!el) return;
     el.classList.add('reading');
     const sec = el.closest('section'); if (sec) sec.classList.remove('collapsed');
     el.scrollIntoView({behavior: 'smooth', block: 'center'});
-    const h = el.querySelector('h3'), sh = sec && sec.querySelector('.th h2');
-    $('rdNow').textContent = '🔊 ' + (sh ? sh.textContent.split(':')[0] + ' · ' : '') + (h ? h.textContent : '') + `  (${qi + 1}/${queue.length})`;
+    const sh = sec && sec.querySelector('.th h2, .lh h2');
+    const lab = MM ? (el.classList.contains('ladder') ? 'Decision ladder' : el.classList.contains('tip') ? 'Tip' : (el.querySelector('.cue, h3, b, p') || el).textContent)
+      : (el.querySelector('h3') || el).textContent;
+    $('rdNow').textContent = '🔊 ' + (sh ? sh.textContent.split(':')[0] + ' · ' : '') + lab.trim().slice(0, 90) + `  (${qi + 1}/${queue.length})`;
   }
   const scale = ms => Math.round(ms * (P.teach ? 1 : 0.45) / Math.max(0.75, P.rate));
   function speak(text, my, done) {
@@ -243,7 +318,7 @@ tr.rd-cur td{background:#fef08a!important}
       later(scale(s.ms), my, next);
     } else if (s.t === 'reveal') {
       s.item.classList.add('open'); s.item.classList.remove('quizzing');
-      const b = s.item.querySelector('.reveal'); if (b) b.textContent = 'Hide answer';
+      const b = s.item.querySelector('.reveal, .show'); if (b) b.textContent = 'Hide answer';
       next();
     } else if (s.t === 'think') {
       hl(null);
@@ -430,8 +505,8 @@ tr.rd-cur td{background:#fef08a!important}
     if (a === 'skip') { answerQuiz(null); return; }
     qButtons(''); status(''); gen++; SS.cancel(); clearInterval(tick);
     if (!playing) { playing = true; setBtn(); }
-    if (a === 'got' && item) { const cb = item.querySelector('.done'); if (cb && !cb.checked) cb.click(); steps.splice(si + 1, 0, {t: 'say', text: pick(['Great.', 'Nice.', 'Good job.']), after: 500}); }
-    if (a === 'again' && item) { const st = item.querySelector('.stars b[data-n="2"]'); if (st && !st.classList.contains('on')) st.click(); steps.splice(si + 1, 0, {t: 'say', text: 'Okay, I\'ve starred it for revision.', after: 500}); }
+    if (a === 'got' && item) { const cb = item.querySelector('.done, .mem'); if (cb && !cb.checked) cb.click(); steps.splice(si + 1, 0, {t: 'say', text: pick(['Great.', 'Nice.', 'Good job.']), after: 500}); }
+    if (a === 'again' && item) { const st = item.querySelector('.stars b[data-n="2"], .flag'); if (st && !st.classList.contains('on')) st.click(); steps.splice(si + 1, 0, {t: 'say', text: MM ? 'Okay, I\'ve flagged it for revision.' : 'Okay, I\'ve starred it for revision.', after: 500}); }
     next();
   });
   loadVoices(); if (SS.onvoiceschanged !== undefined) SS.onvoiceschanged = loadVoices;
@@ -488,12 +563,13 @@ tr.rd-cur td{background:#fef08a!important}
     b.onclick = readFromTop;
   }
   // 🔊 per card + per topic
-  document.querySelectorAll('.item').forEach(el => {
+  document.querySelectorAll(UNIT).forEach(el => {
     const ctl = el.querySelector('.ctl'); if (!ctl) return;
-    const b = document.createElement('button'); b.className = 'rd'; b.textContent = '🔊'; b.title = 'Read this card aloud (then continue)';
+    const b = document.createElement('button'); b.className = 'rd'; b.textContent = '🔊'; b.title = 'Read this aloud (then continue)';
     ctl.insertBefore(b, ctl.firstChild);
+    if (MM && el.dataset.orig !== undefined) el.dataset.orig = el.innerHTML;
   });
-  document.querySelectorAll('section.topic > .th').forEach(th => {
+  document.querySelectorAll('section.topic > .th, main section > .lh').forEach(th => {
     const b = document.createElement('button'); b.className = 'rdt'; b.textContent = '🔊 Read topic'; b.title = 'Read this topic aloud';
     const h2 = th.querySelector('h2'); h2 && h2.nextSibling ? th.insertBefore(b, h2.nextSibling) : th.appendChild(b);
   });
@@ -505,7 +581,7 @@ tr.rd-cur td{background:#fef08a!important}
       answerQuiz(quiz.s.lis.indexOf(t.closest('li'))); return;
     }
     const cur = queue[qi];
-    if (cur && cur.contains(t) && !t.closest('.ctl,button,input,a,.opts')) {
+    if (cur && cur.contains(t) && !t.closest('.ctl,button,input,label,a,.opts')) {
       for (let n = t; n && n !== cur; n = n.parentElement) {
         const k = steps.findIndex(s => s.t === 'say' && s.el === n);
         if (k >= 0) { e.stopPropagation(); e.preventDefault(); if (!playing) { playing = true; setBtn(); } goStep(groupStart(k)); return; }
@@ -513,7 +589,7 @@ tr.rd-cur td{background:#fef08a!important}
     }
     if (t.classList.contains('rd')) {
       e.stopPropagation(); e.preventDefault();
-      const list = allItems(), el = t.closest('.item');
+      const list = allItems(), el = t.closest(UNIT.replace(/main /g, ''));
       if (playing && queue[qi] === el) { pause(); return; }
       start(list, Math.max(0, list.indexOf(el)));
     } else if (t.classList.contains('rdt')) {
