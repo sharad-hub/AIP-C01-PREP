@@ -51,7 +51,8 @@ section.collapsed .tb{display:none}
 .item .ih h3{margin:0;font-size:.98rem;flex:1}
 .kind{font-size:.68em;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 6px;white-space:nowrap;margin-top:2px}
 .k-concept{background:#e0f2fe;color:#075985}.k-remember{background:#dcfce7;color:#166534}.k-rule{background:#ede9fe;color:#5b21b6}
-.k-trap{background:#fee2e2;color:#991b1b}.k-pick{background:#ffedd5;color:#9a3412}.k-check{background:#fef9c3;color:#854d0e}.k-flow{background:#ccfbf1;color:#115e59}
+.k-trap{background:#fee2e2;color:#991b1b}.k-pick{background:#ffedd5;color:#9a3412}.k-lab{background:#e0e7ff;color:#3730a3}
+.item pre{background:#0f172a;color:#e2e8f0;padding:8px 10px;border-radius:8px;overflow:auto;font-size:.82em;line-height:1.45;white-space:pre}.k-check{background:#fef9c3;color:#854d0e}.k-flow{background:#ccfbf1;color:#115e59}
 .item .bd{margin-top:6px}
 .item .bd p{margin:.35em 0}.item .bd ul{margin:.3em 0;padding-left:20px}.item .bd li{margin:2px 0}
 .item table{border-collapse:collapse;width:100%;font-size:.92em;margin:.4em 0}
@@ -145,7 +146,7 @@ mark{background:#fef08a;border-radius:3px;padding:0 1px}
 <button data-v="all" class="on">All domains</button><button data-v="1">D1</button><button data-v="2">D2</button><button data-v="3">D3</button><button data-v="4">D4</button><button data-v="5">D5</button>
 </div>
 <div class="seg" id="kindf">
-<button data-v="all" class="on">All types</button><button data-v="concept">Concept</button><button data-v="remember">Remember</button><button data-v="rule">Rule</button><button data-v="trap">Trap</button><button data-v="pick">🎯 How to pick</button><button data-v="check">Self-check</button>
+<button data-v="all" class="on">All types</button><button data-v="concept">Concept</button><button data-v="remember">Remember</button><button data-v="rule">Rule</button><button data-v="trap">Trap</button><button data-v="pick">🎯 How to pick</button><button data-v="lab">🧪 Lab</button><button data-v="check">Self-check</button>
 </div>
 <button class="tool" id="exp">Open all</button><button class="tool" id="col">Close all</button><button class="tool" id="rst">Reset marks</button>
 <div class="prog" id="prog"></div>
@@ -513,6 +514,32 @@ TOPICS.forEach(T => {
   T.items.splice(at < 0 ? T.items.length : at, 0, {k: 'pick', id: `${T.id}-pick`, h: 'How to pick the answer: clue words, wrong-answer signs, worked example', b});
 });
 
+/* ---- hands-on lab cards (placed right after a given item) ---- */
+const LABS = {
+prompt: {after: 1, id: 'prompt-lab', h: 'Hands-on lab (≈45 min, < 1 cent): the prompt ARN as modelId, end to end', b: `
+<p>Proves the card above in your own account. Script: <a href="labs/06b_prompt_mgmt_e2e_v2.py" download><code>06b_prompt_mgmt_e2e_v2.py</code></a> (standalone; pauses before each step; <code>--auto</code> runs straight through; <code>--cleanup</code> deletes everything).</p>
+<div class="flow"><span>create_prompt → DRAFT</span><i>→</i><span>create_prompt_version → <b>:1</b></span><i>→</i><span>app: Converse(modelId = <b>version ARN</b>, promptVariables)</span><i>→</i><span>Bedrock loads model + system + settings from v1</span></div>
+<table><tr><th>Step</th><th>Do</th><th>✅ What you should see</th></tr>
+<tr><td>Create</td><td><code>create_prompt</code>: CHAT template, system prompt, user message with <code>{{plant_id}}</code> <code>{{language}}</code> <code>{{facts}}</code>, model Nova Lite, temperature 0.2, two variants (formal, casual)</td><td>Prompt ARN with <b>no</b> <code>:number</code>: the DRAFT</td></tr>
+<tr><td>Inspect</td><td><code>get_prompt</code></td><td>Both variants with their model, settings and variables</td></tr>
+<tr><td>Version</td><td><code>create_prompt_version</code></td><td>ARN ends in <code>:1</code>; console shows Draft + Version 1</td></tr>
+<tr><td>Call</td><td><code>converse(modelId=V1, promptVariables={"plant_id":{"text":"P-17"}, "language":{"text":"English"}, "facts":{"text":"…"}})</code></td><td>Up to 4 English bullets using only the facts, though the request had no system prompt, model or temperature</td></tr>
+<tr><td>Reuse</td><td>Same ARN, plant P-03, <code>German</code></td><td>German answer: values go in variables, not in new versions</td></tr>
+<tr><td>Chat</td><td>Add <code>messages=[assistant: first answer, user: "What should the night shift check first?"]</code></td><td>Follow-up answer: your messages are <b>appended after</b> the prompt's own</td></tr>
+<tr><td>Rules</td><td>Also send <code>inferenceConfig</code>, then <code>system</code></td><td><code>ValidationException</code> both times: those live in the prompt</td></tr>
+<tr><td>Release</td><td><code>update_prompt</code> (add "end with a safety reminder") → version 2; call v1 and v2</td><td>Only v2 has the reminder: v1 is frozen; rollback = use the v1 ARN</td></tr>
+<tr><td>Variants</td><td>Console → Prompt management → Compare variants → set the winner as default → Create version</td><td>The app switches only when it gets the new ARN</td></tr>
+<tr><td>Clean up</td><td><code>--cleanup</code></td><td>Draft and all versions deleted</td></tr></table>
+<pre>r = rt.converse(
+    modelId="arn:aws:bedrock:us-west-2:&lt;account&gt;:prompt/ABC123:1",   # prompt VERSION ARN
+    promptVariables={"plant_id": {"text": "P-17"},
+                     "language": {"text": "English"},
+                     "facts":    {"text": "Line 2 stopped 40 min; output 92% of plan."}})
+# NOT allowed with a prompt ARN: system, inferenceConfig, toolConfig, additionalModelRequestFields</pre>
+<div class="mn">App sends: version ARN + variables (+ optional messages). Version supplies: model, system prompt, settings, tools.</div>`}
+};
+TOPICS.forEach(T => { const L = LABS[T.id]; if (L) T.items.splice(L.after + 1, 0, {k: 'lab', id: L.id, h: L.h, b: L.b}); });
+
 /* =============================================================================================
    RENDER
    ============================================================================================= */
@@ -521,7 +548,7 @@ let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e)
 const save = () => localStorage.setItem(KEY, JSON.stringify(ST));
 const get = k => ST[k] || {};
 const setv = (k, p) => { ST[k] = {...ST[k], ...p}; const s = ST[k]; if (!s.d && !s.b && !s.s) delete ST[k]; save(); };
-const KLBL = {pick:'How to pick', concept:'Concept', remember:'Remember', rule:'Rule', trap:'Trap', check:'Self-check'};
+const KLBL = {lab:'Hands-on lab', pick:'How to pick', concept:'Concept', remember:'Remember', rule:'Rule', trap:'Trap', check:'Self-check'};
 const words = h => (h.replace(/<[^>]+>/g, ' ').match(/\S+/g) || []).length;
 
 const main = document.getElementById('main'), toc = document.getElementById('toc');
@@ -625,6 +652,6 @@ if (matchMedia('(max-width:760px)').matches) document.querySelectorAll('section.
 items.forEach(paint); stats(); refresh();
 </script>
 <script src="bar.js?v=6"></script>
-<script src="reader.js?v=6"></script>
+<script src="reader.js?v=7"></script>
 </body>
 </html>

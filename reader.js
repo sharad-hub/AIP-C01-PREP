@@ -93,6 +93,7 @@ tr.rd-cur td,main tr.row td.rd-cur{background:#fef08a!important}
     remember: ['Remember this.', 'Note this down.', 'This one is worth remembering.'],
     rule: ['Here\'s the rule that picks the answer.', 'Now, the decision rule.'],
     trap: ['Careful. These are the traps.', 'Watch out for these traps.'],
+    lab: ['Hands-on lab time. Here are the steps.', 'Let\'s practise this hands-on.'],
     pick: ['Now let\'s practise picking the answer.', 'Let\'s see how to pick the right option.'],
     check: ['Quick check.', 'Let\'s test you.', 'Time for a quick question.'],
     svc: ['Next service.', 'Let\'s look at this service.'], s: ['Next service.', 'Let\'s look at this service.'],
@@ -135,6 +136,7 @@ tr.rd-cur td,main tr.row td.rd-cur{background:#fef08a!important}
         if (uniq.length) say(S, 'The diagram shows: ' + uniq.join(', ') + '.', n, 1000);
         return;
       }
+      if (tag === 'PRE') { say(S, 'There is a code example on screen.', n, 700); return; }
       if (/^(BUTTON|INPUT|SCRIPT|STYLE|svg|SVG)$/.test(tag) || n.classList.contains('ctl')) return;
       if (!n.matches(BLOCK) && isLeaf(n)) { inline += n.textContent; return; }
       flush();
