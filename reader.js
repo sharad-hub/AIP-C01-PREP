@@ -12,7 +12,7 @@
   const SS = window.speechSynthesis;
   if (!SS || !window.SpeechSynthesisUtterance) return;
   const PKEY = 'aip_reader_prefs';
-  let P = {rate: 1, voice: '', cont: true, ans: true, teach: true, wait: true, think: 6};
+  let P = {rate: 1, voice: '', cont: true, ans: true, teach: true, wait: true, think: 6, min: false, pos: null, bar: null};
   try { P = {...P, ...JSON.parse(localStorage.getItem(PKEY))}; } catch (e) {}
   const saveP = () => localStorage.setItem(PKEY, JSON.stringify(P));
 
@@ -37,13 +37,31 @@ tr.rd-cur td{background:#fef08a!important}
 #rdp button#rdPlay{background:#14b8a6;min-width:50px}
 #rdp select{background:#1e293b;color:#fff;border:1px solid #334155;border-radius:8px;height:32px;max-width:170px;font-size:12px}
 #rdp label{display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap}
+#rdTop{display:flex;align-items:center;gap:6px}
+#rdGrip{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:#94a3b8;font-size:18px;line-height:1;padding:4px 6px;border-radius:6px;background:#1e293b}
+#rdGrip:active{cursor:grabbing}
+#rdp button#rdMin{min-width:30px;height:28px;font-size:14px;background:#334155}
+#rdTop #rdNow{flex:1;min-width:0}
+#rdp.min{width:auto!important;right:auto!important;padding:6px 8px;gap:4px}
+#rdSay:empty{display:none}
+#rdp.min #rdNow,#rdp.min #rdSet,#rdp.min #rdRate,#rdp.min #rdGear,#rdp.min #rdStop,#rdp.min #rdUp,#rdp.min #rdPrev{display:none!important}
+#rdp.min #rdSay:empty{display:none}
+#rdp.min{flex-direction:row;align-items:center}
+#rdp.min .row{flex-wrap:nowrap}
+#rdp.moved{transform:none!important;right:auto!important;bottom:auto!important}
+#rdWake{font-size:11px;color:#94a3b8;text-align:center}
 #rdNow{text-align:center;font-size:12px;color:#99f6e4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #rdSay{text-align:center;font-size:13px;color:#fde68a;min-height:1em}
 #rdQ{display:none}#rdQ.on{display:flex}
 #rdQ button{background:#4f46e5;font-weight:700;font-size:15px}#rdQ button.sel{background:#a5b4fc;color:#1e1b4b}
 #rdQ button.ok{background:#16a34a}#rdQ button.alt{background:#334155;font-weight:400;font-size:13px}
 #rdSet{display:none}#rdSet.on{display:flex}
-@media(max-width:760px){#rdp button{min-width:34px;padding:0 7px}.rd{font-size:17px;line-height:26px}#rdp{left:8px;right:8px;width:auto;transform:none;bottom:max(70px,calc(env(safe-area-inset-bottom) + 64px))}#rdp select{max-width:130px}}
+@media(max-width:760px){#rdp button{min-width:34px;padding:0 7px}.rd{font-size:17px;line-height:26px}#rdp{left:8px;right:8px;width:auto;transform:none;bottom:max(70px,calc(env(safe-area-inset-bottom) + 64px))}#rdp.moved:not(.min){width:calc(100vw - 16px)}#rdp select{max-width:130px}}
+/* compact header + filter bar */
+body.hdr-mini header{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}body.hdr-mini header p,body.hdr-mini header nav{display:none}body.hdr-mini header h1{font-size:1.1rem;margin:0}
+body.hdr-mini .bar{padding:6px 10px;gap:6px}body.hdr-mini .bar .seg,body.hdr-mini .bar .prog,body.hdr-mini .bar .tool:not(#rdAll):not(#barMin){display:none!important}
+body.hdr-mini .bar input[type=search]{padding:6px 9px}
+#barMin{font-weight:600}#barMin .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f97316;margin-left:4px;vertical-align:middle}
 @media print{.rd,.rdt,#rdp{display:none!important}}
 </style>`);
 
@@ -301,14 +319,34 @@ tr.rd-cur td{background:#fef08a!important}
   function start(list, i = 0) {
     if (!list.length) return;
     SS.cancel(); gen++;
-    queue = list; playing = true; startFresh = true;
+    queue = list; playing = true; startFresh = true; wakeOn();
     $('rdp').classList.add('on'); document.body.classList.add('rd-on');
     setBtn(); if (loadItem(i)) run();
   }
-  function pause() { playing = false; gen++; clearTimeout(timer); clearInterval(tick); SS.cancel(); setBtn(); status('⏸ Paused'); }
-  function resume() { if (!queue.length) { readFromTop(); return; } playing = true; setBtn(); status(''); run(); }
+  /* keep the screen on while reading (Screen Wake Lock API: Safari 16.4+, Chrome, Edge) */
+  let wake = null;
+  async function wakeOn() {
+    if (!('wakeLock' in navigator) || wake || document.visibilityState !== 'visible') { wakeNote(); return; }
+    try { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; wakeNote(); }); } catch (e) { wake = null; }
+    wakeNote();
+  }
+  function wakeOff() { if (wake) { wake.release().catch(() => {}); wake = null; } wakeNote(); }
+  function wakeNote() {
+    const w = $('rdWake'); if (!w) return;
+    w.textContent = !('wakeLock' in navigator) ? '⚠️ This browser can\'t keep the screen on. Set Auto-Lock to Never while listening.'
+      : wake ? '☀️ Screen stays on while reading' : '';
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && playing) {
+      wakeOn();
+      // the browser may have dropped speech while hidden: restart the current line
+      if (!SS.speaking && steps[si] && (steps[si].t === 'say' || steps[si].t === 'wait')) { gen++; SS.cancel(); run(); }
+    }
+  });
+  function pause() { wakeOff(); playing = false; gen++; clearTimeout(timer); clearInterval(tick); SS.cancel(); setBtn(); status('⏸ Paused'); }
+  function resume() { if (!queue.length) { readFromTop(); return; } playing = true; wakeOn(); setBtn(); status(''); run(); }
   function stop() {
-    playing = false; gen++; clearTimeout(timer); clearInterval(tick); SS.cancel(); queue = []; steps = []; quiz = null;
+    wakeOff(); playing = false; gen++; clearTimeout(timer); clearInterval(tick); SS.cancel(); queue = []; steps = []; quiz = null;
     markItem(null); qButtons(''); status(''); setBtn(); $('rdp').classList.remove('on'); document.body.classList.remove('rd-on');
   }
   const setBtn = () => { const b = $('rdPlay'); if (b) b.textContent = playing ? '⏸' : '▶'; };
@@ -355,7 +393,7 @@ tr.rd-cur td{background:#fef08a!important}
 
   /* ---------- UI ---------- */
   document.body.insertAdjacentHTML('beforeend', `<div id="rdp" role="region" aria-label="Read aloud player">
-<div id="rdNow"></div><div id="rdSay" aria-live="polite"></div>
+<div id="rdTop"><span id="rdGrip" title="Drag to move">⠿</span><div id="rdNow"></div><button id="rdMin" title="Minimise / expand">▁</button></div><div id="rdSay" aria-live="polite"></div>
 <div class="row" id="rdQ"></div>
 <div class="row">
 <button id="rdPrev" title="Previous card (Alt+←)">⏮</button><button id="rdPlay" title="Play / pause (Alt+R)">▶</button><button id="rdNext" title="Next card (Alt+→)">⏭</button><button id="rdStop" title="Stop (Esc)">⏹</button>
@@ -370,6 +408,7 @@ tr.rd-cur td{background:#fef08a!important}
 <label title="Countdown when not waiting">think <select id="rdThink">${[3, 5, 6, 8, 12].map(s => `<option value="${s}">${s}s</option>`).join('')}</select></label>
 <label title="Read self-check answers and quiz examples"><input type="checkbox" id="rdAns"> answers</label>
 <label title="Keep going into the next topic"><input type="checkbox" id="rdCont"> next topic</label>
+<div id="rdWake"></div>
 </div>
 </div>`);
   $('rdRate').value = String(P.rate); $('rdThink').value = String(P.think);
@@ -401,6 +440,48 @@ tr.rd-cur td{background:#fef08a!important}
     next();
   });
   loadVoices(); if (SS.onvoiceschanged !== undefined) SS.onvoiceschanged = loadVoices;
+
+  // minimise + drag the player
+  const rdp = $('rdp');
+  function clampPos() {
+    if (!rdp.classList.contains('moved')) return;
+    const r = rdp.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+    const x = Math.min(Math.max(4, r.left), Math.max(4, W - r.width - 4)), y = Math.min(Math.max(4, r.top), Math.max(4, H - r.height - 4));
+    rdp.style.left = x + 'px'; rdp.style.top = y + 'px';
+  }
+  function setMin(m) { P.min = m; saveP(); rdp.classList.toggle('min', m); $('rdMin').textContent = m ? '⤢' : '▁'; requestAnimationFrame(clampPos); }
+  $('rdMin').onclick = () => setMin(!P.min);
+  setMin(!!P.min);
+  if (P.pos) { rdp.classList.add('moved'); rdp.style.left = P.pos[0] + 'px'; rdp.style.top = P.pos[1] + 'px'; }
+  let drag = null;
+  $('rdGrip').addEventListener('pointerdown', e => {
+    const r = rdp.getBoundingClientRect();
+    drag = {dx: e.clientX - r.left, dy: e.clientY - r.top};
+    rdp.classList.add('moved'); rdp.style.left = r.left + 'px'; rdp.style.top = r.top + 'px';
+    e.target.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  $('rdGrip').addEventListener('pointermove', e => {
+    if (!drag) return;
+    rdp.style.left = (e.clientX - drag.dx) + 'px'; rdp.style.top = (e.clientY - drag.dy) + 'px'; clampPos();
+  });
+  const endDrag = () => { if (!drag) return; drag = null; clampPos(); P.pos = [parseFloat(rdp.style.left), parseFloat(rdp.style.top)]; saveP(); };
+  $('rdGrip').addEventListener('pointerup', endDrag); $('rdGrip').addEventListener('pointercancel', endDrag);
+  $('rdGrip').addEventListener('dblclick', () => { P.pos = null; saveP(); rdp.classList.remove('moved'); rdp.style.left = rdp.style.top = ''; });
+  addEventListener('resize', clampPos);
+
+  // compact header + filter bar (default: compact on phones)
+  const barEl = document.querySelector('.bar');
+  if (barEl) {
+    const tb = document.createElement('button'); tb.className = 'tool'; tb.id = 'barMin';
+    const q0 = barEl.querySelector('input[type=search]');
+    q0 && q0.nextSibling ? barEl.insertBefore(tb, q0.nextSibling) : barEl.appendChild(tb);
+    const active = () => [...barEl.querySelectorAll('.seg')].some(g => { const on = g.querySelector('button.on'); return on && on.dataset.v !== 'all'; });
+    const paintBar = () => { const m = document.body.classList.contains('hdr-mini'); tb.innerHTML = m ? '▾ Filters' + (active() ? '<span class="dot"></span>' : '') : '▴ Hide'; tb.title = m ? 'Show the header and all filters' : 'Shrink the header and filter bar'; };
+    const setBar = m => { document.body.classList.toggle('hdr-mini', m); paintBar(); };
+    tb.onclick = () => { P.bar = !document.body.classList.contains('hdr-mini'); saveP(); setBar(P.bar); };
+    barEl.addEventListener('click', e => { if (e.target.closest('.seg')) setTimeout(paintBar, 0); });
+    setBar(P.bar === null ? matchMedia('(max-width:760px)').matches : P.bar);
+  }
 
   // # column on every table inside a card
   document.querySelectorAll('.item table').forEach(t => {
