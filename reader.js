@@ -57,11 +57,6 @@ tr.rd-cur td{background:#fef08a!important}
 #rdQ button.ok{background:#16a34a}#rdQ button.alt{background:#334155;font-weight:400;font-size:13px}
 #rdSet{display:none}#rdSet.on{display:flex}
 @media(max-width:760px){#rdp button{min-width:34px;padding:0 7px}.rd{font-size:17px;line-height:26px}#rdp{left:8px;right:8px;width:auto;transform:none;bottom:max(70px,calc(env(safe-area-inset-bottom) + 64px))}#rdp.moved:not(.min){width:calc(100vw - 16px)}#rdp select{max-width:130px}}
-/* compact header + filter bar */
-body.hdr-mini header{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}body.hdr-mini header p,body.hdr-mini header nav{display:none}body.hdr-mini header h1{font-size:1.1rem;margin:0}
-body.hdr-mini .bar{padding:6px 10px;gap:6px}body.hdr-mini .bar .seg,body.hdr-mini .bar .prog,body.hdr-mini .bar .tool:not(#rdAll):not(#barMin){display:none!important}
-body.hdr-mini .bar input[type=search]{padding:6px 9px}
-#barMin{font-weight:600}#barMin .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f97316;margin-left:4px;vertical-align:middle}
 @media print{.rd,.rdt,#rdp{display:none!important}}
 </style>`);
 
@@ -468,20 +463,6 @@ body.hdr-mini .bar input[type=search]{padding:6px 9px}
   $('rdGrip').addEventListener('pointerup', endDrag); $('rdGrip').addEventListener('pointercancel', endDrag);
   $('rdGrip').addEventListener('dblclick', () => { P.pos = null; saveP(); rdp.classList.remove('moved'); rdp.style.left = rdp.style.top = ''; });
   addEventListener('resize', clampPos);
-
-  // compact header + filter bar (default: compact on phones)
-  const barEl = document.querySelector('.bar');
-  if (barEl) {
-    const tb = document.createElement('button'); tb.className = 'tool'; tb.id = 'barMin';
-    const q0 = barEl.querySelector('input[type=search]');
-    q0 && q0.nextSibling ? barEl.insertBefore(tb, q0.nextSibling) : barEl.appendChild(tb);
-    const active = () => [...barEl.querySelectorAll('.seg')].some(g => { const on = g.querySelector('button.on'); return on && on.dataset.v !== 'all'; });
-    const paintBar = () => { const m = document.body.classList.contains('hdr-mini'); tb.innerHTML = m ? '▾ Filters' + (active() ? '<span class="dot"></span>' : '') : '▴ Hide'; tb.title = m ? 'Show the header and all filters' : 'Shrink the header and filter bar'; };
-    const setBar = m => { document.body.classList.toggle('hdr-mini', m); paintBar(); };
-    tb.onclick = () => { P.bar = !document.body.classList.contains('hdr-mini'); saveP(); setBar(P.bar); };
-    barEl.addEventListener('click', e => { if (e.target.closest('.seg')) setTimeout(paintBar, 0); });
-    setBar(P.bar === null ? matchMedia('(max-width:760px)').matches : P.bar);
-  }
 
   // # column on every table inside a card
   document.querySelectorAll('.item table').forEach(t => {
