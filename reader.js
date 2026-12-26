@@ -24,6 +24,8 @@
 .item.reading{outline:3px solid #14b8a6;outline-offset:2px}
 .rd-cur{background:#fef08a!important;box-shadow:0 0 0 3px #fef08a;border-radius:4px;transition:background .2s}
 tr.rd-cur td{background:#fef08a!important}
+.item th.sn,.item td.sn{width:1.8em;text-align:center;color:#64748b;font-weight:700;padding-left:3px;padding-right:3px}
+.item.reading .bd tr,.item.reading .bd li,.item.reading .bd p{cursor:pointer}
 .item.quizzing .opts li{cursor:pointer}.item.quizzing .opts li:hover{border-color:#14b8a6}
 .opts li.rd-pick{outline:2px solid #6366f1}
 #rdp{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:40;display:none;
@@ -41,7 +43,7 @@ tr.rd-cur td{background:#fef08a!important}
 #rdQ button{background:#4f46e5;font-weight:700;font-size:15px}#rdQ button.sel{background:#a5b4fc;color:#1e1b4b}
 #rdQ button.ok{background:#16a34a}#rdQ button.alt{background:#334155;font-weight:400;font-size:13px}
 #rdSet{display:none}#rdSet.on{display:flex}
-@media(max-width:760px){.rd{font-size:17px;line-height:26px}#rdp{left:8px;right:8px;width:auto;transform:none;bottom:max(70px,calc(env(safe-area-inset-bottom) + 64px))}#rdp select{max-width:130px}}
+@media(max-width:760px){#rdp button{min-width:34px;padding:0 7px}.rd{font-size:17px;line-height:26px}#rdp{left:8px;right:8px;width:auto;transform:none;bottom:max(70px,calc(env(safe-area-inset-bottom) + 64px))}#rdp select{max-width:130px}}
 @media print{.rd,.rdt,#rdp{display:none!important}}
 </style>`);
 
@@ -80,12 +82,23 @@ tr.rd-cur td{background:#fef08a!important}
     const ss = sentences(clean(text));
     ss.forEach((t, i) => S.push({t: 'say', text: t, el, after: i === ss.length - 1 ? after : 320}));
   }
-  function rowText(tr, hr) {
-    const cell = c => clean(c.textContent.trim().replace(/^[✓✔]$/, 'yes').replace(/^[✗✘]$/, 'no'));
-    const c = [...tr.cells].map(cell).map(x => x.replace(/[.;]+$/, ''));
-    if (c.length < 2) return c.join('');
-    const rest = hr && c.length >= 3 ? c.slice(1).map((x, j) => (hr[j + 1] ? hr[j + 1] + ', ' : '') + x).join('; ') : c.slice(1).join('; ');
-    return (c[0] ? c[0] + ': ' : '') + rest + '.';
+  const cellsOf = tr => [...tr.cells].filter(c => !c.classList.contains('sn'));
+  const cellText = c => clean(c.textContent.trim().replace(/^[✓✔]$/, 'yes').replace(/^[✗✘]$/, 'no')).replace(/[.;,…]+$/, '');
+  function tableSteps(S, table) {
+    const rows = [...table.rows];
+    const hasHead = rows[0] && rows[0].querySelector('th') && !rows[0].querySelector('td');
+    const hr = hasHead ? cellsOf(rows[0]).map(c => clean(c.textContent).replace(/[.…:]+$/, '')) : null;
+    const data = hasHead ? rows.slice(1) : rows;
+    if (P.teach && data.length > 1) S.push({t: 'say', text: `A table with ${data.length} rows.`, el: table, after: 600});
+    data.forEach((r, n) => {
+      const c = cellsOf(r).map(cellText);
+      c.forEach((x, j) => {
+        if (!x) return;
+        const label = hr && hr[j] ? hr[j] + ': ' : '';
+        say(S, (j === 0 ? `Row ${n + 1}. ` : '') + label + x + '.', r, j === c.length - 1 ? 900 : 450);
+      });
+    });
+    S.push({t: 'wait', ms: 500});
   }
   function walk(S, root) {
     if (isLeaf(root)) { say(S, root.textContent, root, 700); return; }
@@ -99,9 +112,7 @@ tr.rd-cur td{background:#fef08a!important}
       if (!n.matches(BLOCK) && isLeaf(n)) { inline += n.textContent; return; }
       flush();
       if (tag === 'TABLE') {
-        const rows = [...n.rows], hr = rows[0] && rows[0].querySelector('th') && !rows[0].querySelector('td') ? [...rows[0].cells].map(c => clean(c.textContent)) : null;
-        rows.forEach((r, i) => { if (hr && i === 0) return; say(S, rowText(r, hr), r, 750); });
-        S.push({t: 'wait', ms: 400});
+        tableSteps(S, n);
       } else if (n.classList.contains('flow')) {
         say(S, 'The flow is: ' + [...n.querySelectorAll('span')].map(x => clean(x.textContent)).join(', then ') + '.', n, 1000);
       } else if (n.classList.contains('mn')) {
@@ -313,6 +324,33 @@ tr.rd-cur td{background:#fef08a!important}
     SS.cancel(); gen++; clearTimeout(timer); clearInterval(tick);
     if (loadItem(t) && playing) run();
   }
+  function goStep(k) {
+    if (k < 0 || k >= steps.length) return;
+    SS.cancel(); gen++; clearTimeout(timer); clearInterval(tick);
+    si = k; quiz = null; qButtons(''); status('');
+    if (playing) run(); else if (steps[k].t === 'say') hl(steps[k].el);
+  }
+  const elAt = k => { for (; k >= 0; k--) if (steps[k] && steps[k].t === 'say') return steps[k].el; return null; };
+  function groupStart(k) { const e = steps[k].el; while (k > 0 && steps[k - 1].t === 'say' && steps[k - 1].el === e) k--; return k; }
+  function lineJump(d) {
+    if (!queue.length || !steps.length) return;
+    const cur = elAt(Math.min(si, steps.length - 1));
+    if (d > 0) {
+      let k = si + 1;
+      while (k < steps.length && !((steps[k].t === 'say' && steps[k].el !== cur) || /^(quiz|think|rate)$/.test(steps[k].t))) k++;
+      if (k >= steps.length) { jump(1); return; }
+      goStep(k);
+    } else {
+      let k = Math.min(si, steps.length - 1);
+      while (k > 0 && steps[k].t !== 'say') k--;
+      const g = steps[k].t === 'say' ? groupStart(k) : 0;
+      if (si - g > 1 && steps[k].el === cur) { goStep(g); return; }   // mid-line → restart this line
+      let p = g - 1;
+      while (p >= 0 && steps[p].t !== 'say') p--;
+      if (p < 0) { goStep(0); return; }
+      goStep(groupStart(p));
+    }
+  }
   function relesson() { if (!queue[qi]) return; const was = playing; pause(); steps = lesson(queue[qi], false, 1); si = 0; if (was) resume(); }
 
   /* ---------- UI ---------- */
@@ -321,6 +359,7 @@ tr.rd-cur td{background:#fef08a!important}
 <div class="row" id="rdQ"></div>
 <div class="row">
 <button id="rdPrev" title="Previous card (Alt+←)">⏮</button><button id="rdPlay" title="Play / pause (Alt+R)">▶</button><button id="rdNext" title="Next card (Alt+→)">⏭</button><button id="rdStop" title="Stop (Esc)">⏹</button>
+<button id="rdUp" title="Previous line / table row (Alt+↑)">⤴ line</button><button id="rdDown" title="Next line / table row (Alt+↓)">line ⤵</button>
 <select id="rdRate" title="Speed">${[0.75, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2].map(r => `<option value="${r}">${r}×</option>`).join('')}</select>
 <button id="rdGear" title="Settings">⚙️</button>
 </div>
@@ -339,6 +378,8 @@ tr.rd-cur td{background:#fef08a!important}
   $('rdStop').onclick = stop;
   $('rdNext').onclick = () => jump(1);
   $('rdPrev').onclick = () => jump(-1);
+  $('rdUp').onclick = () => lineJump(-1);
+  $('rdDown').onclick = () => lineJump(1);
   $('rdGear').onclick = () => $('rdSet').classList.toggle('on');
   const restartSay = () => { if (playing && steps[si] && steps[si].t === 'say') { gen++; SS.cancel(); run(); } };
   $('rdRate').onchange = e => { P.rate = +e.target.value; saveP(); restartSay(); };
@@ -361,6 +402,21 @@ tr.rd-cur td{background:#fef08a!important}
   });
   loadVoices(); if (SS.onvoiceschanged !== undefined) SS.onvoiceschanged = loadVoices;
 
+  // # column on every table inside a card
+  document.querySelectorAll('.item table').forEach(t => {
+    if (t.querySelector('.sn')) return;
+    let n = 0;
+    [...t.rows].forEach((r, i) => {
+      const head = i === 0 && r.querySelector('th') && !r.querySelector('td');
+      const c = document.createElement(head ? 'th' : 'td'); c.className = 'sn'; c.textContent = head ? '#' : String(++n);
+      r.insertBefore(c, r.firstChild);
+    });
+  });
+  document.querySelectorAll('.item').forEach(el => {
+    if (el.dataset.orig === undefined) return;
+    const bd = el.querySelector('.bd'), h = el.querySelector('h3');
+    if (bd && h) el.dataset.orig = bd.innerHTML + '\u0000' + h.innerHTML;
+  });
   // 🔊 Read button in the filter bar
   const bar = document.querySelector('.bar');
   if (bar) {
@@ -386,6 +442,13 @@ tr.rd-cur td{background:#fef08a!important}
       e.stopPropagation(); e.preventDefault();
       answerQuiz(quiz.s.lis.indexOf(t.closest('li'))); return;
     }
+    const cur = queue[qi];
+    if (cur && cur.contains(t) && !t.closest('.ctl,button,input,a,.opts')) {
+      for (let n = t; n && n !== cur; n = n.parentElement) {
+        const k = steps.findIndex(s => s.t === 'say' && s.el === n);
+        if (k >= 0) { e.stopPropagation(); e.preventDefault(); if (!playing) { playing = true; setBtn(); } goStep(groupStart(k)); return; }
+      }
+    }
     if (t.classList.contains('rd')) {
       e.stopPropagation(); e.preventDefault();
       const list = allItems(), el = t.closest('.item');
@@ -404,6 +467,8 @@ tr.rd-cur td{background:#fef08a!important}
     if (e.altKey && e.key.toLowerCase() === 'r') { e.preventDefault(); playing ? pause() : resume(); }
     else if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); jump(1); }
     else if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); jump(-1); }
+    else if (e.altKey && e.key === 'ArrowUp') { e.preventDefault(); lineJump(-1); }
+    else if (e.altKey && e.key === 'ArrowDown') { e.preventDefault(); lineJump(1); }
     else if (e.key === 'Escape' && queue.length) stop();
     else if (quiz && /^[a-e]$/i.test(e.key)) { const i = quiz.s.letters.indexOf(e.key.toUpperCase()); if (i >= 0) answerQuiz(i); }
   });

@@ -182,7 +182,7 @@ const TOPICS = [
  why:"I kept reaching for invocation logging or CloudTrail for everything. Each source answers a different question, and privacy rules decide which ones are allowed.",
  items:[
  {k:"concept", h:"The six telemetry sources for Bedrock apps", b:`
-<table><tr><th>Source</th><th>What it contains</th><th>Default</th></tr>
+<table><tr><th>Source</th><th>What it contains</th><th>Default state</th></tr>
 <tr><td><b>CloudWatch runtime metrics</b> (namespace <code>AWS/Bedrock</code>)</td><td>Numbers only: Invocations, InvocationLatency, InputTokenCount, OutputTokenCount, InvocationThrottles, InvocationClientErrors / ServerErrors, time to first token for streaming. Per model ID.</td><td>On, free, no bodies</td></tr>
 <tr><td><b>Model invocation logging</b></td><td>Full <b>request and response bodies</b>, model ID, operation, caller identity, token counts and your <code>requestMetadata</code>. Sent to S3 and/or CloudWatch Logs.</td><td><b>Off</b>: enable per Region</td></tr>
 <tr><td><b>CloudTrail</b></td><td>Who called which API, when, from where. <b>No prompt or response text.</b></td><td>On (90-day event history)</td></tr>
