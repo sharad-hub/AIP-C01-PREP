@@ -35,6 +35,8 @@ def attempt(label, fn):
 
 if load("guardrail_id"):
     attempt("guardrail", lambda: bd.delete_guardrail(guardrailIdentifier=load("guardrail_id")))
+if load("guardrail_ui_id"):   # Lab 7b (console guardrail)
+    attempt("guardrail (lab 7b)", lambda: bd.delete_guardrail(guardrailIdentifier=load("guardrail_ui_id")))
 if load("prompt_id"):
     attempt("prompt", lambda: ag.delete_prompt(promptIdentifier=load("prompt_id")))
 if load("prompt_e2e_id"):   # Lab 6b
