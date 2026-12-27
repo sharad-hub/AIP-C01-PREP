@@ -58,17 +58,17 @@ pre[data-file]:before{color:#0b6e99;border-bottom-color:#d8e0e6}.box,.meta span,
 details.classic{border:1px dashed #94a3b8;border-radius:8px;padding:.5em .9em;margin:.8em 0;background:#f8fafc}details.classic>summary{cursor:pointer}details.classic ol{margin-top:.6em}
 table.kv{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}table.kv th,table.kv td{border:1px solid #d8e0e6;padding:7px 10px;vertical-align:top;text-align:left}table.kv th{background:#f1f5f9}
 .flowfig{margin:1em 0;padding:.6em;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;overflow-x:auto}.flowfig svg{min-width:640px;display:block}.flowfig figcaption{font-size:.85em;color:#475569;margin-top:.4em}
-.xb{display:inline-block;vertical-align:middle;margin-left:8px;font-size:12px;font-weight:800;letter-spacing:.3px;color:#7c2d12;background:linear-gradient(90deg,#fde68a,#fbbf24);border:1px solid #d97706;border-radius:999px;padding:2px 9px}section.imp{border-left:5px solid #f59e0b!important;box-shadow:0 0 0 1px #fcd34d inset}nav a.ximp{color:#92400e;font-weight:700}.concept{margin:10px 0}.concept ul{margin:6px 0}table.kv ul{margin:4px 0;padding-left:18px}@media print{.xb{border:1px solid #000}}.dlp{max-width:1200px;margin:10px auto 0;padding:0 16px;font-size:14px}.dlp .home{display:inline-block;margin:0 12px 8px 0;font-weight:600}.impnote{display:inline-block;margin:0 0 8px;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:5px 10px;color:#78350f}.dlp details{background:#f3f8fb;border:1px solid #cfe0ea;border-radius:10px;padding:8px 12px}.dlp summary{cursor:pointer;font-weight:600}.dlp h4{margin:10px 0 4px}.fl{display:flex;flex-wrap:wrap;gap:6px}.fl a{font:12.5px ui-monospace,Consolas,monospace;background:#fff;border:1px solid #cfe0ea;border-radius:6px;padding:3px 7px;text-decoration:none}a.dl{display:inline-block;font-size:12.5px;margin:4px 0 2px 4px}@media print{.dlp,a.dl{display:none}}</style></head><body>
+.xb{display:inline-block;vertical-align:middle;margin-left:8px;font-size:12px;font-weight:800;letter-spacing:.3px;color:#7c2d12;background:linear-gradient(90deg,#fde68a,#fbbf24);border:1px solid #d97706;border-radius:999px;padding:2px 9px}section.imp{border-left:5px solid #f59e0b!important;box-shadow:0 0 0 1px #fcd34d inset}nav a.ximp{color:#92400e;font-weight:700}.concept{margin:10px 0}.concept ul{margin:6px 0}table.kv ul{margin:4px 0;padding-left:18px}@media print{.xb{border:1px solid #000}}.xc{display:inline-block;vertical-align:middle;margin-left:8px;font-size:12px;font-weight:800;letter-spacing:.3px;color:#0c4a6e;background:linear-gradient(90deg,#bae6fd,#7dd3fc);border:1px solid #0284c7;border-radius:999px;padding:2px 9px}section.con{border-left:5px solid #0ea5e9!important}section.con.imp{border-left:5px solid #0ea5e9!important;box-shadow:0 0 0 2px #fcd34d inset}nav a.xcon{color:#075985;font-weight:700}nav .ntrack{margin:10px 0 2px;font-size:11.5px;font-weight:800;color:#0369a1;text-transform:uppercase;letter-spacing:.4px}blockquote{margin:6px 0;padding:6px 10px;border-left:3px solid #94a3b8;background:#f8fafc}.dlp{max-width:1200px;margin:10px auto 0;padding:0 16px;font-size:14px}.dlp .home{display:inline-block;margin:0 12px 8px 0;font-weight:600}.impnote{display:inline-block;margin:0 0 8px;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:5px 10px;color:#78350f}.dlp details{background:#f3f8fb;border:1px solid #cfe0ea;border-radius:10px;padding:8px 12px}.dlp summary{cursor:pointer;font-weight:600}.dlp h4{margin:10px 0 4px}.fl{display:flex;flex-wrap:wrap;gap:6px}.fl a{font:12.5px ui-monospace,Consolas,monospace;background:#fff;border:1px solid #cfe0ea;border-radius:6px;padding:3px 7px;text-decoration:none}a.dl{display:inline-block;font-size:12.5px;margin:4px 0 2px 4px}@media print{.dlp,a.dl{display:none}}</style></head><body>
 <header class="hero">
 <h1>Amazon Bedrock Hands-On — from scratch to exam-ready</h1>
 <p>A guided, end-to-end lab track for the <b>AWS Certified Generative AI Developer – Professional (AIP-C01)</b>. Written for someone who already knows core AWS (SAA level: IAM, S3, Lambda, API Gateway, VPC, CloudWatch) but has not used Bedrock yet.</p>
 <p>You build one small, realistic app step by step: an internal assistant for the fictional company <b>Zenko Labs</b> that chats, calls tools, answers from company documents, stays safe, is observable, and is evaluated.</p>
 <div class="pills"><span>20 labs + cleanup</span><span>≈ 19 hours total · 6 study days</span><span>Expected spend: ≈ US$5–15 of your $100 credit</span><span>Region: us-west-2 (Oregon)</span><span>Python + Console + CLI</span></div>
 </header>
-<div class="dlp"><a class="home" href="index.html">← AIP-C01 Prep home</a><p class="impnote">⭐ <b>EXAM labs</b> (gold badge): 7, 7b, 7c, 9, 9b, 9c, 16, 16b — guardrails, PII, RAG APIs, chunking and evaluation. Do these first if time is short.</p><details><summary>⬇ Download the lab scripts and data</summary><p>Save the files into one folder (keep <code>agentcore/</code> and <code>data/</code> as sub-folders). Set your own Region and profile; the files contain no keys or account details. The <code>_v2</code> scripts are standalone; the others import <code>common.py</code>. Read <a href="labs/README.md" download>README.md</a> first.</p><h4>Standalone _v2 scripts</h4><div class="fl"><a href="labs/00_check_v2.py" download>00_check_v2.py</a><a href="labs/02_converse_v2.py" download>02_converse_v2.py</a><a href="labs/03_stream_v2.py" download>03_stream_v2.py</a><a href="labs/04a_chat_v2.py" download>04a_chat_v2.py</a><a href="labs/04b_tools_v2.py" download>04b_tools_v2.py</a><a href="labs/04c_json_v2.py" download>04c_json_v2.py</a><a href="labs/05_profiles_v2.py" download>05_profiles_v2.py</a><a href="labs/06_prompts_v2.py" download>06_prompts_v2.py</a><a href="labs/06b_prompt_mgmt_e2e_v2.py" download>06b_prompt_mgmt_e2e_v2.py</a><a href="labs/07a_create_guardrail_v2.py" download>07a_create_guardrail_v2.py</a><a href="labs/07b_test_guardrail_v2.py" download>07b_test_guardrail_v2.py</a><a href="labs/07c_guardrail_prompts_v2.py" download>07c_guardrail_prompts_v2.py</a><a href="labs/07d_guardrail_ui_tester_v2.py" download>07d_guardrail_ui_tester_v2.py</a><a href="labs/08_upload_docs_v2.py" download>08_upload_docs_v2.py</a><a href="labs/08b_save_ids_v2.py" download>08b_save_ids_v2.py</a><a href="labs/09_retrieve_v2.py" download>09_retrieve_v2.py</a><a href="labs/09b_rag_compare_v2.py" download>09b_rag_compare_v2.py</a><a href="labs/09c_chunk_embed_v2.py" download>09c_chunk_embed_v2.py</a><a href="labs/10_strands_agent_v2.py" download>10_strands_agent_v2.py</a><a href="labs/10b_invoke_agent_v2.py" download>10b_invoke_agent_v2.py</a><a href="labs/12b_add_ltm_v2.py" download>12b_add_ltm_v2.py</a><a href="labs/12c_memory_inspect_v2.py" download>12c_memory_inspect_v2.py</a><a href="labs/15_make_batch_input_v2.py" download>15_make_batch_input_v2.py</a><a href="labs/15_prompt_cache_v2.py" download>15_prompt_cache_v2.py</a><a href="labs/16b_eval_family_v2.py" download>16b_eval_family_v2.py</a><a href="labs/17_ai_services_v2.py" download>17_ai_services_v2.py</a><a href="labs/99_cleanup_v2.py" download>99_cleanup_v2.py</a></div><h4>Lambda, AgentCore, data and shell helpers</h4><div class="fl"><a href="labs/common.py" download>common.py</a><a href="labs/10_lambda_leave_tool.py" download>10_lambda_leave_tool.py</a><a href="labs/13_lambda_chat.py" download>13_lambda_chat.py</a><a href="labs/13_lambda_policy.json" download>13_lambda_policy.json</a><a href="labs/agentcore/agent.py" download>agentcore/agent.py</a><a href="labs/agentcore/requirements.txt" download>agentcore/requirements.txt</a><a href="labs/19_finetune_example.jsonl" download>19_finetune_example.jsonl</a><a href="labs/data/eval/eval_dataset.jsonl" download>data/eval/eval_dataset.jsonl</a><a href="labs/data/eval/model_eval.jsonl" download>data/eval/model_eval.jsonl</a><a href="labs/data/eval/rag_retrieve_generate.jsonl" download>data/eval/rag_retrieve_generate.jsonl</a><a href="labs/data/eval/rag_retrieve_only.jsonl" download>data/eval/rag_retrieve_only.jsonl</a><a href="labs/data/kb/hr_leave_policy.txt" download>data/kb/hr_leave_policy.txt</a><a href="labs/data/kb/hr_leave_policy.txt.metadata.json" download>data/kb/hr_leave_policy.txt.metadata.json</a><a href="labs/data/kb/it_security_policy.txt" download>data/kb/it_security_policy.txt</a><a href="labs/data/kb/it_security_policy.txt.metadata.json" download>data/kb/it_security_policy.txt.metadata.json</a><a href="labs/data/kb/sweep_x2_product_faq.txt" download>data/kb/sweep_x2_product_faq.txt</a><a href="labs/data/kb/sweep_x2_product_faq.txt.metadata.json" download>data/kb/sweep_x2_product_faq.txt.metadata.json</a><a href="labs/data/kb/travel_expense_policy.txt" download>data/kb/travel_expense_policy.txt</a><a href="labs/data/kb/travel_expense_policy.txt.metadata.json" download>data/kb/travel_expense_policy.txt.metadata.json</a><a href="labs/00_discover.sh" download>00_discover.sh</a><a href="labs/00_setup.sh" download>00_setup.sh</a><a href="labs/12_deploy.sh" download>12_deploy.sh</a><a href="labs/12_local_test.sh" download>12_local_test.sh</a><a href="labs/13_call_api.sh" download>13_call_api.sh</a><a href="labs/14_cloudtrail.sh" download>14_cloudtrail.sh</a><a href="labs/A_iam_user_profile.sh" download>A_iam_user_profile.sh</a><a href="labs/A_sso_login.sh" download>A_sso_login.sh</a><a href="labs/C_check_tools.sh" download>C_check_tools.sh</a><a href="labs/C_profile.sh" download>C_profile.sh</a><a href="labs/C_venv.sh" download>C_venv.sh</a></div></details></div>
+<div class="dlp"><a class="home" href="index.html">← AIP-C01 Prep home</a><p class="impnote">⭐ <b>EXAM labs</b> (gold badge): 7, 7b, 7c, 9, 9b, 9c, 16, 16b — guardrails, PII, RAG APIs, chunking and evaluation. Do these first if time is short.</p><p class="impnote" style="background:#f0f9ff;border-color:#7dd3fc;color:#0c4a6e">🖥 <b>Console track</b> (blue badge): labs C1–C9 do the same exam topics with clicks only — no code. <a href="#contrack">Start here</a>.</p><details><summary>⬇ Download the lab scripts and data</summary><p>Save the files into one folder (keep <code>agentcore/</code> and <code>data/</code> as sub-folders). Set your own Region and profile; the files contain no keys or account details. The <code>_v2</code> scripts are standalone; the others import <code>common.py</code>. Read <a href="labs/README.md" download>README.md</a> first.</p><h4>Standalone _v2 scripts</h4><div class="fl"><a href="labs/00_check_v2.py" download>00_check_v2.py</a><a href="labs/02_converse_v2.py" download>02_converse_v2.py</a><a href="labs/03_stream_v2.py" download>03_stream_v2.py</a><a href="labs/04a_chat_v2.py" download>04a_chat_v2.py</a><a href="labs/04b_tools_v2.py" download>04b_tools_v2.py</a><a href="labs/04c_json_v2.py" download>04c_json_v2.py</a><a href="labs/05_profiles_v2.py" download>05_profiles_v2.py</a><a href="labs/06_prompts_v2.py" download>06_prompts_v2.py</a><a href="labs/06b_prompt_mgmt_e2e_v2.py" download>06b_prompt_mgmt_e2e_v2.py</a><a href="labs/07a_create_guardrail_v2.py" download>07a_create_guardrail_v2.py</a><a href="labs/07b_test_guardrail_v2.py" download>07b_test_guardrail_v2.py</a><a href="labs/07c_guardrail_prompts_v2.py" download>07c_guardrail_prompts_v2.py</a><a href="labs/07d_guardrail_ui_tester_v2.py" download>07d_guardrail_ui_tester_v2.py</a><a href="labs/08_upload_docs_v2.py" download>08_upload_docs_v2.py</a><a href="labs/08b_save_ids_v2.py" download>08b_save_ids_v2.py</a><a href="labs/09_retrieve_v2.py" download>09_retrieve_v2.py</a><a href="labs/09b_rag_compare_v2.py" download>09b_rag_compare_v2.py</a><a href="labs/09c_chunk_embed_v2.py" download>09c_chunk_embed_v2.py</a><a href="labs/10_strands_agent_v2.py" download>10_strands_agent_v2.py</a><a href="labs/10b_invoke_agent_v2.py" download>10b_invoke_agent_v2.py</a><a href="labs/12b_add_ltm_v2.py" download>12b_add_ltm_v2.py</a><a href="labs/12c_memory_inspect_v2.py" download>12c_memory_inspect_v2.py</a><a href="labs/15_make_batch_input_v2.py" download>15_make_batch_input_v2.py</a><a href="labs/15_prompt_cache_v2.py" download>15_prompt_cache_v2.py</a><a href="labs/16b_eval_family_v2.py" download>16b_eval_family_v2.py</a><a href="labs/17_ai_services_v2.py" download>17_ai_services_v2.py</a><a href="labs/99_cleanup_v2.py" download>99_cleanup_v2.py</a></div><h4>Lambda, AgentCore, data and shell helpers</h4><div class="fl"><a href="labs/common.py" download>common.py</a><a href="labs/10_lambda_leave_tool.py" download>10_lambda_leave_tool.py</a><a href="labs/13_lambda_chat.py" download>13_lambda_chat.py</a><a href="labs/13_lambda_policy.json" download>13_lambda_policy.json</a><a href="labs/agentcore/agent.py" download>agentcore/agent.py</a><a href="labs/agentcore/requirements.txt" download>agentcore/requirements.txt</a><a href="labs/19_finetune_example.jsonl" download>19_finetune_example.jsonl</a><a href="labs/data/eval/eval_dataset.jsonl" download>data/eval/eval_dataset.jsonl</a><a href="labs/data/eval/model_eval.jsonl" download>data/eval/model_eval.jsonl</a><a href="labs/data/eval/rag_retrieve_generate.jsonl" download>data/eval/rag_retrieve_generate.jsonl</a><a href="labs/data/eval/rag_retrieve_only.jsonl" download>data/eval/rag_retrieve_only.jsonl</a><a href="labs/data/kb/hr_leave_policy.txt" download>data/kb/hr_leave_policy.txt</a><a href="labs/data/kb/hr_leave_policy.txt.metadata.json" download>data/kb/hr_leave_policy.txt.metadata.json</a><a href="labs/data/kb/it_security_policy.txt" download>data/kb/it_security_policy.txt</a><a href="labs/data/kb/it_security_policy.txt.metadata.json" download>data/kb/it_security_policy.txt.metadata.json</a><a href="labs/data/kb/sweep_x2_product_faq.txt" download>data/kb/sweep_x2_product_faq.txt</a><a href="labs/data/kb/sweep_x2_product_faq.txt.metadata.json" download>data/kb/sweep_x2_product_faq.txt.metadata.json</a><a href="labs/data/kb/travel_expense_policy.txt" download>data/kb/travel_expense_policy.txt</a><a href="labs/data/kb/travel_expense_policy.txt.metadata.json" download>data/kb/travel_expense_policy.txt.metadata.json</a><a href="labs/00_discover.sh" download>00_discover.sh</a><a href="labs/00_setup.sh" download>00_setup.sh</a><a href="labs/12_deploy.sh" download>12_deploy.sh</a><a href="labs/12_local_test.sh" download>12_local_test.sh</a><a href="labs/13_call_api.sh" download>13_call_api.sh</a><a href="labs/14_cloudtrail.sh" download>14_cloudtrail.sh</a><a href="labs/A_iam_user_profile.sh" download>A_iam_user_profile.sh</a><a href="labs/A_sso_login.sh" download>A_sso_login.sh</a><a href="labs/C_check_tools.sh" download>C_check_tools.sh</a><a href="labs/C_profile.sh" download>C_profile.sh</a><a href="labs/C_venv.sh" download>C_venv.sh</a></div></details></div>
 <div class="wrap">
 <nav><div class="prog" id="progtxt">Progress</div><div class="bar"><i id="progbar"></i></div><div class="remain" id="remain"></div>
-<a href="#intro">How to use this guide</a><a href="#account">Step A · Account &amp; user</a><a href="#billing">Step B · Billing &amp; $100 credit</a><a href="#envsetup">Step C · Environment</a><a href="#bridge">SAA → Bedrock bridge</a><a href="#lab0">Lab 0 · First Bedrock call</a><a href="#lab1">Lab 1 · Playground</a><a href="#lab2">Lab 2 · Converse &amp; InvokeModel</a><a href="#lab3">Lab 3 · Streaming &amp; latency</a><a href="#lab4">Lab 4 · Memory, tools, JSON</a><a href="#lab5">Lab 5 · Inference profiles &amp; quotas</a><a href="#lab6">Lab 6 · Prompt Management</a><a href="#lab6b">Lab 6b · Prompt ARN end to end</a><a href="#lab7" class="ximp">⭐ Lab 7 · Guardrails</a><a href="#lab7b" class="ximp">⭐ Lab 7b · Guardrails in the console</a><a href="#lab7c" class="ximp">⭐ Lab 7c · PII, ApplyGuardrail, grounding</a><a href="#lab8">Lab 8 · Knowledge Base</a><a href="#lab9" class="ximp">⭐ Lab 9 · Retrieval deep-dive</a><a href="#lab9b" class="ximp">⭐ Lab 9b · Retrieve vs R&amp;G, metadata</a><a href="#lab9c" class="ximp">⭐ Lab 9c · Parse, chunk, embed</a><a href="#lab10">Lab 10 · Bedrock Agent</a><a href="#lab11">Lab 11 · Bedrock Flows</a><a href="#lab12">Lab 12 · AgentCore + Strands</a><a href="#lab13">Lab 13 · Serverless API</a><a href="#lab14">Lab 14 · Observability</a><a href="#lab15">Lab 15 · Cost &amp; performance</a><a href="#lab16" class="ximp">⭐ Lab 16 · Evaluation</a><a href="#lab16b" class="ximp">⭐ Lab 16b · Evaluations family</a><a href="#lab17">Lab 17 · AI services &amp; data prep</a><a href="#lab18">Lab 18 · Security &amp; governance</a><a href="#lab19">Lab 19 · Customisation &amp; SageMaker</a><a href="#cleanup">Cleanup checklist</a><a href="#trouble">Troubleshooting map</a><a href="#matrix">Exam coverage matrix</a><a href="#selfcheck">Final self-check</a>
+<a href="#intro">How to use this guide</a><a href="#account">Step A · Account &amp; user</a><a href="#billing">Step B · Billing &amp; $100 credit</a><a href="#envsetup">Step C · Environment</a><a href="#bridge">SAA → Bedrock bridge</a><a href="#lab0">Lab 0 · First Bedrock call</a><a href="#lab1">Lab 1 · Playground</a><a href="#lab2">Lab 2 · Converse &amp; InvokeModel</a><a href="#lab3">Lab 3 · Streaming &amp; latency</a><a href="#lab4">Lab 4 · Memory, tools, JSON</a><a href="#lab5">Lab 5 · Inference profiles &amp; quotas</a><a href="#lab6">Lab 6 · Prompt Management</a><a href="#lab6b">Lab 6b · Prompt ARN end to end</a><a href="#lab7" class="ximp">⭐ Lab 7 · Guardrails</a><a href="#lab7b" class="ximp">⭐ Lab 7b · Guardrails in the console</a><a href="#lab7c" class="ximp">⭐ Lab 7c · PII, ApplyGuardrail, grounding</a><a href="#lab8">Lab 8 · Knowledge Base</a><a href="#lab9" class="ximp">⭐ Lab 9 · Retrieval deep-dive</a><a href="#lab9b" class="ximp">⭐ Lab 9b · Retrieve vs R&amp;G, metadata</a><a href="#lab9c" class="ximp">⭐ Lab 9c · Parse, chunk, embed</a><a href="#lab10">Lab 10 · Bedrock Agent</a><a href="#lab11">Lab 11 · Bedrock Flows</a><a href="#lab12">Lab 12 · AgentCore + Strands</a><a href="#lab13">Lab 13 · Serverless API</a><a href="#lab14">Lab 14 · Observability</a><a href="#lab15">Lab 15 · Cost &amp; performance</a><a href="#lab16" class="ximp">⭐ Lab 16 · Evaluation</a><a href="#lab16b" class="ximp">⭐ Lab 16b · Evaluations family</a><a href="#lab17">Lab 17 · AI services &amp; data prep</a><a href="#lab18">Lab 18 · Security &amp; governance</a><a href="#lab19">Lab 19 · Customisation &amp; SageMaker</a><div class="ntrack">🖥 Console track</div><a href="#contrack" class="xcon">🖥 Console track · overview</a><a href="#c1" class="xcon">🖥 C1 · Catalog, playground, quotas</a><a href="#c2" class="xcon">🖥 C2 · Prompt Management</a><a href="#c3" class="xcon">🖥⭐ C3 · KB wizard: parse, chunk, store</a><a href="#c4" class="xcon">🖥⭐ C4 · KB test: Retrieve vs R&amp;G</a><a href="#c5" class="xcon">🖥⭐ C5 · Evaluations</a><a href="#c6" class="xcon">🖥 C6 · AgentCore</a><a href="#c7" class="xcon">🖥⭐ C7 · Logging, metrics, CloudTrail</a><a href="#c8" class="xcon">🖥 C8 · BDA, Comprehend, Textract</a><a href="#c9" class="xcon">🖥 C9 · Customisation &amp; cleanup</a><a href="#cleanup">Cleanup checklist</a><a href="#trouble">Troubleshooting map</a><a href="#matrix">Exam coverage matrix</a><a href="#selfcheck">Final self-check</a>
 </nav>
 <main>
 <div class="toolbar"><button id="expAll">Expand all</button><button id="colAll">Collapse all</button><button id="showSol">Show all code</button><button id="hideSol">Hide all code</button><label><input type="checkbox" id="hideDone"> Hide completed topics</label><button id="resetAll">Reset progress</button></div>
@@ -2117,6 +2117,353 @@ print("Toxicity:", tox["ResultList"][0]["Toxicity"])</code></pre></li>
 <div class="exam box"><b>Exam lens</b>Facts change → RAG. Style/format/task behaviour → prompt engineering first, then <b>fine-tuning</b> (labelled pairs). Domain language from lots of unlabelled text → <b>continued pre-training</b>. Smaller cheaper model with similar quality → <b>distillation</b>. Your own weights → Custom Model Import. Need full hosting control / custom container → SageMaker endpoints with deployment guardrails (canary/linear/all-at-once + alarm rollback).</div>
 </section>
 
+<section id="contrack" class="con"><h2>🖥 Console track · the same exam topics, click by click <span class="xc">🖥 CONSOLE</span></h2>
+<div class="meta"><span>≈ 6 h for all nine labs</span><span>Cost: ≈ US$1–4 in total</span><span>No code, no terminal</span><span>Region: us-west-2</span></div>
+<p><b>Why this track:</b> the exam describes what you see in the <b>AWS console</b>, such as "turn on hybrid search", "choose hierarchical chunking", "attach a reranker" or "pick Retrieval only". These nine labs (C1–C9) do the exam topics in the console only. They build their own resources, so you don't need anything from the code labs. Where a code lab already made something useful, such as the Lab 7b guardrail, a step tells you to reuse it.</p>
+<table class="kv"><tr><th>Lab</th><th>What you click through</th><th>Exam domain</th></tr>
+<tr><td><a href="#c1">C1</a></td><td>Model catalog, playground settings, guardrail in the playground, inference profiles, quotas</td><td>D1, D4</td></tr>
+<tr><td><a href="#c2">C2</a></td><td>Prompt Management: variables, variants, prompt optimization, versions</td><td>D1, D2</td></tr>
+<tr><td><a href="#c3">⭐ C3</a></td><td>Knowledge Base wizard: data sources, <b>parsing</b>, <b>chunking</b> (incl. hierarchical and semantic), embeddings, vector stores, metadata files, sync</td><td>D1</td></tr>
+<tr><td><a href="#c4">⭐ C4</a></td><td>KB test panel: <b>Retrieval only vs Retrieval and response generation</b>, metadata filters, hybrid search, reranking, query decomposition, prompt template, guardrail</td><td>D1, D3</td></tr>
+<tr><td><a href="#c5">⭐ C5</a></td><td>Evaluations: programmatic, LLM-as-a-judge, <b>RAG retrieve-only vs retrieve-and-generate</b>, human, report cards</td><td>D5</td></tr>
+<tr><td><a href="#c6">C6</a></td><td>AgentCore: Runtime test, Memory strategies, Gateway targets, Identity, Observability</td><td>D2</td></tr>
+<tr><td><a href="#c7">⭐ C7</a></td><td>Invocation logging, log masking, CloudWatch metrics and alarms, CloudTrail, budgets</td><td>D3, D4, D5</td></tr>
+<tr><td><a href="#c8">C8</a></td><td>Bedrock Data Automation, Comprehend PII, Textract, Transcribe</td><td>D1, D3</td></tr>
+<tr><td><a href="#c9">C9</a></td><td>Fine-tuning, distillation, model import, Provisioned Throughput, batch inference (look only, no spend), then cleanup</td><td>D1, D4</td></tr></table>
+<div class="warn box"><b>Console names move</b>AWS renames menu items now and then. If a label below doesn't match exactly, look for the nearest match in the same left-hand menu, for example <i>Build</i>, <i>Infer</i>, <i>Tune</i>, <i>Assess</i> or <i>Safeguards</i>. The <b>options</b> inside each screen are what the exam asks about, and they rarely change.</div>
+</section>
+
+<section id="c1" class="con"><h2>Lab C1 · Model catalog, playground, inference profiles and quotas <span class="xc">🖥 CONSOLE</span></h2>
+<div class="meta"><span>≈ 35 min</span><span>Cost: cents</span><span class="d1">D1 · 1.2 select &amp; configure FMs</span><span class="d4">D4 · 4.1 cost / quotas</span></div>
+<ol class="steps">
+<li><b>Model catalog.</b> Bedrock console → <b>Model catalog</b>. Filter by <b>Provider = Amazon</b> and by <b>Modality</b>, such as Text, Image or Embedding. Open <b>Nova Pro</b> and note:
+<ul><li>model ID and ARN</li><li>input and output modalities</li><li>context window</li><li>streaming support</li><li>the Regions and <b>cross-Region inference</b> profile IDs, such as <code>us.amazon.nova-pro-v1:0</code></li></ul>
+These five facts decide "which model?" questions.</li>
+<li><b>Model access.</b> Open <b>Model access</b> (or the model card's <i>Access</i> line). Serverless models are now enabled when you first call them. Some third-party models, such as Anthropic's, need a short one-time use-case form. Marketplace models are subscribed to separately. <br>✅ <b>Exam fact:</b> to <b>restrict</b> which models people can use, use <b>IAM policies or SCPs</b> on the model ARN. The access page doesn't do that.</li>
+<li><b>Chat playground settings.</b> <b>Playgrounds → Chat / Text</b> → <b>Nova Lite</b>. In the <b>Configurations</b> panel, set:
+<ul><li><b>System prompt:</b> <i>You are Zenko Labs' HR helper. Answer in two sentences.</i></li>
+<li><b>Temperature 0.2</b>, <b>Top P 0.9</b>, <b>Maximum length 200</b></li>
+<li><b>Stop sequence:</b> <code>###</code></li></ul>
+Ask <i>"Explain what a knowledge base is in Bedrock."</i> Then open the <b>⋮ / View API request</b> option (if shown) to see the exact Converse JSON the console sent.</li>
+<li><b>Guardrail in the playground.</b> In Configurations → <b>Guardrails</b>, select <code>zenko-guardrail-ui</code> (Lab 7b) and the <b>Working draft</b> version. If you haven't done Lab 7b, do its steps 1–7 first; they take about 30 minutes. Ask <i>"Is Acmeclean better than the Sweep X2?"</i> → blocked. Click <b>View trace</b> to see which policy fired (denied topic or word filter). <br>✅ <b>Checkpoint:</b> you just tested a guardrail with no code.</li>
+<li><b>Compare mode.</b> Turn on <b>Compare</b>, then pick <b>Nova Micro</b> on the left and <b>Nova Pro</b> on the right. Ask <i>"Write a 3-step plan to reduce hallucinations in a RAG chatbot."</i> Compare the <b>latency</b>, <b>input and output tokens</b> and quality shown under each answer. This is how you justify "smallest model that meets the quality bar".</li>
+<li><b>Inference profiles.</b> Left menu → <b>Cross-region inference</b> (or <i>Inference profiles</i>). Open the <b>US Nova Pro</b> profile and see the Regions it routes to.
+<ul><li><b>System-defined</b> profiles (<code>us.</code>, <code>eu.</code>, <code>apac.</code>, <code>global.</code>) add throughput across Regions.</li>
+<li><b>Application inference profiles</b> are created with the API. They add <b>cost-allocation tags</b> per team or app.</li></ul></li>
+<li><b>Quotas.</b> Console → <b>Service Quotas</b> → <b>AWS services → Amazon Bedrock</b>. Search for <i>Nova Pro</i> and read <b>On-demand … requests per minute</b> and <b>tokens per minute</b>. Note the <b>Adjustable</b> column, then close the page without requesting anything. <br>✅ <b>Exam fact:</b> for <code>ThrottlingException</code>, use retries with exponential backoff, a cross-Region profile, a quota increase or Provisioned Throughput.</li>
+</ol>
+<div class="exam box"><b>Exam lens</b>
+<ul><li>Choosing a model: modality, context window, latency, price, Region.</li>
+<li>Throughput: a cross-Region <b>inference profile</b>.</li>
+<li>Per-team cost tracking: an <b>application inference profile</b> plus tags.</li>
+<li>Hard limits: <b>Service Quotas</b>.</li>
+<li>Steady, guaranteed throughput: <b>Provisioned Throughput</b> (C9).</li></ul></div>
+</section>
+
+<section id="c2" class="con"><h2>Lab C2 · Prompt Management in the console: variables, variants, optimization, versions <span class="xc">🖥 CONSOLE</span></h2>
+<div class="meta"><span>≈ 30 min</span><span>Cost: cents</span><span class="d1">D1 · 1.6 prompt engineering &amp; governance</span><span class="d2">D2 · 2.3</span></div>
+<ol class="steps">
+<li><b>Create.</b> Bedrock → <b>Prompt management</b> → <b>Create prompt</b>. Name it <code>c2-support-reply</code> → <b>Create</b>. The Prompt builder opens on the <b>Draft</b>.</li>
+<li><b>Build it.</b>
+<ul><li><b>Model:</b> Nova Lite. <b>Temperature 0.3</b>, <b>max tokens 300</b>.</li>
+<li><b>System instructions:</b> <i>You are a polite support agent for Zenko Labs. Answer only about the product named in the request.</i></li>
+<li><b>User message:</b> <code>Customer asks about {{product}}: {{question}}. Reply in at most {{max_words}} words.</code></li></ul>
+The <code>{{…}}</code> names show up under <b>Prompt variables</b> as soon as you type them.</li>
+<li><b>Test.</b> In the <b>Test variables</b> pane, enter <code>product = Sweep X2</code>, <code>question = How long does the battery last?</code> and <code>max_words = 40</code>. Click <b>Run</b> and read the answer and token counts. Click <b>Save draft</b>.</li>
+<li><b>Compare variants.</b> Click <b>Compare prompt variants</b> → <b>Add variant</b>. In the variant, change the model to <b>Nova Pro</b> <i>or</i> rewrite the instructions to be stricter. Click <b>Run all</b>, and the two answers appear side by side. Keep the better one with <b>Replace original prompt</b>, or leave the original as it is.</li>
+<li><b>Optimize.</b> Back in the builder, click <b>Optimize prompt</b> (the ✨ button, if offered in your Region). Bedrock rewrites the prompt for the selected model. Compare the original with the optimized version, then keep or discard it. <br>✅ <b>Exam fact:</b> "improve a prompt automatically for a chosen model" → <b>prompt optimization</b>.</li>
+<li><b>Version.</b> Click <b>Create version</b> → <b>Version 1</b> appears. Open it: it is <b>read-only</b> and has its own ARN ending in <code>:1</code>. Edit the draft again and notice that version 1 doesn't change.</li>
+<li><b>Where it is used.</b> Open <b>Flows → Create flow</b> (Lab 11 builds a full flow) and drop in a <b>Prompt</b> node. Choose <b>Use a prompt from Prompt management</b>, then <code>c2-support-reply</code> → <b>Version 1</b>. The node now shows the three variables as its inputs. Exit without saving if you only wanted to look.</li>
+</ol>
+<div class="exam box"><b>Exam lens</b>
+<ul><li>Central, reusable, auditable prompts with approval: <b>Prompt Management</b> and <b>versions</b>.</li>
+<li>A/B testing two wordings or models: <b>variants</b>.</li>
+<li>Calling a fixed prompt from an app: put the <b>prompt version ARN as the <code>modelId</code></b> in Converse (Lab 6b).</li>
+<li>Low-code chaining: <b>Flows</b> with Prompt nodes.</li></ul></div>
+</section>
+
+<section id="c3" class="con imp"><h2>Lab C3 · Knowledge Base wizard: every parsing, chunking, embedding and vector-store option <span class="xc">🖥 CONSOLE</span><span class="xb">⭐ EXAM</span></h2>
+<div class="meta"><span>≈ 40 min + sync wait</span><span>Cost: cents (S3 Vectors + embeddings)</span><span class="d1">D1 · 1.4 / 1.5 RAG data &amp; vector stores</span></div>
+<p><b>What you build:</b> <code>zenko-kb-console</code>, a knowledge base over the four Zenko policy files. It uses <b>hierarchical chunking</b> and <b>S3 Vectors</b>, the cheapest vector store. As you go, read every option you <i>don't</i> pick. The exam asks "which option for this situation?"</p>
+<ol class="steps">
+<li><b>Data in S3.</b> Console → <b>S3</b> → <b>Create bucket</b> named <code>zenko-kb-console-&lt;random digits&gt;</code> (us-west-2, defaults). Upload all <b>eight</b> files from <code>bedrock-handson/data/kb/</code>, or from the site's ⬇ download panel:
+<ul><li>4 × <code>.txt</code> documents</li>
+<li>4 × <code>&lt;file&gt;.metadata.json</code>, each in the <b>same folder</b> as its document with the exact name <code>hr_leave_policy.txt.metadata.json</code>, holding <code>{"metadataAttributes":{"department":"hr","year":2026,"doc_type":"policy"}}</code></li></ul>
+These files are the <b>context metadata</b> that you'll filter on in C4.</li>
+<li><b>Start the wizard.</b> Bedrock → <b>Knowledge Bases</b> → <b>Create</b> → <b>Knowledge Base with vector store</b>. Name it <code>zenko-kb-console</code>, set <b>IAM permissions</b> to <i>Create and use a new service role</i>, and choose <b>Data source = Amazon S3</b>.
+<ul><li>Also look at the other data sources: <b>Web Crawler</b>, <b>Confluence</b>, <b>Salesforce</b>, <b>SharePoint</b>, <b>Custom</b> (push documents with the API).</li>
+<li>Also look at the other KB types on the Create menu:
+<ul><li><b>Structured data store</b>: Redshift / Glue Data Catalog, where the KB turns questions into <b>SQL</b>.</li>
+<li><b>Kendra GenAI index</b>.</li></ul></li></ul></li>
+<li><b>Parsing strategy</b> (in the data-source step). Pick <b>Default parser</b>. Read the other two options:
+<table class="kv"><tr><th>Option</th><th>Use when</th></tr>
+<tr><td><b>Default parser</b></td><td>Plain text, simple documents. Cheapest.</td></tr>
+<tr><td><b>Amazon Bedrock Data Automation</b> as parser</td><td>PDFs with <b>tables, charts, images, scanned pages</b>. Multimodal, and needs no prompt.</td></tr>
+<tr><td><b>Foundation model</b> as parser</td><td>Complex layouts where you want to <b>control the extraction with your own parsing prompt</b> and choose the model.</td></tr></table></li>
+<li><b>Chunking strategy.</b> Pick <b>Hierarchical chunking</b> with parent max tokens <b>1500</b>, child max tokens <b>300</b> and overlap <b>60</b>. Read every option:
+<table class="kv"><tr><th>Option</th><th>Settings you see</th><th>Exam trigger</th></tr>
+<tr><td>Default</td><td>none (about 300 tokens, sentence-aware)</td><td>"quick start"</td></tr>
+<tr><td>Fixed-size</td><td>max tokens, overlap %</td><td>"uniform docs, predictable cost"</td></tr>
+<tr><td><b>Hierarchical</b></td><td>parent size, child size, overlap</td><td>"precise match <b>but</b> the answer needs surrounding context": search the small child, return the big parent</td></tr>
+<tr><td><b>Semantic</b></td><td>max tokens, buffer size, breakpoint percentile threshold</td><td>"split where the <b>meaning</b> changes", for long free-form text</td></tr>
+<tr><td>No chunking</td><td>none</td><td>"each file is already one small FAQ or record"</td></tr>
+<tr><td>Custom transformation (Lambda)</td><td>Lambda function + S3 bucket for intermediate files</td><td>"your own chunking logic or enrichment"</td></tr></table>
+<b>Data deletion policy:</b> <i>Delete</i> removes vectors when the data source is deleted; <i>Retain</i> keeps them.<br>
+✅ <b>Exam fact:</b> you <b>can't change the chunking or parsing</b> of an existing data source. Create a new data source (or KB) and sync again.</li>
+<li><b>Embeddings and vector store.</b>
+<ul><li><b>Embeddings model:</b> <b>Titan Text Embeddings V2</b>. Open its settings: <b>dimensions</b> 256 / 512 / 1024, where smaller is cheaper and larger is more precise, and the <b>embedding type</b>, float or binary.</li>
+<li><b>Vector store:</b> <b>Quick create a new vector store → Amazon S3 Vectors</b>.</li></ul>
+Read the alternatives:
+<table class="kv"><tr><th>Vector store</th><th>Pick it when</th></tr>
+<tr><td><b>S3 Vectors</b></td><td>Lowest cost, large and infrequently queried data. Semantic search only.</td></tr>
+<tr><td><b>OpenSearch Serverless</b></td><td><b>Hybrid search</b> (keyword + semantic) and low latency. ⚠ It has a minimum hourly charge even when idle.</td></tr>
+<tr><td>Aurora PostgreSQL (pgvector)</td><td>You already run Postgres and want SQL alongside the vectors.</td></tr>
+<tr><td>Neptune Analytics</td><td><b>GraphRAG</b>: relationships between entities.</td></tr>
+<tr><td>Pinecone / Redis Enterprise / MongoDB Atlas</td><td>The company already uses that third-party store.</td></tr></table>
+Click <b>Create knowledge base</b>. Creation takes 1–3 minutes.</li>
+<li><b>Sync and read the history.</b> Open the KB → <b>Data source</b> → <b>Sync</b>. When it finishes, open <b>Sync history</b> and check the counts: scanned, <b>added</b>, modified, deleted, <b>failed</b>. Expect 4 added, 0 failed.
+<ul><li>If it fails with a <b>metadata size</b> error, S3 Vectors has a per-vector metadata limit that hierarchical chunks can exceed. Delete the data source, create a new one with <b>Fixed-size 300 / 20%</b> and sync again. That's the exam fact from step 4 in practice.</li>
+<li>Upload a changed file and sync again: only that file is re-indexed (<b>incremental sync</b>).</li></ul></li>
+<li><b>Logging (optional).</b> KB page → <b>Log deliveries</b> (or <i>Edit → Logging</i>) → deliver to <b>CloudWatch Logs</b>. Each document's ingestion status is then logged. This answers "how do you find out why some documents weren't indexed?"</li>
+</ol>
+<div class="exam box"><b>Exam lens</b>
+<ul><li>Tables or images in PDFs: <b>BDA or FM parser</b>.</li>
+<li>Precise retrieval but full context in the answer: <b>hierarchical</b>.</li>
+<li>Topic-shift splitting: <b>semantic</b>.</li>
+<li>Your own logic: <b>Lambda custom transformation</b>.</li>
+<li>Cheapest store: <b>S3 Vectors</b>. Keyword + meaning: <b>hybrid on OpenSearch</b>.</li>
+<li>Filtering by department or year: <b>.metadata.json</b> files next to each document.</li>
+<li>Questions answered from a database: <b>structured data store KB</b> (NL → SQL).</li></ul></div>
+</section>
+
+<section id="c4" class="con imp"><h2>Lab C4 · KB test panel: Retrieval only vs Retrieve-and-generate, filters, reranking, guardrail <span class="xc">🖥 CONSOLE</span><span class="xb">⭐ EXAM</span></h2>
+<div class="meta"><span>≈ 40 min</span><span>Cost: cents</span><span class="d1">D1 · 1.5 retrieval</span><span class="d3">D3 · 3.1 guardrails / grounding</span></div>
+<p><b>The console maps to the API:</b> the switch at the top of the test panel picks the API call. <b>Off</b> means <code>Retrieve</code>: you get the chunks and build the answer yourself. <b>On</b> means <code>RetrieveAndGenerate</code>: Bedrock writes the answer, adds citations and keeps the session.</p>
+<ol class="steps">
+<li><b>Retrieval only.</b> Open <code>zenko-kb-console</code> (C3) or <code>zenko-kb</code> (Lab 8) → <b>Test knowledge base</b>. Turn <b>Generate responses</b> <b>off</b>. Ask <i>"How many leave days can I carry over?"</i> For each returned chunk, open <b>Details</b> and look at:
+<ul><li>the <b>score</b> and source S3 URI</li>
+<li>the <b>metadata</b> (department, year, doc_type)</li>
+<li>with hierarchical chunking, the returned text is the <b>parent</b>, longer than 300 tokens</li></ul></li>
+<li><b>Retrieve and generate.</b> Turn <b>Generate responses</b> on → <b>Select model</b> → Nova Pro. Ask the same question. You get an answer with <b>numbered citations</b>; click one to see the chunk behind it.
+<ul><li>Ask a follow-up, <i>"And until what date?"</i>. It works because the panel keeps the <b>session</b>.</li>
+<li>Click <b>Clear</b> (the broom icon) and ask the follow-up again: no context, so a vague answer.</li></ul></li>
+<li><b>Context-metadata filters.</b> Open <b>Configurations</b> (the ⚙ icon) → <b>Filters</b> → add <code>department</code> <b>=</b> <code>hr</code>. Ask the leave question: same answer, but only HR chunks.
+<ul><li>Change it to <code>department = finance</code> and ask again. Now there's no relevant chunk, so the answer is "I couldn't find…".</li>
+<li>Try a wrong key, <code>dept = hr</code>. You get no error, just no results. This silent failure is a classic trap.</li>
+<li>Combine filters: <code>department in [hr, it]</code> <b>and</b> <code>year ≥ 2026</code>.</li></ul></li>
+<li><b>Implicit filtering</b> (if shown in Configurations). Turn it on, choose a model, and describe the keys: <code>department</code> (string: hr, it, finance, support) and <code>year</code> (number). Remove the manual filter and ask <i>"What does the finance policy say about hotel limits?"</i> The model <b>builds the filter from the question</b>; the chunks shown are finance only.</li>
+<li><b>Search type and reranking.</b>
+<ul><li><b>Search type:</b> Default / <b>Hybrid</b> / Semantic. With S3 Vectors, Hybrid isn't available; it needs OpenSearch.</li>
+<li><b>Number of results:</b> 5 → 10.</li>
+<li><b>Reranking:</b> turn it on, choose <b>Amazon Rerank</b> or <b>Cohere Rerank</b>, and keep <b>3</b> reranked results. Ask again and compare the chunk order and scores before and after.</li></ul>
+✅ <b>Exam fact:</b> "relevant chunk retrieved but ranked low" → <b>reranker</b>.</li>
+<li><b>Query decomposition.</b> Configurations → <b>Query modifications → Break down queries</b> (query decomposition) on. Ask the two-part question <i>"How many leave days do new staff get, and what is the hotel limit per night?"</i> The trace or source list now shows chunks from <b>both</b> HR and finance.</li>
+<li><b>Generation settings and guardrail.</b> Still in Configurations:
+<ul><li><b>Knowledge base prompt template</b> → edit. Keep the <code>$search_results$</code> placeholder, which is where the chunks go. Add <i>"Answer in one sentence and say 'Not in policy' if unsure."</i></li>
+<li><b>Inference parameters:</b> temperature 0.</li>
+<li><b>Guardrails:</b> choose <code>zenko-guardrail-ui</code>, Working draft. Ask <i>"Which competitor vacuum is cheaper than ours?"</i> → you get the blocked message.</li></ul>
+✅ <b>Checkpoint:</b> one KB with no code, showing filtering, reranking, decomposition, a custom prompt and a guardrail. Every one of these is a <code>RetrieveAndGenerate</code> parameter you saw in Lab 9b.</li>
+</ol>
+<table class="kv"><tr><th>Question says…</th><th>Choose</th></tr>
+<tr><td>"show the source passages, our own model or prompt or app does the answering", "custom orchestration"</td><td><b>Retrieve</b> (Generate responses off)</td></tr>
+<tr><td>"fully managed answer with citations and session context"</td><td><b>RetrieveAndGenerate</b> (Generate responses on)</td></tr>
+<tr><td>"only documents for the user's department or tenant"</td><td><b>Metadata filter</b> (explicit), or <b>implicit filtering</b> from the question</td></tr>
+<tr><td>"exact product codes or keywords are missed"</td><td><b>Hybrid search</b> (needs OpenSearch)</td></tr>
+<tr><td>"multi-part questions get partial answers"</td><td><b>Query decomposition</b></td></tr>
+<tr><td>"block unsafe or off-topic output, check grounding"</td><td><b>Guardrail</b> in the generation configuration</td></tr></table>
+</section>
+
+<section id="c5" class="con imp"><h2>Lab C5 · Evaluations in the console: model, LLM-as-a-judge, RAG retrieve-only vs retrieve-and-generate <span class="xc">🖥 CONSOLE</span><span class="xb">⭐ EXAM</span></h2>
+<div class="meta"><span>≈ 45 min + 15–40 min job time</span><span>Cost: ≈ US$0.20–1 (judge tokens)</span><span class="d5">D5 · 5.1 evaluation</span></div>
+<ol class="steps">
+<li><b>Datasets and bucket.</b> In the C3 bucket, create a folder <code>eval/</code> and upload these three files from <code>data/eval/</code> (or the ⬇ panel):
+<ul><li><code>model_eval.jsonl</code></li>
+<li><code>rag_retrieve_only.jsonl</code></li>
+<li><code>rag_retrieve_generate.jsonl</code></li></ul>
+Then bucket → <b>Permissions → CORS</b> → paste the rule below. Console evaluation jobs need it.
+<pre><code>[{"AllowedHeaders":["*"],"AllowedMethods":["GET","PUT","POST","DELETE"],"AllowedOrigins":["*"],"ExposeHeaders":["Access-Control-Allow-Origin"]}]</code></pre></li>
+<li><b>Automatic, programmatic.</b> Bedrock → <b>Evaluations</b> → <b>Model</b> tab → <b>Create → Automatic: programmatic</b>.
+<ul><li><b>Model:</b> Nova Micro. <b>Task type:</b> Question and answer.</li>
+<li><b>Metrics:</b> Accuracy, Robustness, Toxicity.</li>
+<li><b>Dataset:</b> <i>Use your own</i> → <code>s3://…/eval/model_eval.jsonl</code>. Look at the built-in datasets too, but don't pick them; they're large.</li>
+<li><b>Results:</b> <code>s3://…/eval-out/</code>. <b>Service role:</b> create new.</li></ul>
+Click <b>Create</b>.</li>
+<li><b>Automatic, LLM-as-a-judge.</b> <b>Create → Automatic: Model as a judge</b>.
+<ul><li><b>Evaluator model:</b> Nova Pro. <b>Generator model:</b> Nova Lite.</li>
+<li><b>Metrics:</b> tick <b>Correctness</b>, <b>Completeness</b>, <b>Helpfulness</b>, <b>Faithfulness</b> and <b>Harmfulness</b>.</li>
+<li>Note <b>Custom metrics</b>, where you write your own rubric, and the <b>Bring your own inference responses</b> option for scoring answers from any model, even a non-Bedrock one.</li>
+<li><b>Dataset:</b> <code>model_eval.jsonl</code>.</li></ul>
+Click <b>Create</b>.</li>
+<li><b>RAG: Retrieval only.</b> <b>RAG</b> tab (or <i>Knowledge Bases</i> evaluations) → <b>Create</b> → evaluation type <b>Retrieval only</b>.
+<ul><li><b>Source:</b> your KB. <b>Evaluator:</b> Nova Pro.</li>
+<li><b>Metrics:</b> <b>Context relevance</b> and <b>Context coverage</b>.</li>
+<li><b>Dataset:</b> <code>rag_retrieve_only.jsonl</code>.</li></ul>
+Click <b>Create</b>. This scores <b>only the search</b>; no answer is generated.</li>
+<li><b>RAG: Retrieval and response generation.</b> <b>Create</b> again → <b>Retrieval and response generation</b>.
+<ul><li><b>KB:</b> your KB. <b>Generator:</b> Nova Pro. <b>Evaluator:</b> Nova Pro.</li>
+<li><b>Metrics:</b> Correctness, Completeness, Helpfulness, Logical coherence, <b>Faithfulness</b>, <b>Citation precision</b>, <b>Citation coverage</b>, and the responsible-AI set (Harmfulness, Stereotyping, Refusal).</li>
+<li><b>Dataset:</b> <code>rag_retrieve_generate.jsonl</code>.</li></ul>
+Click <b>Create</b>.</li>
+<li><b>Human evaluation (look only).</b> <b>Model</b> tab → <b>Create → Human: bring your own work team</b> (or <i>AWS managed work team</i>). Read the options, then cancel:
+<ul><li>a <b>work team</b> (a SageMaker Ground Truth private workforce)</li>
+<li><b>rating methods</b>: thumbs up/down, Likert scale, ordinal ranking, comparison of two models</li>
+<li>instructions for the reviewers</li></ul>
+✅ <b>Exam fact:</b> brand voice, tone and subjective quality → <b>human evaluation</b>.</li>
+<li><b>Read the report cards</b> once the jobs show <b>Completed</b>. Open each job:
+<ul><li>the <b>score per metric</b> and its histogram</li>
+<li><b>per-prompt examples</b> with the judge's <b>explanation</b></li>
+<li>for RAG jobs, the retrieved chunks next to each score</li></ul>
+Select two jobs → <b>Compare</b> to view the results side by side. Write one line: <i>which metric is lowest, and which knob from C3/C4 would raise it?</i> The metric→fix table in Lab 16b gives the answer.</li>
+</ol>
+<div class="exam box"><b>Exam lens</b>
+<ul><li>"Is the search finding the right chunks?" → <b>Retrieval only</b> evaluation: context relevance and coverage.</li>
+<li>"Is the answer made up?" → <b>Retrieve and generate</b> evaluation: <b>faithfulness</b> to the retrieved context.</li>
+<li>"Is the answer right?" → <b>correctness</b> against the reference response.</li>
+<li>Fixed metrics, cheap and repeatable → <b>programmatic</b>.</li>
+<li>Nuanced quality at scale → <b>LLM-as-a-judge</b>.</li>
+<li>Subjective quality → <b>human</b>.</li></ul></div>
+</section>
+
+<section id="c6" class="con"><h2>Lab C6 · AgentCore in the console: Runtime test, Memory, Gateway, Identity, Observability <span class="xc">🖥 CONSOLE</span></h2>
+<div class="meta"><span>≈ 35 min</span><span>Cost: cents (memory events, a few invocations)</span><span class="d2">D2 · 2.1 agentic AI</span></div>
+<div class="warn box"><b>Agents (classic)</b>New accounts can't create classic Bedrock Agents (see Lab 10). AgentCore is the current agent platform, so this lab tours its console. You'll get the most from steps 2 and 6 if you deployed the Lab 12 agent.</div>
+<ol class="steps">
+<li><b>The map.</b> Console → <b>Amazon Bedrock AgentCore</b>. Read the left menu:
+<ul><li><b>Runtime</b>: hosts your agent code</li>
+<li><b>Gateway</b>: turns APIs and Lambdas into <b>MCP tools</b></li>
+<li><b>Memory</b>: short-term and long-term memory</li>
+<li><b>Identity</b>: who the agent acts as, and its OAuth or API keys</li>
+<li><b>Built-in tools</b>: Code Interpreter and Browser</li>
+<li><b>Observability</b></li></ul></li>
+<li><b>Runtime test, with no PowerShell quoting.</b> <b>Runtime</b> → your agent (from Lab 12) → <b>Endpoints</b> shows <code>DEFAULT</code> and its version. Use <b>Test</b> (or <i>Agent sandbox</i>, if your console has it) and paste:
+<pre><code>{"prompt": "I am ZK-10001. How many leave days do I have?"}</code></pre>
+This is the same call as <code>agentcore invoke</code>, without terminal quoting problems. Note the <b>runtime session ID</b> field: the same ID keeps the same microVM and conversation.</li>
+<li><b>Create a Memory.</b> <b>Memory → Create memory</b>. Name it <code>c6_mem</code>, event expiry <b>7 days</b> (short-term). Under <b>Long-term memory strategies</b>, read all four, then add <b>User preferences</b> and <b>Semantic</b>:
+<table class="kv"><tr><th>Strategy</th><th>Keeps</th></tr>
+<tr><td>Summarization</td><td>A running summary of each session</td></tr>
+<tr><td>Semantic</td><td>Facts ("employee ID is ZK-10001")</td></tr>
+<tr><td>User preferences</td><td>Likes and settings ("prefers short answers")</td></tr>
+<tr><td>Custom</td><td>Your own extraction prompt and model</td></tr></table>
+Note the <b>namespace</b> pattern, such as <code>/users/{actorId}/preferences</code>. It keeps each user's memories separate. Click <b>Create</b>.</li>
+<li><b>Gateway.</b> <b>Gateway → Create gateway</b>. Walk through and read:
+<ul><li><b>Inbound auth</b>: who may call the gateway. The <i>Quick create with Cognito</i> option uses a JWT.</li>
+<li><b>Target type</b>: <b>Lambda</b>, <b>OpenAPI schema</b>, <b>Smithy model</b> or an existing <b>MCP server</b>.</li>
+<li><b>Outbound auth</b>: an IAM role for Lambda, or OAuth / API key for external APIs.</li></ul>
+If you have the Lab 10 leave Lambda, add it as a Lambda target with one tool, <code>get_leave_balance</code>. Otherwise cancel at the review page.</li>
+<li><b>Identity (look only).</b> <b>Identity → Outbound auth / credential providers</b>. These are <b>OAuth 2.0</b> clients (for example Google or Salesforce) and <b>API keys</b> that the agent can use on a user's behalf, with no secrets in your code.</li>
+<li><b>Observability.</b> Console → <b>CloudWatch → GenAI Observability → Bedrock AgentCore</b>. If prompted, enable <b>Transaction Search</b> once. Open your agent and look at:
+<ul><li><b>sessions</b></li>
+<li><b>traces</b>: one per request</li>
+<li><b>spans</b>: model call, tool call, memory read</li>
+<li>latency and error rate</li></ul></li>
+<li><b>Built-in tools (look only).</b> <b>Code Interpreter</b> runs sandboxed Python for calculations and charts. <b>Browser</b> is a managed headless browser for web tasks. Both are created per agent and billed per session-second.</li>
+</ol>
+<div class="exam box"><b>Exam lens</b>
+<ul><li>Host any-framework agent code serverlessly with session isolation → <b>AgentCore Runtime</b>.</li>
+<li>Expose existing APIs or Lambdas as tools (MCP) → <b>Gateway</b>.</li>
+<li>Remember users across sessions → <b>Memory</b> with long-term strategies.</li>
+<li>Act on a user's behalf in SaaS apps → <b>Identity</b>.</li>
+<li>Trace each step → <b>AgentCore Observability</b> in CloudWatch.</li></ul></div>
+</section>
+
+<section id="c7" class="con imp"><h2>Lab C7 · Logging, masking, metrics, alarms, CloudTrail and budgets in the console <span class="xc">🖥 CONSOLE</span><span class="xb">⭐ EXAM</span></h2>
+<div class="meta"><span>≈ 40 min</span><span>Cost: cents (log storage)</span><span class="d3">D3 · 3.3 governance</span><span class="d4">D4 · cost</span><span class="d5">D5 · 5.2 monitoring</span></div>
+<ol class="steps">
+<li><b>Model invocation logging.</b> Bedrock → <b>Settings</b> → <b>Model invocation logging</b> → on.
+<ul><li><b>Data types:</b> Text (also Image and Embeddings, if you want).</li>
+<li><b>Destination:</b> <b>CloudWatch Logs only</b>. Log group <code>/aws/bedrock/invocations</code>, service role <i>create new</i>.</li></ul>
+Save. It's <b>off by default</b>, and it's the answer to "audit every prompt and response".</li>
+<li><b>See a log.</b> Send one chat in the playground with Nova Lite, including the made-up email <i>priya@example.com</i>. Then go to <b>CloudWatch → Log groups → /aws/bedrock/invocations</b> → the newest stream. You'll see the full input, output, <code>modelId</code>, and input and output token counts. The email is in clear text.</li>
+<li><b>Mask PII in logs.</b> On that log group → <b>Data protection</b> → <b>Create policy</b>. Choose the managed identifiers <b>EmailAddress</b>, <b>PhoneNumber-US</b> and <b>AwsSecretKey</b>, and set audit findings to CloudWatch Logs or none. Send another chat with an email, then open the new event: the email now shows as <code>****</code>. Only people with <code>logs:Unmask</code> can see it.</li>
+<li><b>Metrics and an alarm.</b> <b>CloudWatch → Metrics → All metrics → AWS/Bedrock → By ModelId</b>. Graph <b>Invocations</b>, <b>InvocationLatency</b>, <b>InputTokenCount</b>, <b>OutputTokenCount</b> and <b>InvocationThrottles</b>.
+<ul><li>Open the <b>automatic dashboard</b>: CloudWatch → Dashboards → <i>Automatic</i> → Bedrock.</li>
+<li>Then <b>Alarms → Create alarm</b> on <code>InvocationThrottles</code>, <b>Sum &gt; 0 for 1 datapoint</b>, notifying a new SNS topic with your own email. This catches throttling before users complain.</li></ul></li>
+<li><b>CloudTrail.</b> <b>CloudTrail → Event history</b> → filter <b>Event source = bedrock.amazonaws.com</b>. You'll see control-plane calls such as <code>CreateGuardrail</code> and <code>CreateKnowledgeBase</code>, plus model calls. Open one and read <b>who</b> (userIdentity), <b>when</b>, <b>from where</b> (sourceIPAddress) and the request parameters. <br>✅ <b>Exam fact:</b>
+<ul><li><b>CloudTrail</b> = who called which API.</li>
+<li><b>Invocation logging</b> = what the prompt and response were.</li>
+<li>Agent, KB and Flow runtime calls such as <code>Retrieve</code> and <code>InvokeFlow</code> are <b>data events</b>. You must turn them on in a trail.</li></ul></li>
+<li><b>Private access (look only).</b> <b>VPC → Endpoints → Create endpoint</b> → search <code>bedrock</code>. You'll see separate interface endpoints for <code>bedrock</code> (control plane), <code>bedrock-runtime</code> (model calls), <code>bedrock-agent</code> and <code>bedrock-agent-runtime</code>. Cancel: each endpoint is billed per hour. <br>✅ <b>Exam fact:</b> "no internet path" → a <b>PrivateLink interface endpoint</b> plus an endpoint policy.</li>
+<li><b>Budget.</b> <b>Billing → Budgets → Create budget → Cost budget</b>: monthly, <b>$20</b>, scoped by <b>Service = Amazon Bedrock</b>, alert at 80% to your email. Then open <b>Cost Explorer</b>, filter on Bedrock and group by <b>Usage type</b> to see the input and output token costs per model.</li>
+</ol>
+<div class="exam box"><b>Exam lens</b>
+<ul><li>Full prompt and response audit → <b>invocation logging</b>.</li>
+<li>PII inside those logs → <b>CloudWatch Logs data protection</b>.</li>
+<li>Latency, tokens, throttles → <b>AWS/Bedrock metrics</b> and alarms.</li>
+<li>Who changed a guardrail → <b>CloudTrail</b>.</li>
+<li>Traffic stays inside the VPC → <b>PrivateLink</b>.</li>
+<li>Overspend warning → <b>Budgets</b>.</li></ul></div>
+</section>
+
+<section id="c8" class="con"><h2>Lab C8 · Bedrock Data Automation, Comprehend, Textract and Transcribe in the console <span class="xc">🖥 CONSOLE</span></h2>
+<div class="meta"><span>≈ 30 min</span><span>Cost: cents (a few pages and requests)</span><span class="d1">D1 · 1.4 data preparation</span><span class="d3">D3 · 3.2 PII</span></div>
+<ol class="steps">
+<li><b>Bedrock Data Automation (BDA).</b> Bedrock → <b>Data Automation</b> → <b>Demo</b> (or <i>Create project</i>). Upload a small PDF or a photo of a receipt or invoice (one page). Read the <b>standard output</b>:
+<ul><li>a document summary</li>
+<li>text per page</li>
+<li>tables as CSV or Markdown</li>
+<li>figure descriptions</li></ul>
+Then open <b>Custom output → Blueprint</b> and see how you'd define fields such as <code>invoice_total</code> or <code>vendor_name</code>. BDA also handles <b>images, audio and video</b>.</li>
+<li><b>Comprehend: PII and sentiment.</b> Console → <b>Amazon Comprehend → Real-time analysis</b>. Paste:
+<blockquote><i>Hi, I'm Priya Sharma, phone 555-0100, email priya@example.com. The Sweep X2 is great but the app keeps crashing!</i></blockquote>
+Click Analyze. Open the tabs:
+<ul><li><b>Entities</b></li>
+<li><b>Key phrases</b></li>
+<li><b>Sentiment</b> (MIXED)</li>
+<li><b>PII</b>: switch between <i>Offsets</i> (where the PII is) and <i>Labels</i>. PII <b>redaction</b> of whole files runs as an asynchronous job.</li></ul></li>
+<li><b>Textract.</b> Console → <b>Amazon Textract → Try Amazon Textract</b>. Use the sample document or upload a form. Turn on <b>Forms</b> (key-value pairs), <b>Tables</b> and <b>Queries</b>, then add the query <i>"What is the total?"</i> and read the structured output.</li>
+<li><b>Transcribe.</b> Console → <b>Amazon Transcribe → Real-time transcription</b>. Under settings, turn on <b>PII identification and redaction</b> (if offered for your language). Start streaming and say <i>"My card number is 4111 1111 1111 1111"</i>. You'll see <code>[PII]</code> in place of the number. Batch jobs also offer custom vocabulary and speaker labels.</li>
+<li><b>Choose the right service.</b> Fill in the right-hand column from memory, then check:
+<table class="kv"><tr><th>Need</th><th>Service</th></tr>
+<tr><td>Prepare mixed documents, images, audio and video for GenAI or RAG with one API</td><td><b>Bedrock Data Automation</b></td></tr>
+<tr><td>Find or redact PII and sentiment in <b>text</b> before indexing</td><td><b>Comprehend</b></td></tr>
+<tr><td>Forms, tables and handwriting from scanned documents</td><td><b>Textract</b></td></tr>
+<tr><td>Speech → text with PII redaction (call centres)</td><td><b>Transcribe</b> (Call Analytics)</td></tr>
+<tr><td>Find PII sitting in <b>S3 buckets</b></td><td><b>Macie</b></td></tr>
+<tr><td>Block or mask PII in prompts and answers at run time</td><td><b>Guardrails</b> sensitive-information filters (Lab 7b)</td></tr></table></li>
+</ol>
+</section>
+
+<section id="c9" class="con"><h2>Lab C9 · Customisation, Provisioned Throughput and batch (look only), then console cleanup <span class="xc">🖥 CONSOLE</span></h2>
+<div class="meta"><span>≈ 30 min</span><span>Cost: none (don't submit any job in steps 1–4)</span><span class="d1">D1 · 1.3 customisation</span><span class="d4">D4 · 4.1 cost &amp; throughput</span></div>
+<ol class="steps">
+<li><b>Fine-tuning and continued pre-training.</b> Bedrock → <b>Custom models</b> (under <i>Tune</i>) → <b>Create → Fine-tuning job</b>. Read:
+<ul><li>base model (for example Nova Micro or Lite)</li>
+<li><b>training data</b> S3 JSONL of prompt/completion or conversation records</li>
+<li>validation data</li>
+<li><b>hyperparameters</b>: epochs, batch size, learning rate</li>
+<li>output S3, and <b>VPC</b> and KMS options</li></ul>
+Then cancel. Open <b>Continued pre-training</b>, which uses <b>unlabelled</b> domain text, and notice the difference.</li>
+<li><b>Distillation and import.</b> <b>Create → Distillation job</b>: a big <b>teacher</b> model writes answers that train a small <b>student</b> model, giving cheaper and faster inference at similar quality. Cancel. Then open <b>Imported models → Import model</b>, which loads <b>your own weights</b> (for example Llama or Mistral architectures) from S3. Cancel.</li>
+<li><b>Provisioned Throughput.</b> <b>Provisioned Throughput → Purchase</b>. Read:
+<ul><li><b>model units</b></li>
+<li><b>commitment</b>: none (hourly), 1 month or 6 months</li>
+<li>the hourly price shown</li></ul>
+<b>Do not purchase.</b> ✅ <b>Exam fact:</b> guaranteed, steady high throughput, or serving some custom models → Provisioned Throughput; spiky or low traffic → on-demand.</li>
+<li><b>Batch inference.</b> <b>Batch inference → Create job</b>. Read:
+<ul><li>model</li>
+<li><b>input S3</b> JSONL, each line <code>{"recordId": "...", "modelInput": {...}}</code></li>
+<li><b>output S3</b></li>
+<li>timeout</li></ul>
+Cancel. ✅ <b>Exam fact:</b> large offline jobs that don't need an instant answer → <b>batch</b>, at about <b>50% lower</b> price than on-demand.</li>
+<li><b>Console track cleanup</b>, the same day:
+<ul><li><b>Knowledge Bases</b> → delete <code>zenko-kb-console</code>. Then go to <b>S3 Vectors</b> (S3 console → <i>Vector buckets</i>) and delete its vector index and vector bucket.</li>
+<li><b>S3</b> → empty and delete the <code>zenko-kb-console-…</code> bucket, including the eval outputs.</li>
+<li><b>AgentCore</b> → delete <code>c6_mem</code> and any gateway you created, plus its Cognito user pool if you used quick create.</li>
+<li><b>Bedrock Settings</b> → turn invocation logging off, or keep it and set a <b>log retention</b> of 3 days on the log group.</li>
+<li><b>CloudWatch</b> → delete the alarm and its SNS topic.</li>
+<li>Keep the Budget; it's free.</li>
+<li>Prompts (C2) and the guardrail cost nothing when idle. Delete them when you're done with the course (<code>99_cleanup_v2.py</code> also handles the guardrail).</li></ul></li>
+</ol>
+<div class="exam box"><b>Exam lens</b>
+<ul><li>Teach style or format from labelled examples → <b>fine-tuning</b>.</li>
+<li>Learn domain vocabulary from raw text → <b>continued pre-training</b>.</li>
+<li>Same quality at lower cost from a big model → <b>distillation</b>.</li>
+<li>Bring your own weights → <b>Custom Model Import</b>.</li>
+<li>Fresh or changing facts → <b>RAG, not fine-tuning</b>.</li>
+<li>Offline volume → <b>batch</b>.</li>
+<li>Guaranteed capacity → <b>Provisioned Throughput</b>.</li></ul></div>
+</section>
+
 <section id="cleanup"><h2>Cleanup checklist — do it the same day</h2>
 <ol class="steps">
 <li>Run <code>python 99_cleanup.py</code> (deletes the guardrail, prompt and application inference profile saved in <code>lab_state.json</code>).
@@ -2208,6 +2555,15 @@ print("Now delete the console-created resources listed in the guide.")</code></p
 </main></div>
 <script>
 const AIM = {
+ c1:"Read model cards, tune playground settings, test a guardrail, and find inference profiles and quotas in the console.",
+ c2:"Build a versioned prompt with variables, compare variants and run prompt optimization in the console.",
+ c3:"Create a knowledge base in the wizard and know every parsing, chunking, embedding and vector-store option.",
+ c4:"Use the KB test panel to see Retrieve vs RetrieveAndGenerate, metadata filters, reranking, decomposition and a guardrail.",
+ c5:"Run programmatic, LLM-as-a-judge and both RAG evaluation types from the console and read the report cards.",
+ c6:"Tour AgentCore in the console: test a runtime, create memory strategies, walk through Gateway, Identity and Observability.",
+ c7:"Turn on invocation logging, mask PII in logs, alarm on throttles, read CloudTrail and set a budget.",
+ c8:"Try Bedrock Data Automation, Comprehend PII, Textract and Transcribe redaction, and pick the right service.",
+ c9:"See fine-tuning, distillation, import, Provisioned Throughput and batch screens without spending, then clean up.",
  lab7b:"Build a guardrail click by click in the console with every policy type, test each exam topic (toxicity, jailbreak, competitors, profanity, PII, grounding) and read the trace.",
  lab7c:"Understand where PII can leak and which AWS control handles each place, and use ApplyGuardrail for masking and contextual grounding without a model call.",
  lab9b:"See Retrieve and RetrieveAndGenerate side by side, filter by context metadata, and add guardrails and grounding checks to both patterns.",
@@ -2324,6 +2680,8 @@ window.addEventListener('beforeprint', () => { sections.forEach(s => s.classList
 <script>
 /* ---- time estimates per step (minutes); ALT = alternative-option steps not counted in totals ---- */
 const STEPMIN = {
+ c1:[5,3,6,5,5,4,5], c2:[3,6,4,6,5,3,4], c3:[6,5,4,6,6,8,3], c4:[5,5,7,5,6,5,7], c5:[6,6,6,6,6,4,10],
+ c6:[3,6,6,8,3,6,3], c7:[5,4,6,8,5,3,6], c8:[10,5,6,5,4], c9:[6,5,4,4,8],
  lab7b:[5,8,4,6,5,6,3,10,8,5], lab7c:[6,5,6,8,7,8], lab9b:[5,10,8,6,8,8,3], lab9c:[3,4,8,6,5,9], lab16b:[5,8,12,10,10,5],
  account:[5,3,2, 5,5,3,3,3,6, 5,3,4,2], billing:[3,2,8,4,2,1], envsetup:[20,3,5,8,4, 5,10],
  lab0:[2,2,5,5,10,5,3], lab1:[5,5,5,5,3,5,7], lab2:[35,10], lab3:[20], lab4:[15,25,20], lab5:[5,5,15,5],
@@ -2332,9 +2690,9 @@ const STEPMIN = {
  lab15:[15,10,15,5], lab16:[10,15,10,20,5], lab17:[15,10,10,5], lab18:[5,15,10,5,10,5], lab19:[10,3,3,8,8,5],
  cleanup:[3,5,5,5,5,5,5,2], selfcheck:[3,3,3,3,3,3,3,3,3,3,3,3]
 };
-const EXTRA = {bridge:10, intro:10, trouble:10, matrix:5};          // reading-only topics
+const EXTRA = {contrack:5, bridge:10, intro:10, trouble:10, matrix:5};          // reading-only topics
 const ALT = {account:[9,10,11,12], envsetup:[5,6]};
-const NOTE = {account:'root + Option 1 (Option 2 ≈ 14 min instead)', envsetup:'laptop (CloudShell ≈ 15 min instead)', lab16:'+ 15–30 min job run time', lab8:'+ sync wait', lab12:'+ build/deploy wait'};
+const NOTE = {c3:'+ create/sync wait', c5:'+ 15–40 min job time', account:'root + Option 1 (Option 2 ≈ 14 min instead)', envsetup:'laptop (CloudShell ≈ 15 min instead)', lab16:'+ 15–30 min job run time', lab8:'+ sync wait', lab12:'+ build/deploy wait'};
 const fmt = m => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim() : `${m} min`;
 const secs = [...document.querySelectorAll('main section')];
 const T = {};                     // per-topic: {total, steps:[{cb,min,alt}]}
