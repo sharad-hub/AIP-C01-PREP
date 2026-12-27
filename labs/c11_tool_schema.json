@@ -1,0 +1,24 @@
+[
+  {
+    "name": "get_leave_balance",
+    "description": "Return the remaining annual and sick leave days for one employee. Use when the user gives an employee ID like ZK-10001.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "employee_id": {"type": "string", "description": "Employee ID in the format ZK-12345"}
+      },
+      "required": ["employee_id"]
+    }
+  },
+  {
+    "name": "get_hotel_cap",
+    "description": "Return the nightly hotel spending cap in USD for a business-travel city.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "city": {"type": "string", "description": "City name, e.g. London"}
+      },
+      "required": ["city"]
+    }
+  }
+]

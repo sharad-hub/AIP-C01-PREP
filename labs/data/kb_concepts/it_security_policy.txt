@@ -1,0 +1,8 @@
+Zenko Labs - IT Security Policy (2026)
+
+1. Passwords. Minimum 14 characters; multi-factor authentication is mandatory for email, VPN and cloud consoles.
+2. Devices. Company laptops must use full-disk encryption and auto-lock after 5 minutes of inactivity. Lost devices must be reported to the security desk within 1 hour.
+3. Data classification. Data is Public, Internal, Confidential or Restricted. Customer personal data is Restricted and must never be pasted into external AI tools.
+4. Generative AI use. Only the approved internal assistant (built on Amazon Bedrock with guardrails) may be used with Internal or Confidential data. Prompts and responses are logged for audit for 90 days.
+5. Access reviews. Managers review team access to production systems every quarter.
+6. Incidents. Report suspected phishing or data leaks to security@zenkolabs.example immediately.

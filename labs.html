@@ -65,10 +65,10 @@ table.kv{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}table.
 <p>You build one small, realistic app step by step: an internal assistant for the fictional company <b>Zenko Labs</b> that chats, calls tools, answers from company documents, stays safe, is observable, and is evaluated.</p>
 <div class="pills"><span>20 labs + cleanup</span><span>≈ 19 hours total · 6 study days</span><span>Expected spend: ≈ US$5–15 of your $100 credit</span><span>Region: us-west-2 (Oregon)</span><span>Python + Console + CLI</span></div>
 </header>
-<div class="dlp"><a class="home" href="index.html">← AIP-C01 Prep home</a><p class="impnote">⭐ <b>EXAM labs</b> (gold badge): 7, 7b, 7c, 9, 9b, 9c, 16, 16b — guardrails, PII, RAG APIs, chunking and evaluation. Do these first if time is short.</p><p class="impnote" style="background:#f0f9ff;border-color:#7dd3fc;color:#0c4a6e">🖥 <b>Console track</b> (blue badge): labs C1–C9 do the same exam topics with clicks only — no code. <a href="#contrack">Start here</a>.</p><details><summary>⬇ Download the lab scripts and data</summary><p>Save the files into one folder (keep <code>agentcore/</code> and <code>data/</code> as sub-folders). Set your own Region and profile; the files contain no keys or account details. The <code>_v2</code> scripts are standalone; the others import <code>common.py</code>. Read <a href="labs/README.md" download>README.md</a> first.</p><h4>Standalone _v2 scripts</h4><div class="fl"><a href="labs/00_check_v2.py" download>00_check_v2.py</a><a href="labs/02_converse_v2.py" download>02_converse_v2.py</a><a href="labs/03_stream_v2.py" download>03_stream_v2.py</a><a href="labs/04a_chat_v2.py" download>04a_chat_v2.py</a><a href="labs/04b_tools_v2.py" download>04b_tools_v2.py</a><a href="labs/04c_json_v2.py" download>04c_json_v2.py</a><a href="labs/05_profiles_v2.py" download>05_profiles_v2.py</a><a href="labs/06_prompts_v2.py" download>06_prompts_v2.py</a><a href="labs/06b_prompt_mgmt_e2e_v2.py" download>06b_prompt_mgmt_e2e_v2.py</a><a href="labs/07a_create_guardrail_v2.py" download>07a_create_guardrail_v2.py</a><a href="labs/07b_test_guardrail_v2.py" download>07b_test_guardrail_v2.py</a><a href="labs/07c_guardrail_prompts_v2.py" download>07c_guardrail_prompts_v2.py</a><a href="labs/07d_guardrail_ui_tester_v2.py" download>07d_guardrail_ui_tester_v2.py</a><a href="labs/08_upload_docs_v2.py" download>08_upload_docs_v2.py</a><a href="labs/08b_save_ids_v2.py" download>08b_save_ids_v2.py</a><a href="labs/09_retrieve_v2.py" download>09_retrieve_v2.py</a><a href="labs/09b_rag_compare_v2.py" download>09b_rag_compare_v2.py</a><a href="labs/09c_chunk_embed_v2.py" download>09c_chunk_embed_v2.py</a><a href="labs/10_strands_agent_v2.py" download>10_strands_agent_v2.py</a><a href="labs/10b_invoke_agent_v2.py" download>10b_invoke_agent_v2.py</a><a href="labs/12b_add_ltm_v2.py" download>12b_add_ltm_v2.py</a><a href="labs/12c_memory_inspect_v2.py" download>12c_memory_inspect_v2.py</a><a href="labs/15_make_batch_input_v2.py" download>15_make_batch_input_v2.py</a><a href="labs/15_prompt_cache_v2.py" download>15_prompt_cache_v2.py</a><a href="labs/16b_eval_family_v2.py" download>16b_eval_family_v2.py</a><a href="labs/17_ai_services_v2.py" download>17_ai_services_v2.py</a><a href="labs/99_cleanup_v2.py" download>99_cleanup_v2.py</a></div><h4>Lambda, AgentCore, data and shell helpers</h4><div class="fl"><a href="labs/common.py" download>common.py</a><a href="labs/10_lambda_leave_tool.py" download>10_lambda_leave_tool.py</a><a href="labs/13_lambda_chat.py" download>13_lambda_chat.py</a><a href="labs/13_lambda_policy.json" download>13_lambda_policy.json</a><a href="labs/agentcore/agent.py" download>agentcore/agent.py</a><a href="labs/agentcore/requirements.txt" download>agentcore/requirements.txt</a><a href="labs/19_finetune_example.jsonl" download>19_finetune_example.jsonl</a><a href="labs/data/eval/eval_dataset.jsonl" download>data/eval/eval_dataset.jsonl</a><a href="labs/data/eval/model_eval.jsonl" download>data/eval/model_eval.jsonl</a><a href="labs/data/eval/rag_retrieve_generate.jsonl" download>data/eval/rag_retrieve_generate.jsonl</a><a href="labs/data/eval/rag_retrieve_only.jsonl" download>data/eval/rag_retrieve_only.jsonl</a><a href="labs/data/kb/hr_leave_policy.txt" download>data/kb/hr_leave_policy.txt</a><a href="labs/data/kb/hr_leave_policy.txt.metadata.json" download>data/kb/hr_leave_policy.txt.metadata.json</a><a href="labs/data/kb/it_security_policy.txt" download>data/kb/it_security_policy.txt</a><a href="labs/data/kb/it_security_policy.txt.metadata.json" download>data/kb/it_security_policy.txt.metadata.json</a><a href="labs/data/kb/sweep_x2_product_faq.txt" download>data/kb/sweep_x2_product_faq.txt</a><a href="labs/data/kb/sweep_x2_product_faq.txt.metadata.json" download>data/kb/sweep_x2_product_faq.txt.metadata.json</a><a href="labs/data/kb/travel_expense_policy.txt" download>data/kb/travel_expense_policy.txt</a><a href="labs/data/kb/travel_expense_policy.txt.metadata.json" download>data/kb/travel_expense_policy.txt.metadata.json</a><a href="labs/00_discover.sh" download>00_discover.sh</a><a href="labs/00_setup.sh" download>00_setup.sh</a><a href="labs/12_deploy.sh" download>12_deploy.sh</a><a href="labs/12_local_test.sh" download>12_local_test.sh</a><a href="labs/13_call_api.sh" download>13_call_api.sh</a><a href="labs/14_cloudtrail.sh" download>14_cloudtrail.sh</a><a href="labs/A_iam_user_profile.sh" download>A_iam_user_profile.sh</a><a href="labs/A_sso_login.sh" download>A_sso_login.sh</a><a href="labs/C_check_tools.sh" download>C_check_tools.sh</a><a href="labs/C_profile.sh" download>C_profile.sh</a><a href="labs/C_venv.sh" download>C_venv.sh</a></div></details></div>
+<div class="dlp"><a class="home" href="index.html">← AIP-C01 Prep home</a><p class="impnote">⭐ <b>EXAM labs</b> (gold badge): 7, 7b, 7c, 9, 9b, 9c, 16, 16b — guardrails, PII, RAG APIs, chunking and evaluation. Do these first if time is short.</p><p class="impnote" style="background:#f0f9ff;border-color:#7dd3fc;color:#0c4a6e">🖥 <b>Console track</b> (blue badge): labs C1–C13 do the same exam topics with clicks (CloudShell when a command is needed), on a concept dataset built to make each idea visible. <a href="#contrack">Start here</a>.</p><details><summary>⬇ Download the lab scripts and data</summary><p>Save the files into one folder (keep <code>agentcore/</code> and <code>data/</code> as sub-folders). Set your own Region and profile; the files contain no keys or account details. The <code>_v2</code> scripts are standalone; the others import <code>common.py</code>. Read <a href="labs/README.md" download>README.md</a> first.</p><h4>Standalone _v2 scripts</h4><div class="fl"><a href="labs/00_check_v2.py" download>00_check_v2.py</a><a href="labs/02_converse_v2.py" download>02_converse_v2.py</a><a href="labs/03_stream_v2.py" download>03_stream_v2.py</a><a href="labs/04a_chat_v2.py" download>04a_chat_v2.py</a><a href="labs/04b_tools_v2.py" download>04b_tools_v2.py</a><a href="labs/04c_json_v2.py" download>04c_json_v2.py</a><a href="labs/05_profiles_v2.py" download>05_profiles_v2.py</a><a href="labs/06_prompts_v2.py" download>06_prompts_v2.py</a><a href="labs/06b_prompt_mgmt_e2e_v2.py" download>06b_prompt_mgmt_e2e_v2.py</a><a href="labs/07a_create_guardrail_v2.py" download>07a_create_guardrail_v2.py</a><a href="labs/07b_test_guardrail_v2.py" download>07b_test_guardrail_v2.py</a><a href="labs/07c_guardrail_prompts_v2.py" download>07c_guardrail_prompts_v2.py</a><a href="labs/07d_guardrail_ui_tester_v2.py" download>07d_guardrail_ui_tester_v2.py</a><a href="labs/08_upload_docs_v2.py" download>08_upload_docs_v2.py</a><a href="labs/08b_save_ids_v2.py" download>08b_save_ids_v2.py</a><a href="labs/09_retrieve_v2.py" download>09_retrieve_v2.py</a><a href="labs/09b_rag_compare_v2.py" download>09b_rag_compare_v2.py</a><a href="labs/09c_chunk_embed_v2.py" download>09c_chunk_embed_v2.py</a><a href="labs/10_strands_agent_v2.py" download>10_strands_agent_v2.py</a><a href="labs/10b_invoke_agent_v2.py" download>10b_invoke_agent_v2.py</a><a href="labs/12b_add_ltm_v2.py" download>12b_add_ltm_v2.py</a><a href="labs/12c_memory_inspect_v2.py" download>12c_memory_inspect_v2.py</a><a href="labs/15_make_batch_input_v2.py" download>15_make_batch_input_v2.py</a><a href="labs/15_prompt_cache_v2.py" download>15_prompt_cache_v2.py</a><a href="labs/16b_eval_family_v2.py" download>16b_eval_family_v2.py</a><a href="labs/17_ai_services_v2.py" download>17_ai_services_v2.py</a><a href="labs/99_cleanup_v2.py" download>99_cleanup_v2.py</a></div><h4>Lambda, AgentCore, data and shell helpers</h4><div class="fl"><a href="labs/c10_observability_signals.py" download>c10_observability_signals.py</a><a href="labs/c11_gateway_lambda.py" download>c11_gateway_lambda.py</a><a href="labs/c11_mcp_client.py" download>c11_mcp_client.py</a><a href="labs/c11_tool_schema.json" download>c11_tool_schema.json</a><a href="labs/common.py" download>common.py</a><a href="labs/10_lambda_leave_tool.py" download>10_lambda_leave_tool.py</a><a href="labs/13_lambda_chat.py" download>13_lambda_chat.py</a><a href="labs/13_lambda_policy.json" download>13_lambda_policy.json</a><a href="labs/agentcore/agent.py" download>agentcore/agent.py</a><a href="labs/agentcore/requirements.txt" download>agentcore/requirements.txt</a><a href="labs/19_finetune_example.jsonl" download>19_finetune_example.jsonl</a><a href="labs/data/CONCEPTS_README.md" download>data/CONCEPTS_README.md</a><a href="labs/data/eval/eval_dataset.jsonl" download>data/eval/eval_dataset.jsonl</a><a href="labs/data/eval/model_eval.jsonl" download>data/eval/model_eval.jsonl</a><a href="labs/data/eval/rag_concepts.jsonl" download>data/eval/rag_concepts.jsonl</a><a href="labs/data/eval/rag_retrieve_generate.jsonl" download>data/eval/rag_retrieve_generate.jsonl</a><a href="labs/data/eval/rag_retrieve_only.jsonl" download>data/eval/rag_retrieve_only.jsonl</a><a href="labs/data/kb/hr_leave_policy.txt" download>data/kb/hr_leave_policy.txt</a><a href="labs/data/kb/hr_leave_policy.txt.metadata.json" download>data/kb/hr_leave_policy.txt.metadata.json</a><a href="labs/data/kb/it_security_policy.txt" download>data/kb/it_security_policy.txt</a><a href="labs/data/kb/it_security_policy.txt.metadata.json" download>data/kb/it_security_policy.txt.metadata.json</a><a href="labs/data/kb/sweep_x2_product_faq.txt" download>data/kb/sweep_x2_product_faq.txt</a><a href="labs/data/kb/sweep_x2_product_faq.txt.metadata.json" download>data/kb/sweep_x2_product_faq.txt.metadata.json</a><a href="labs/data/kb/travel_expense_policy.txt" download>data/kb/travel_expense_policy.txt</a><a href="labs/data/kb/travel_expense_policy.txt.metadata.json" download>data/kb/travel_expense_policy.txt.metadata.json</a><a href="labs/data/kb_concepts/employee_handbook_remote_work.txt" download>data/kb_concepts/employee_handbook_remote_work.txt</a><a href="labs/data/kb_concepts/employee_handbook_remote_work.txt.metadata.json" download>data/kb_concepts/employee_handbook_remote_work.txt.metadata.json</a><a href="labs/data/kb_concepts/hr_leave_policy.txt" download>data/kb_concepts/hr_leave_policy.txt</a><a href="labs/data/kb_concepts/hr_leave_policy.txt.metadata.json" download>data/kb_concepts/hr_leave_policy.txt.metadata.json</a><a href="labs/data/kb_concepts/hr_leave_policy_2024_ARCHIVED.txt" download>data/kb_concepts/hr_leave_policy_2024_ARCHIVED.txt</a><a href="labs/data/kb_concepts/hr_leave_policy_2024_ARCHIVED.txt.metadata.json" download>data/kb_concepts/hr_leave_policy_2024_ARCHIVED.txt.metadata.json</a><a href="labs/data/kb_concepts/it_security_policy.txt" download>data/kb_concepts/it_security_policy.txt</a><a href="labs/data/kb_concepts/it_security_policy.txt.metadata.json" download>data/kb_concepts/it_security_policy.txt.metadata.json</a><a href="labs/data/kb_concepts/sweep_x2_product_faq.txt" download>data/kb_concepts/sweep_x2_product_faq.txt</a><a href="labs/data/kb_concepts/sweep_x2_product_faq.txt.metadata.json" download>data/kb_concepts/sweep_x2_product_faq.txt.metadata.json</a><a href="labs/data/kb_concepts/travel_expense_policy.txt" download>data/kb_concepts/travel_expense_policy.txt</a><a href="labs/data/kb_concepts/travel_expense_policy.txt.metadata.json" download>data/kb_concepts/travel_expense_policy.txt.metadata.json</a><a href="labs/00_discover.sh" download>00_discover.sh</a><a href="labs/00_setup.sh" download>00_setup.sh</a><a href="labs/12_deploy.sh" download>12_deploy.sh</a><a href="labs/12_local_test.sh" download>12_local_test.sh</a><a href="labs/13_call_api.sh" download>13_call_api.sh</a><a href="labs/14_cloudtrail.sh" download>14_cloudtrail.sh</a><a href="labs/A_iam_user_profile.sh" download>A_iam_user_profile.sh</a><a href="labs/A_sso_login.sh" download>A_sso_login.sh</a><a href="labs/C_check_tools.sh" download>C_check_tools.sh</a><a href="labs/C_profile.sh" download>C_profile.sh</a><a href="labs/C_venv.sh" download>C_venv.sh</a></div></details></div>
 <div class="wrap">
 <nav><div class="prog" id="progtxt">Progress</div><div class="bar"><i id="progbar"></i></div><div class="remain" id="remain"></div>
-<a href="#intro">How to use this guide</a><a href="#account">Step A · Account &amp; user</a><a href="#billing">Step B · Billing &amp; $100 credit</a><a href="#envsetup">Step C · Environment</a><a href="#bridge">SAA → Bedrock bridge</a><a href="#lab0">Lab 0 · First Bedrock call</a><a href="#lab1">Lab 1 · Playground</a><a href="#lab2">Lab 2 · Converse &amp; InvokeModel</a><a href="#lab3">Lab 3 · Streaming &amp; latency</a><a href="#lab4">Lab 4 · Memory, tools, JSON</a><a href="#lab5">Lab 5 · Inference profiles &amp; quotas</a><a href="#lab6">Lab 6 · Prompt Management</a><a href="#lab6b">Lab 6b · Prompt ARN end to end</a><a href="#lab7" class="ximp">⭐ Lab 7 · Guardrails</a><a href="#lab7b" class="ximp">⭐ Lab 7b · Guardrails in the console</a><a href="#lab7c" class="ximp">⭐ Lab 7c · PII, ApplyGuardrail, grounding</a><a href="#lab8">Lab 8 · Knowledge Base</a><a href="#lab9" class="ximp">⭐ Lab 9 · Retrieval deep-dive</a><a href="#lab9b" class="ximp">⭐ Lab 9b · Retrieve vs R&amp;G, metadata</a><a href="#lab9c" class="ximp">⭐ Lab 9c · Parse, chunk, embed</a><a href="#lab10">Lab 10 · Bedrock Agent</a><a href="#lab11">Lab 11 · Bedrock Flows</a><a href="#lab12">Lab 12 · AgentCore + Strands</a><a href="#lab13">Lab 13 · Serverless API</a><a href="#lab14">Lab 14 · Observability</a><a href="#lab15">Lab 15 · Cost &amp; performance</a><a href="#lab16" class="ximp">⭐ Lab 16 · Evaluation</a><a href="#lab16b" class="ximp">⭐ Lab 16b · Evaluations family</a><a href="#lab17">Lab 17 · AI services &amp; data prep</a><a href="#lab18">Lab 18 · Security &amp; governance</a><a href="#lab19">Lab 19 · Customisation &amp; SageMaker</a><div class="ntrack">🖥 Console track</div><a href="#contrack" class="xcon">🖥 Console track · overview</a><a href="#c1" class="xcon">🖥 C1 · Catalog, playground, quotas</a><a href="#c2" class="xcon">🖥 C2 · Prompt Management</a><a href="#c3" class="xcon">🖥⭐ C3 · KB wizard: parse, chunk, store</a><a href="#c4" class="xcon">🖥⭐ C4 · KB test: Retrieve vs R&amp;G</a><a href="#c5" class="xcon">🖥⭐ C5 · Evaluations</a><a href="#c6" class="xcon">🖥 C6 · AgentCore</a><a href="#c7" class="xcon">🖥⭐ C7 · Logging, metrics, CloudTrail</a><a href="#c8" class="xcon">🖥 C8 · BDA, Comprehend, Textract</a><a href="#c9" class="xcon">🖥 C9 · Customisation &amp; cleanup</a><a href="#cleanup">Cleanup checklist</a><a href="#trouble">Troubleshooting map</a><a href="#matrix">Exam coverage matrix</a><a href="#selfcheck">Final self-check</a>
+<a href="#intro">How to use this guide</a><a href="#account">Step A · Account &amp; user</a><a href="#billing">Step B · Billing &amp; $100 credit</a><a href="#envsetup">Step C · Environment</a><a href="#bridge">SAA → Bedrock bridge</a><a href="#lab0">Lab 0 · First Bedrock call</a><a href="#lab1">Lab 1 · Playground</a><a href="#lab2">Lab 2 · Converse &amp; InvokeModel</a><a href="#lab3">Lab 3 · Streaming &amp; latency</a><a href="#lab4">Lab 4 · Memory, tools, JSON</a><a href="#lab5">Lab 5 · Inference profiles &amp; quotas</a><a href="#lab6">Lab 6 · Prompt Management</a><a href="#lab6b">Lab 6b · Prompt ARN end to end</a><a href="#lab7" class="ximp">⭐ Lab 7 · Guardrails</a><a href="#lab7b" class="ximp">⭐ Lab 7b · Guardrails in the console</a><a href="#lab7c" class="ximp">⭐ Lab 7c · PII, ApplyGuardrail, grounding</a><a href="#lab8">Lab 8 · Knowledge Base</a><a href="#lab9" class="ximp">⭐ Lab 9 · Retrieval deep-dive</a><a href="#lab9b" class="ximp">⭐ Lab 9b · Retrieve vs R&amp;G, metadata</a><a href="#lab9c" class="ximp">⭐ Lab 9c · Parse, chunk, embed</a><a href="#lab10">Lab 10 · Bedrock Agent</a><a href="#lab11">Lab 11 · Bedrock Flows</a><a href="#lab12">Lab 12 · AgentCore + Strands</a><a href="#lab13">Lab 13 · Serverless API</a><a href="#lab14">Lab 14 · Observability</a><a href="#lab15">Lab 15 · Cost &amp; performance</a><a href="#lab16" class="ximp">⭐ Lab 16 · Evaluation</a><a href="#lab16b" class="ximp">⭐ Lab 16b · Evaluations family</a><a href="#lab17">Lab 17 · AI services &amp; data prep</a><a href="#lab18">Lab 18 · Security &amp; governance</a><a href="#lab19">Lab 19 · Customisation &amp; SageMaker</a><div class="ntrack">🖥 Console track</div><a href="#contrack" class="xcon">🖥 Console track · overview</a><a href="#c1" class="xcon">🖥 C1 · Catalog, playground, quotas</a><a href="#c2" class="xcon">🖥 C2 · Prompt Management</a><a href="#c3" class="xcon">🖥⭐ C3 · KB wizard: parse, chunk, store</a><a href="#c4" class="xcon">🖥⭐ C4 · KB test: Retrieve vs R&amp;G</a><a href="#c5" class="xcon">🖥⭐ C5 · Evaluations</a><a href="#c6" class="xcon">🖥 C6 · AgentCore</a><a href="#c7" class="xcon">🖥⭐ C7 · Logging, metrics, CloudTrail</a><a href="#c8" class="xcon">🖥 C8 · BDA, Comprehend, Textract</a><a href="#c9" class="xcon">🖥 C9 · Customisation &amp; cleanup</a><a href="#c10" class="xcon">🖥⭐ C10 · Observability, live</a><a href="#c11" class="xcon">🖥⭐ C11 · Gateway as MCP server</a><a href="#c12" class="xcon">🖥 C12 · AWS Config</a><a href="#c13" class="xcon">🖥 C13 · SageMaker &amp; Clarify</a><a href="#cleanup">Cleanup checklist</a><a href="#trouble">Troubleshooting map</a><a href="#matrix">Exam coverage matrix</a><a href="#selfcheck">Final self-check</a>
 </nav>
 <main>
 <div class="toolbar"><button id="expAll">Expand all</button><button id="colAll">Collapse all</button><button id="showSol">Show all code</button><button id="hideSol">Hide all code</button><label><input type="checkbox" id="hideDone"> Hide completed topics</label><button id="resetAll">Reset progress</button></div>
@@ -2118,8 +2118,8 @@ print("Toxicity:", tox["ResultList"][0]["Toxicity"])</code></pre></li>
 </section>
 
 <section id="contrack" class="con"><h2>🖥 Console track · the same exam topics, click by click <span class="xc">🖥 CONSOLE</span></h2>
-<div class="meta"><span>≈ 6 h for all nine labs</span><span>Cost: ≈ US$1–4 in total</span><span>No code, no terminal</span><span>Region: us-west-2</span></div>
-<p><b>Why this track:</b> the exam describes what you see in the <b>AWS console</b>, such as "turn on hybrid search", "choose hierarchical chunking", "attach a reranker" or "pick Retrieval only". These nine labs (C1–C9) do the exam topics in the console only. They build their own resources, so you don't need anything from the code labs. Where a code lab already made something useful, such as the Lab 7b guardrail, a step tells you to reuse it.</p>
+<div class="meta"><span>≈ 8 h for all thirteen labs</span><span>Cost: ≈ US$1–5 in total</span><span>No code, no terminal</span><span>Region: us-west-2</span></div>
+<p><b>Why this track:</b> the exam describes what you see in the <b>AWS console</b>, such as "turn on hybrid search", "choose hierarchical chunking", "attach a reranker" or "pick Retrieval only". These thirteen labs (C1–C13) do the exam topics in the console; where a step needs a command, it runs in <b>CloudShell</b> in the browser. Each lab uses a <b>concept dataset</b> in which every document or question is there to make one idea visible. They build their own resources, so you don't need anything from the code labs. Where a code lab already made something useful, such as the Lab 7b guardrail, a step tells you to reuse it.</p>
 <table class="kv"><tr><th>Lab</th><th>What you click through</th><th>Exam domain</th></tr>
 <tr><td><a href="#c1">C1</a></td><td>Model catalog, playground settings, guardrail in the playground, inference profiles, quotas</td><td>D1, D4</td></tr>
 <tr><td><a href="#c2">C2</a></td><td>Prompt Management: variables, variants, prompt optimization, versions</td><td>D1, D2</td></tr>
@@ -2129,7 +2129,11 @@ print("Toxicity:", tox["ResultList"][0]["Toxicity"])</code></pre></li>
 <tr><td><a href="#c6">C6</a></td><td>AgentCore: Runtime test, Memory strategies, Gateway targets, Identity, Observability</td><td>D2</td></tr>
 <tr><td><a href="#c7">⭐ C7</a></td><td>Invocation logging, log masking, CloudWatch metrics and alarms, CloudTrail, budgets</td><td>D3, D4, D5</td></tr>
 <tr><td><a href="#c8">C8</a></td><td>Bedrock Data Automation, Comprehend PII, Textract, Transcribe</td><td>D1, D3</td></tr>
-<tr><td><a href="#c9">C9</a></td><td>Fine-tuning, distillation, model import, Provisioned Throughput, batch inference (look only, no spend), then cleanup</td><td>D1, D4</td></tr></table>
+<tr><td><a href="#c9">C9</a></td><td>Fine-tuning, distillation, model import, Provisioned Throughput, batch inference (look only, no spend), then cleanup</td><td>D1, D4</td></tr>
+<tr><td><a href="#c10">⭐ C10</a></td><td>The <b>observability decision table, live</b>: one script lights up metrics, invocation logs, <code>requestMetadata</code>, CloudTrail, a custom metric and guardrail metrics</td><td>D4, D5</td></tr>
+<tr><td><a href="#c11">⭐ C11</a></td><td><b>AgentCore Gateway as an MCP server</b>: Lambda target, Cognito auth, tools/list, tools/call, semantic tool search</td><td>D2</td></tr>
+<tr><td><a href="#c12">C12</a></td><td><b>AWS Config</b>: recording, managed rules, compliance, resource timeline, remediation</td><td>D3</td></tr>
+<tr><td><a href="#c13">C13</a></td><td><b>SageMaker AI and Clarify</b>: JumpStart, FM evaluation, bias and SHAP, Model Cards, Model Monitor</td><td>D1, D3, D5</td></tr></table>
 <div class="warn box"><b>Console names move</b>AWS renames menu items now and then. If a label below doesn't match exactly, look for the nearest match in the same left-hand menu, for example <i>Build</i>, <i>Infer</i>, <i>Tune</i>, <i>Assess</i> or <i>Safeguards</i>. The <b>options</b> inside each screen are what the exam asks about, and they rarely change.</div>
 </section>
 
@@ -2186,10 +2190,12 @@ The <code>{{…}}</code> names show up under <b>Prompt variables</b> as soon as 
 <div class="meta"><span>≈ 40 min + sync wait</span><span>Cost: cents (S3 Vectors + embeddings)</span><span class="d1">D1 · 1.4 / 1.5 RAG data &amp; vector stores</span></div>
 <p><b>What you build:</b> <code>zenko-kb-console</code>, a knowledge base over the four Zenko policy files. It uses <b>hierarchical chunking</b> and <b>S3 Vectors</b>, the cheapest vector store. As you go, read every option you <i>don't</i> pick. The exam asks "which option for this situation?"</p>
 <ol class="steps">
-<li><b>Data in S3.</b> Console → <b>S3</b> → <b>Create bucket</b> named <code>zenko-kb-console-&lt;random digits&gt;</code> (us-west-2, defaults). Upload all <b>eight</b> files from <code>bedrock-handson/data/kb/</code>, or from the site's ⬇ download panel:
+<li><b>Data in S3.</b> Console → <b>S3</b> → <b>Create bucket</b> named <code>zenko-kb-console-&lt;random digits&gt;</code> (us-west-2, defaults). Upload all <b>twelve</b> files from <code>bedrock-handson/data/kb_concepts/</code> (the <b>concept dataset</b>), or from the site's ⬇ download panel. It has the four Zenko policies plus two files that exist only to teach:
+<ul><li><code>hr_leave_policy_2024_ARCHIVED.txt</code>: an <b>outdated</b> policy that says 18 days instead of 20. It shows why metadata filters and the correctness vs faithfulness difference matter.</li>
+<li><code>employee_handbook_remote_work.txt</code>: section 7.5 says "<b>It</b> expires 31 December" but defines the allowance in 7.3. It shows why hierarchical chunking exists.</li></ul>Every file comes in two parts:
 <ul><li>4 × <code>.txt</code> documents</li>
 <li>4 × <code>&lt;file&gt;.metadata.json</code>, each in the <b>same folder</b> as its document with the exact name <code>hr_leave_policy.txt.metadata.json</code>, holding <code>{"metadataAttributes":{"department":"hr","year":2026,"doc_type":"policy"}}</code></li></ul>
-These files are the <b>context metadata</b> that you'll filter on in C4.</li>
+These files are the <b>context metadata</b> that you'll filter on in C4. The concept files add <code>status</code> = <code>current</code> or <code>archived</code>. <code>data/CONCEPTS_README.md</code> lists the question to ask for each concept.</li>
 <li><b>Start the wizard.</b> Bedrock → <b>Knowledge Bases</b> → <b>Create</b> → <b>Knowledge Base with vector store</b>. Name it <code>zenko-kb-console</code>, set <b>IAM permissions</b> to <i>Create and use a new service role</i>, and choose <b>Data source = Amazon S3</b>.
 <ul><li>Also look at the other data sources: <b>Web Crawler</b>, <b>Confluence</b>, <b>Salesforce</b>, <b>SharePoint</b>, <b>Custom</b> (push documents with the API).</li>
 <li>Also look at the other KB types on the Create menu:
@@ -2264,6 +2270,14 @@ Click <b>Create knowledge base</b>. Creation takes 1–3 minutes.</li>
 <li><b>Guardrails:</b> choose <code>zenko-guardrail-ui</code>, Working draft. Ask <i>"Which competitor vacuum is cheaper than ours?"</i> → you get the blocked message.</li></ul>
 ✅ <b>Checkpoint:</b> one KB with no code, showing filtering, reranking, decomposition, a custom prompt and a guardrail. Every one of these is a <code>RetrieveAndGenerate</code> parameter you saw in Lab 9b.</li>
 </ol>
+<h3>Concept dataset: ask these and watch</h3>
+<table class="kv"><tr><th>Ask</th><th>Setting</th><th>What you see</th><th>Concept</th></tr>
+<tr><td>How many annual leave days does a new employee get?</td><td>no filter</td><td>Chunks from the <b>2026 and 2024</b> policies; the answer may say 18 or mix the two</td><td>Conflicting versions → filter on <code>status = current</code></td></tr>
+<tr><td>same</td><td><code>year = 2024</code></td><td>A confident <b>18 days</b></td><td><b>Faithful but incorrect</b>: the data is wrong, not the model</td></tr>
+<tr><td>When does the home-office allowance expire?</td><td>Retrieval only</td><td>The returned parent chunk holds both 7.3 (what "it" is) and 7.5 (31 December)</td><td>Hierarchical: search the child, return the parent</td></tr>
+<tr><td>SB-22</td><td>Semantic, then reranker on</td><td>A bare code ranks low semantically; the reranker or hybrid search lifts it</td><td>Keyword vs meaning</td></tr>
+<tr><td>How many leave days do new staff get and what is the hotel cap in London?</td><td>Decomposition off, then on</td><td>One half missing → both answered</td><td>Query decomposition</td></tr>
+<tr><td>Who is the CEO of Zenko Labs?</td><td>Generate on</td><td>Should say it can't find it. If it guesses, fix the prompt template.</td><td>Refusal and grounding</td></tr></table>
 <table class="kv"><tr><th>Question says…</th><th>Choose</th></tr>
 <tr><td>"show the source passages, our own model or prompt or app does the answering", "custom orchestration"</td><td><b>Retrieve</b> (Generate responses off)</td></tr>
 <tr><td>"fully managed answer with citations and session context"</td><td><b>RetrieveAndGenerate</b> (Generate responses on)</td></tr>
@@ -2279,7 +2293,8 @@ Click <b>Create knowledge base</b>. Creation takes 1–3 minutes.</li>
 <li><b>Datasets and bucket.</b> In the C3 bucket, create a folder <code>eval/</code> and upload these three files from <code>data/eval/</code> (or the ⬇ panel):
 <ul><li><code>model_eval.jsonl</code></li>
 <li><code>rag_retrieve_only.jsonl</code></li>
-<li><code>rag_retrieve_generate.jsonl</code></li></ul>
+<li><code>rag_retrieve_generate.jsonl</code></li>
+<li><code>rag_concepts.jsonl</code>: six questions that each target one concept (outdated policy, the "it" in 7.5, the SB-22 code, a two-part question, a question with no answer). Run it as a <b>second</b> retrieve-and-generate job and look at which question scores low on which metric.</li></ul>
 Then bucket → <b>Permissions → CORS</b> → paste the rule below. Console evaluation jobs need it.
 <pre><code>[{"AllowedHeaders":["*"],"AllowedMethods":["GET","PUT","POST","DELETE"],"AllowedOrigins":["*"],"ExposeHeaders":["Access-Control-Allow-Origin"]}]</code></pre></li>
 <li><b>Automatic, programmatic.</b> Bedrock → <b>Evaluations</b> → <b>Model</b> tab → <b>Create → Automatic: programmatic</b>.
@@ -2464,6 +2479,207 @@ Cancel. ✅ <b>Exam fact:</b> large offline jobs that don't need an instant answ
 <li>Guaranteed capacity → <b>Provisioned Throughput</b>.</li></ul></div>
 </section>
 
+<section id="c10" class="con imp"><h2>Lab C10 · Observability decision table, live: one script, six signals <span class="xc">🖥 CONSOLE</span><span class="xb">⭐ EXAM</span></h2>
+<div class="meta"><span>≈ 40 min</span><span>Cost: &lt; 1 cent</span><span class="d4">D4 · 4.3 monitoring</span><span class="d5">D5 · 5.2 troubleshooting</span></div>
+<p><b>The idea:</b> the exam gives you a question, such as "who deleted the guardrail?" or "what did the model actually answer?", and asks which signal to open. A small script makes calls designed to show up in each signal. Then you open each one in the console and see for yourself what it contains and what it doesn't.</p>
+<table class="kv"><tr><th>#</th><th>Signal</th><th>Answers</th><th>Never contains</th><th>Default</th></tr>
+<tr><td>1</td><td><b>CloudWatch metrics</b> <code>AWS/Bedrock</code></td><td>How many calls, how slow, how many tokens, throttles, errors (per model)</td><td>Any text</td><td>On, free</td></tr>
+<tr><td>2</td><td><b>Model invocation logging</b></td><td><b>What</b> was sent and returned: full bodies, token counts, caller ARN</td><td>Calls that failed validation</td><td><b>Off</b></td></tr>
+<tr><td>3</td><td><b><code>requestMetadata</code></b> (inside 2)</td><td><b>Which</b> release, tenant or feature made the call. Your own labels.</td><td>Anything you didn't send</td><td>You add it</td></tr>
+<tr><td>4</td><td><b>CloudTrail</b></td><td><b>Who</b> called which API, when, and from which IP or role</td><td>Prompt or response text</td><td>On (90 days)</td></tr>
+<tr><td>5</td><td><b>Custom CloudWatch metric</b></td><td>A score Bedrock doesn't produce: grounding, thumbs-up rate, cost per tenant</td><td>Nothing, unless you publish it</td><td>You publish</td></tr>
+<tr><td>6</td><td><b>Traces</b>: AgentCore Observability / X-Ray, plus guardrail metrics</td><td><b>Which step</b> was slow or failed, which tool was called, whether a guardrail intervened</td><td>Aggregates over time</td><td>Enable (C6)</td></tr></table>
+<ol class="steps">
+<li><b>Logging to both destinations.</b> Bedrock → <b>Settings → Model invocation logging</b> (from Lab C7) → <b>Edit</b>. Choose <b>Both S3 and CloudWatch Logs</b>. Create or choose an S3 bucket in us-west-2, then save.
+<ul><li>CloudWatch Logs: search now with Logs Insights.</li>
+<li>S3: cheap long-term storage, query later with Athena, and a ready source for evaluation datasets.</li></ul></li>
+<li><b>Run the script in CloudShell.</b> Open <b>CloudShell</b> (top bar, us-west-2). Python and credentials are already there, and there are no quoting problems. Run:
+<pre><code>curl -sO https://sharad-hub.github.io/AIP-C01-PREP/labs/c10_observability_signals.py
+python3 c10_observability_signals.py</code></pre>
+It makes four calls:
+<ul><li><b>A</b> and <b>B</b>: the same question with prompt versions v1 and v2, each tagged with <code>requestMetadata</code></li>
+<li><b>C</b>: a deliberate error</li>
+<li><b>D</b>: a call through your Lab 7b guardrail with a fake email</li></ul>
+It then publishes one custom metric and reads the metrics and CloudTrail back.</li>
+<li><b>Signal 1: metrics.</b> CloudWatch → <b>Metrics → AWS/Bedrock → By ModelId</b> → <code>us.amazon.nova-lite-v1:0</code>. Graph Invocations, InvocationClientErrors, InputTokenCount and InvocationLatency, with period <b>1 minute</b> and statistic Sum (Average for latency). Call C appears as a client error. ✅ <b>Notice:</b> numbers only, so you can't tell <i>what</i> anyone asked.</li>
+<li><b>Signal 2: one log record.</b> CloudWatch → <b>Log groups</b> → your invocation log group → the newest stream. Open the record for call D and find:
+<table class="kv"><tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>identity.arn</code></td><td>The role or user who called</td></tr>
+<tr><td><code>modelId</code>, <code>operation</code></td><td>Which model, and Converse vs InvokeModel</td></tr>
+<tr><td><code>input.inputBodyJson</code></td><td>The <b>original</b> prompt, <b>including the real email</b>, even though the guardrail masked the answer</td></tr>
+<tr><td><code>output.outputBodyJson</code></td><td>The answer the user got (with <code>{EMAIL}</code>)</td></tr>
+<tr><td><code>input/output…TokenCount</code></td><td>Billing per call</td></tr>
+<tr><td><code>requestMetadata</code></td><td><code>{"lab":"c10","promptVersion":"guardrail-demo"}</code></td></tr></table>
+There's no record for call C. ✅ <b>Exam fact:</b> logs keep the original input, so protect them with Logs data protection (C7), KMS and tight IAM.</li>
+<li><b>Signal 3: compare releases with <code>requestMetadata</code>.</b> CloudWatch → <b>Logs Insights</b> → your log group → run:
+<pre><code>fields @timestamp, requestMetadata.promptVersion as ver, requestMetadata.tenant as tenant,
+       input.inputTokenCount as tin, output.outputTokenCount as tout
+| filter requestMetadata.lab = "c10"
+| sort @timestamp desc</code></pre>
+Then run <code>stats avg(tout) by requestMetadata.promptVersion</code>. You've compared prompt v1 and v2 on token cost <b>without writing any logging code</b>. That's the purpose of <code>requestMetadata</code>.</li>
+<li><b>Signal 4: CloudTrail.</b> <b>CloudTrail → Event history</b> → Event source <code>bedrock.amazonaws.com</code>. Open the <code>ListGuardrails</code> event and any model-call event. You'll see <b>userIdentity</b>, <b>eventTime</b>, <b>sourceIPAddress</b> (CloudShell's) and <b>requestParameters</b>, but <b>no prompt text</b>. ✅ "Who changed or deleted it?" → CloudTrail. "What did it say?" → invocation logging.</li>
+<li><b>Signals 5 and 6: custom and guardrail metrics.</b>
+<ul><li>CloudWatch → Metrics → <b>Custom namespaces → ZenkoLabs/GenAI → App, PromptVersion</b> → <code>GroundingScore</code>. This is the value from ApplyGuardrail's grounding check. Create an alarm idea in your head: <i>average &lt; 0.7 for 15 min → page the team</i>.</li>
+<li>Then open <b>AWS/Bedrock/Guardrails</b> and find <code>Invocations</code> and <code>InvocationsIntervened</code> for your guardrail.</li>
+<li>For step-by-step <b>traces</b> (signal 6), open CloudWatch → <b>GenAI Observability</b> (Lab C6 step 6). Only traces show <b>which step</b> of an agent was slow.</li></ul></li>
+<li><b>Test yourself.</b> Cover the right-hand column and answer each one:
+<table class="kv"><tr><th>Exam question says…</th><th>Open</th></tr>
+<tr><td>"p95 latency of Nova Pro rose after 14:00, alert the on-call engineer"</td><td>1 · metrics + alarm</td></tr>
+<tr><td>"reproduce the exact answer a customer complained about"</td><td>2 · invocation logs (S3 / CloudWatch Logs)</td></tr>
+<tr><td>"compare token cost of prompt version 7 vs 8 per tenant, no code changes to logging"</td><td>3 · <code>requestMetadata</code> + Logs Insights</td></tr>
+<tr><td>"find who deleted the production guardrail"</td><td>4 · CloudTrail</td></tr>
+<tr><td>"dashboard of answer-grounding quality per product area"</td><td>5 · custom metric (with dimensions)</td></tr>
+<tr><td>"which tool call in the agent takes 6 seconds"</td><td>6 · traces / AgentCore Observability</td></tr>
+<tr><td>"why did 3 documents not index?"</td><td>KB ingestion job stats + KB log delivery (C3 step 7)</td></tr>
+<tr><td>"was the S3 bucket holding KB data made public last week?"</td><td>AWS Config (Lab C12)</td></tr></table></li>
+</ol>
+</section>
+
+<section id="c11" class="con imp"><h2>Lab C11 · AgentCore Gateway as an MCP server: Lambda → tools → MCP client <span class="xc">🖥 CONSOLE</span><span class="xb">⭐ EXAM</span></h2>
+<div class="meta"><span>≈ 45 min</span><span>Cost: cents</span><span class="d2">D2 · 2.1 agents &amp; tools (MCP)</span><span class="d3">D3 · auth</span></div>
+<p><b>The concept:</b> <b>MCP</b> (Model Context Protocol) is a standard way for any agent to <b>discover</b> tools (<code>tools/list</code>) and <b>call</b> them (<code>tools/call</code>). <b>AgentCore Gateway</b> wraps your existing Lambdas or APIs and serves them as an MCP server behind OAuth. You write no MCP code; you give Gateway a Lambda and a JSON tool schema.</p>
+<figure class="flowfig"><svg class="fl" viewBox="0 0 1000 170" width="100%" role="img" aria-label="MCP client to Gateway to Lambda"><defs><marker id="ag11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker></defs>
+<rect x="10" y="40" width="190" height="90" rx="10" fill="#fff" stroke="#475569" stroke-width="1.6"/><text x="105" y="70" class="ns" text-anchor="middle" style="font-weight:700">MCP client</text><text x="105" y="90" class="ns" text-anchor="middle">agent / CloudShell script</text><text x="105" y="110" class="ns" text-anchor="middle">tools/list · tools/call</text>
+<path class="data" d="M202 70 H276" marker-end="url(#ag11)"/><text x="240" y="60" class="ns" text-anchor="middle">Bearer JWT</text>
+<rect x="280" y="20" width="180" height="60" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/><text x="370" y="46" class="ns" text-anchor="middle" style="font-weight:700">Cognito (inbound auth)</text><text x="370" y="64" class="ns" text-anchor="middle">client credentials → token</text>
+<path class="data" d="M202 105 H496" marker-end="url(#ag11)"/>
+<rect x="500" y="40" width="220" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/><text x="610" y="68" class="ns" text-anchor="middle" style="font-weight:700">AgentCore Gateway (/mcp)</text><text x="610" y="88" class="ns" text-anchor="middle">tool schema · semantic search</text><text x="610" y="108" class="ns" text-anchor="middle">outbound IAM role</text>
+<path class="data" d="M722 85 H796" marker-end="url(#ag11)"/>
+<rect x="800" y="40" width="190" height="90" rx="10" fill="#f0fdf4" stroke="#0f766e" stroke-width="1.6"/><text x="895" y="70" class="ns" text-anchor="middle" style="font-weight:700">Lambda target</text><text x="895" y="90" class="ns" text-anchor="middle">event = arguments</text><text x="895" y="110" class="ns" text-anchor="middle">tool name in context</text>
+</svg><figcaption>Diagram: the client authenticates with Cognito, then speaks MCP to Gateway. Gateway calls the Lambda with its own IAM role.</figcaption></figure>
+<ol class="steps">
+<li><b>The Lambda.</b> Console → <b>Lambda → Create function</b>. Name it <code>c11-hr-tools</code>, runtime <b>Python 3.12</b>, then Create. Paste <code>c11_gateway_lambda.py</code> into <code>lambda_function.py</code> → <b>Deploy</b>.
+<ul><li>Then <b>Test</b> with the event <code>{"employee_id": "ZK-10001"}</code>.</li>
+<li>Result: <code>unknown tool ''</code>. That's expected. Gateway passes the <b>tool name in the Lambda context</b>, not in the event, and a console test has no context.</li></ul></li>
+<li><b>Create the gateway.</b> <b>Amazon Bedrock AgentCore → Gateways → Create gateway</b>. Name it <code>zenko-gw</code>.
+<ul><li><b>Semantic search:</b> ON. It adds a tool that finds tools by meaning.</li>
+<li><b>Inbound auth:</b> <b>Quick create configurations with Cognito</b>, which creates a JWT user pool and app client for you.</li>
+<li><b>Permissions:</b> create a new service role.</li></ul></li>
+<li><b>Add the Lambda target</b> (in the same wizard, or Gateway → <b>Targets → Add</b>). Name it <code>hr-tools</code>, type <b>Lambda ARN</b>, and choose <code>c11-hr-tools</code>.
+<ul><li><b>Tool schema:</b> <i>Define with an inline schema</i>. Paste <code>c11_tool_schema.json</code>, which has two tools, <code>get_leave_balance</code> and <code>get_hotel_cap</code>.</li>
+<li><b>Outbound auth:</b> IAM role (the gateway role).</li></ul>
+Click Create and wait for <b>Ready</b>. If tool calls later fail with AccessDenied, give the gateway role <code>lambda:InvokeFunction</code> on this function.</li>
+<li><b>Collect four values</b> (keep them in a notepad; don't publish them):
+<ul><li><b>GATEWAY_URL</b>: gateway page → <i>Gateway resource URL</i>, ending in <code>/mcp</code>.</li>
+<li><b>CLIENT_ID</b> and <b>CLIENT_SECRET</b>: Cognito → User pools → the pool the gateway made → <b>App clients</b>.</li>
+<li><b>TOKEN_URL</b>: the pool's <b>Domain</b> + <code>/oauth2/token</code>.</li>
+<li><b>SCOPE</b>, if one is shown: under the gateway's inbound auth, or the pool's resource server.</li></ul></li>
+<li><b>Be the MCP client.</b> In CloudShell:
+<pre><code>curl -sO https://sharad-hub.github.io/AIP-C01-PREP/labs/c11_mcp_client.py
+python3 c11_mcp_client.py</code></pre>
+Paste the four values when asked; the secret is hidden and nothing is saved. Read the output:
+<ul><li><b>token</b></li>
+<li><b>initialize</b></li>
+<li><b>tools/list</b>: names look like <code>hr-tools___get_leave_balance</code>, i.e. target + <code>___</code> + tool</li>
+<li><b>tools/call</b>: Priya's balance and London's cap of 220</li>
+<li><b>semantic search</b>: "how much can I spend on a hotel" finds <code>get_hotel_cap</code></li></ul></li>
+<li><b>What the Lambda received.</b> Lambda → <b>Monitor → View CloudWatch logs</b> → the newest stream. Each line shows <code>{"tool": "get_hotel_cap", "event": {"city": "London"}}</code>. The event is only the arguments; the tool name came through the context.</li>
+<li><b>Plug it into an agent (read).</b> Any MCP client can now use these tools without knowing about Lambda. In Strands it's:
+<pre><code>from strands import Agent
+from strands.tools.mcp import MCPClient
+from mcp.client.streamable_http import streamablehttp_client
+mcp = MCPClient(lambda: streamablehttp_client(GATEWAY_URL, headers={"Authorization": f"Bearer {token}"}))
+with mcp:
+    agent = Agent(tools=mcp.list_tools_sync())
+    agent("I am ZK-10001. How many leave days do I have, and what is the hotel cap in London?")</code></pre></li>
+<li><b>Cleanup.</b> Gateway → delete target <code>hr-tools</code>, then delete <code>zenko-gw</code>. In <b>Cognito</b>, delete the quick-created user pool; first turn off <i>deletion protection</i> if it's on. In <b>Lambda</b>, delete <code>c11-hr-tools</code>.</li>
+</ol>
+<div class="exam box"><b>Exam lens</b>
+<ul><li>"Expose existing Lambdas or REST APIs to agents as tools, with standard discovery" → <b>AgentCore Gateway</b> (MCP).</li>
+<li>"Hundreds of tools, so the agent picks badly" → Gateway <b>semantic tool search</b>.</li>
+<li>"Who may call the tools" → <b>inbound auth</b> (JWT / Cognito / IAM). "How the gateway reaches the API" → <b>outbound auth</b> (IAM role, OAuth, API key via <b>AgentCore Identity</b>).</li>
+<li>Agents (classic) <b>action groups</b> did the same job only for one Bedrock agent. MCP via Gateway works for <b>any</b> framework.</li></ul></div>
+</section>
+
+<section id="c12" class="con"><h2>Lab C12 · AWS Config for GenAI governance: record, rules, timeline, remediation <span class="xc">🖥 CONSOLE</span></h2>
+<div class="meta"><span>≈ 35 min</span><span>Cost: a few cents (recorded items + rule evaluations)</span><span class="d3">D3 · 3.3 governance &amp; compliance</span></div>
+<p><b>The concept:</b> CloudTrail records <b>actions</b> ("who did it"). AWS Config records the <b>state</b> of resources over time and checks it against <b>rules</b> ("is it compliant now, and what did it look like last Tuesday?"). In a GenAI app, the KB's S3 bucket, IAM roles and network endpoints are what auditors ask about.</p>
+<ol class="steps">
+<li><b>Turn on recording, narrowly.</b> Console → <b>AWS Config</b> → <b>Get started</b> (or <i>Settings → Edit</i>).
+<ul><li><b>Recording strategy:</b> <b>Specific resource types</b>. Add <code>AWS::S3::Bucket</code> and <code>AWS::IAM::Role</code>.</li>
+<li>Type <i>Bedrock</i> in the resource-type search and add any Bedrock types listed, such as guardrails or knowledge bases. You'll see which GenAI resources Config can track.</li>
+<li><b>Recording frequency:</b> <b>Daily</b> is cheaper; <i>Continuous</i> records every change.</li>
+<li><b>Delivery:</b> create a bucket. <b>Role:</b> create one.</li></ul>
+Skip the rules page for now → <b>Confirm</b>. Choosing specific types keeps the cost to cents.</li>
+<li><b>Add three managed rules.</b> <b>Rules → Add rule → AWS managed rule</b>, once for each:
+<ul><li><code>s3-bucket-public-read-prohibited</code></li>
+<li><code>s3-bucket-versioning-enabled</code></li>
+<li><code>s3-bucket-server-side-encryption-enabled</code></li></ul>
+Use the defaults and scope by resource type to S3 buckets.</li>
+<li><b>Read compliance.</b> Wait 2–5 minutes → <b>Dashboard</b> or <b>Rules</b>. Your KB bucket (C3 or Lab 8) should be:
+<ul><li><b>compliant</b> for public-read and encryption, since new buckets are private and encrypted by default</li>
+<li><b>noncompliant</b> for versioning</li></ul>
+Open the noncompliant rule to see the list of resources.</li>
+<li><b>Fix it and watch the timeline.</b> S3 → the KB bucket → <b>Properties → Bucket versioning → Enable</b>. Back in Config → the rule → <b>Actions → Re-evaluate</b>, and it turns <b>compliant</b>. Then <b>Resources</b> → your bucket → <b>Resource timeline</b>:
+<ul><li>the <b>configuration change</b> (versioning Off → Enabled)</li>
+<li>the linked <b>CloudTrail event</b> (<code>PutBucketVersioning</code>, and who did it)</li></ul>
+✅ State + who changed it, in one view.</li>
+<li><b>Remediation (look only).</b> On the versioning rule → <b>Actions → Manage remediation</b>. Read the options, then cancel:
+<ul><li><b>automatic</b> vs <b>manual</b></li>
+<li>an <b>SSM Automation</b> document (for example <code>AWS-ConfigureS3BucketVersioning</code>)</li>
+<li>retries</li></ul>
+This is how "automatically fix drift" questions are answered.</li>
+<li><b>Packs and multi-account (look only).</b>
+<ul><li><b>Conformance packs → Deploy</b>: see the sample templates, such as operational best-practice packs for frameworks. A pack is many rules deployed as one unit.</li>
+<li><b>Aggregators</b>: one compliance view across accounts and Regions in an AWS Organization.</li></ul>
+Cancel both.</li>
+<li><b>Which governance service?</b>
+<table class="kv"><tr><th>Question says…</th><th>Service</th></tr>
+<tr><td>"is the resource configured correctly <b>now</b> / what was its configuration last week / detect drift"</td><td><b>AWS Config</b> (rules, timeline, remediation)</td></tr>
+<tr><td>"who called the API"</td><td><b>CloudTrail</b></td></tr>
+<tr><td>"collect evidence for an audit (SOC 2, ISO), map controls"</td><td><b>Audit Manager</b></td></tr>
+<tr><td>"one place for security findings across services and accounts"</td><td><b>Security Hub</b></td></tr>
+<tr><td>"find PII in S3 data before it goes into the KB"</td><td><b>Macie</b></td></tr>
+<tr><td>"prevent anyone using non-approved models or Regions"</td><td><b>SCP</b> / IAM (preventive). Config is <b>detective</b>.</td></tr></table>
+<b>Cleanup:</b> delete the 3 rules, then go to <b>Settings → Edit</b> and <b>turn recording off</b> (the recorder bills per item). Optionally empty and delete the Config delivery bucket.</li>
+</ol>
+</section>
+
+<section id="c13" class="con"><h2>Lab C13 · SageMaker AI and Clarify: what the exam needs, mostly look-only <span class="xc">🖥 CONSOLE</span></h2>
+<div class="meta"><span>≈ 35 min</span><span>Cost: none (optional domain ≈ cents; deploy nothing)</span><span class="d1">D1 · 1.3 model options</span><span class="d3">D3 · 3.4 responsible AI</span><span class="d5">D5 · 5.1</span></div>
+<p><b>Why look-only:</b> Clarify on foundation models needs a model <b>endpoint</b>, which is billed per hour. The exam tests <b>which tool for which job</b>, not running it. This lab shows each screen and makes one free governance object, a <b>Model Card</b>.</p>
+<ol class="steps">
+<li><b>Bedrock vs SageMaker, in one look.</b> Console → <b>Amazon SageMaker AI</b>. Read the left menu:
+<ul><li>JumpStart</li>
+<li>Training, Inference (Endpoints)</li>
+<li>Model governance (Model cards, Model dashboard)</li>
+<li>Ground Truth</li></ul>
+Bedrock = serverless API to managed FMs. SageMaker = <b>you</b> choose instances and host or train models, open-weight or your own.</li>
+<li><b>JumpStart model card (optional domain).</b> If you want Studio:
+<ul><li><b>Domains → Create domain → Set up for single user</b> (about 5 minutes).</li>
+<li>Open <b>Studio → JumpStart</b> and open a text-generation model.</li>
+<li>Read <b>Deploy</b> (instance type, price per hour), <b>Fine-tune</b> and <b>Evaluate</b>. <b>Don't deploy.</b></li></ul>
+Without a domain, just read this step.</li>
+<li><b>Clarify FM evaluation (look).</b> In Studio → <b>Evaluations / Model evaluation → Create</b>, or read only:
+<table class="kv"><tr><th>Choice</th><th>Options</th></tr>
+<tr><td>Type</td><td><b>Automatic</b> (algorithms + built-in or custom datasets) or <b>Human</b> (work team)</td></tr>
+<tr><td>Task</td><td>Open-ended generation, summarization, question answering, classification</td></tr>
+<tr><td>Dimensions</td><td><b>Accuracy</b>, <b>Factual knowledge</b>, <b>Prompt stereotyping</b>, <b>Semantic robustness</b>, <b>Toxicity</b></td></tr></table>
+This is SageMaker <b>Clarify</b>'s FM evaluation (the open-source <code>fmeval</code> library underneath). Cancel before Create.</li>
+<li><b>Clarify for classic ML (read).</b> Clarify does three things on tabular and ML models:
+<ul><li><b>Pre-training bias</b> in the data, such as class imbalance (CI) and difference in proportions of labels (DPL).</li>
+<li><b>Post-training bias</b> in predictions, such as disparate impact (DI).</li>
+<li><b>Explainability</b> with <b>SHAP</b> feature attributions.</li></ul>
+✅ "Explain why the model denied this loan" → Clarify SHAP. "Are approvals skewed by age group?" → Clarify bias metrics.</li>
+<li><b>Create a Model Card (hands-on, free).</b> <b>Governance → Model cards → Create model card</b>. Name it <code>zenko-hr-assistant</code>, then fill in:
+<ul><li><b>Intended uses</b>: "answers employee HR-policy questions"</li>
+<li><b>Risk rating</b>: Medium</li>
+<li><b>Out-of-scope uses</b>: legal or medical advice</li>
+<li><b>Evaluation details</b>: "Bedrock RAG evaluation: faithfulness 0.9" (from C5)</li></ul>
+Save it, then <b>Export PDF</b> (if offered). ✅ "Document intended use, risk and evaluation results for auditors" → <b>Model Cards</b>.</li>
+<li><b>Model Monitor (look).</b> <b>Inference → Endpoints</b> (empty). Read what Model Monitor watches on an endpoint: <b>data quality</b>, <b>model quality</b>, <b>bias drift</b> and <b>feature-attribution drift</b>, each against a baseline on a schedule. ✅ "A self-hosted model's predictions degrade over time" → Model Monitor.</li>
+<li><b>Which tool?</b> Then clean up: if you made a domain, delete its apps/spaces → user profile → domain. Also delete its EFS volume (EFS console) if it remains.
+<table class="kv"><tr><th>Need</th><th>Use</th></tr>
+<tr><td>Score a <b>Bedrock</b> model or RAG system: faithfulness, correctness, citations</td><td><b>Bedrock Evaluations</b> (C5)</td></tr>
+<tr><td>Evaluate a <b>JumpStart or SageMaker-hosted</b> FM for toxicity, stereotyping, robustness</td><td><b>SageMaker Clarify</b> FM evaluation</td></tr>
+<tr><td>Bias in training data or predictions, SHAP explanations (classic ML)</td><td><b>SageMaker Clarify</b></td></tr>
+<tr><td>Drift on a live SageMaker endpoint</td><td><b>SageMaker Model Monitor</b></td></tr>
+<tr><td>Block harmful content at run time</td><td><b>Bedrock Guardrails</b> (not Clarify)</td></tr>
+<tr><td>Document intended use and risk</td><td><b>SageMaker Model Cards</b> (and AWS AI Service Cards for AWS models)</td></tr>
+<tr><td>Human labelling or review at scale</td><td><b>Ground Truth</b> / Augmented AI (A2I)</td></tr></table></li>
+</ol>
+</section>
+
 <section id="cleanup"><h2>Cleanup checklist — do it the same day</h2>
 <ol class="steps">
 <li>Run <code>python 99_cleanup.py</code> (deletes the guardrail, prompt and application inference profile saved in <code>lab_state.json</code>).
@@ -2563,6 +2779,10 @@ const AIM = {
  c6:"Tour AgentCore in the console: test a runtime, create memory strategies, walk through Gateway, Identity and Observability.",
  c7:"Turn on invocation logging, mask PII in logs, alarm on throttles, read CloudTrail and set a budget.",
  c8:"Try Bedrock Data Automation, Comprehend PII, Textract and Transcribe redaction, and pick the right service.",
+ c10:"Make one call per signal and see what each observability source contains — and what it never contains.",
+ c11:"Turn a Lambda into MCP tools with AgentCore Gateway and call them as an MCP client with an OAuth token.",
+ c12:"Record resource state with AWS Config, check it with managed rules, fix drift and read the resource timeline.",
+ c13:"Know when to use SageMaker, Clarify, Model Monitor and Model Cards instead of Bedrock features.",
  c9:"See fine-tuning, distillation, import, Provisioned Throughput and batch screens without spending, then clean up.",
  lab7b:"Build a guardrail click by click in the console with every policy type, test each exam topic (toxicity, jailbreak, competitors, profanity, PII, grounding) and read the trace.",
  lab7c:"Understand where PII can leak and which AWS control handles each place, and use ApplyGuardrail for masking and contextual grounding without a model call.",
@@ -2605,7 +2825,7 @@ const PRINT = location.hash === '#print';
 const LS = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const steps = LS.get('aip_lab_done', {}), topics = LS.get('aip_lab_topics', {}), openS = LS.get('aip_lab_open', {});
 const sections = [...document.querySelectorAll('main section')];
-const FILES = ["00_check.py", "00_check_v2.py", "00_discover.sh", "00_setup.sh", "02_converse.py", "02_converse_v2.py", "03_stream.py", "03_stream_v2.py", "04a_chat.py", "04a_chat_v2.py", "04b_tools.py", "04b_tools_v2.py", "04c_json.py", "04c_json_v2.py", "05_profiles.py", "05_profiles_v2.py", "06_prompts.py", "06_prompts_v2.py", "06b_prompt_mgmt_e2e_v2.py", "07a_create_guardrail.py", "07a_create_guardrail_v2.py", "07b_test_guardrail.py", "07b_test_guardrail_v2.py", "07c_guardrail_prompts_v2.py", "07d_guardrail_ui_tester_v2.py", "08_upload_docs.py", "08_upload_docs_v2.py", "08b_save_ids.py", "08b_save_ids_v2.py", "09_retrieve.py", "09_retrieve_v2.py", "09b_rag_compare_v2.py", "09c_chunk_embed_v2.py", "10_lambda_leave_tool.py", "10_strands_agent_v2.py", "10b_invoke_agent.py", "10b_invoke_agent_v2.py", "12_deploy.sh", "12_local_test.sh", "12b_add_ltm_v2.py", "12c_memory_inspect_v2.py", "13_call_api.sh", "13_lambda_chat.py", "13_lambda_policy.json", "14_cloudtrail.sh", "14_logs_insights.txt", "15_make_batch_input.py", "15_make_batch_input_v2.py", "15_prompt_cache.py", "15_prompt_cache_v2.py", "16b_eval_family_v2.py", "17_ai_services.py", "17_ai_services_v2.py", "19_deployment_guardrails.json", "19_finetune_example.jsonl", "99_cleanup.py", "99_cleanup_v2.py", "A_iam_user_profile.sh", "A_sso_login.sh", "C_check_tools.sh", "C_profile.sh", "C_venv.sh", "README.md", "agentcore/agent.py", "agentcore/agent_basic.py", "agentcore/requirements.txt", "common.py", "data/eval/eval_dataset.jsonl", "data/eval/model_eval.jsonl", "data/eval/rag_retrieve_generate.jsonl", "data/eval/rag_retrieve_only.jsonl", "data/kb/hr_leave_policy.txt", "data/kb/hr_leave_policy.txt.metadata.json", "data/kb/it_security_policy.txt", "data/kb/it_security_policy.txt.metadata.json", "data/kb/sweep_x2_product_faq.txt", "data/kb/sweep_x2_product_faq.txt.metadata.json", "data/kb/travel_expense_policy.txt", "data/kb/travel_expense_policy.txt.metadata.json"];
+const FILES = ["00_check.py", "00_check_v2.py", "00_discover.sh", "00_setup.sh", "02_converse.py", "02_converse_v2.py", "03_stream.py", "03_stream_v2.py", "04a_chat.py", "04a_chat_v2.py", "04b_tools.py", "04b_tools_v2.py", "04c_json.py", "04c_json_v2.py", "05_profiles.py", "05_profiles_v2.py", "06_prompts.py", "06_prompts_v2.py", "06b_prompt_mgmt_e2e_v2.py", "07a_create_guardrail.py", "07a_create_guardrail_v2.py", "07b_test_guardrail.py", "07b_test_guardrail_v2.py", "07c_guardrail_prompts_v2.py", "07d_guardrail_ui_tester_v2.py", "08_upload_docs.py", "08_upload_docs_v2.py", "08b_save_ids.py", "08b_save_ids_v2.py", "09_retrieve.py", "09_retrieve_v2.py", "09b_rag_compare_v2.py", "09c_chunk_embed_v2.py", "10_lambda_leave_tool.py", "10_strands_agent_v2.py", "10b_invoke_agent.py", "10b_invoke_agent_v2.py", "12_deploy.sh", "12_local_test.sh", "12b_add_ltm_v2.py", "12c_memory_inspect_v2.py", "13_call_api.sh", "13_lambda_chat.py", "13_lambda_policy.json", "14_cloudtrail.sh", "14_logs_insights.txt", "15_make_batch_input.py", "15_make_batch_input_v2.py", "15_prompt_cache.py", "15_prompt_cache_v2.py", "16b_eval_family_v2.py", "17_ai_services.py", "17_ai_services_v2.py", "19_deployment_guardrails.json", "19_finetune_example.jsonl", "99_cleanup.py", "99_cleanup_v2.py", "A_iam_user_profile.sh", "A_sso_login.sh", "C_check_tools.sh", "C_profile.sh", "C_venv.sh", "README.md", "agentcore/agent.py", "agentcore/agent_basic.py", "agentcore/requirements.txt", "c10_observability_signals.py", "c11_gateway_lambda.py", "c11_mcp_client.py", "c11_tool_schema.json", "common.py", "data/CONCEPTS_README.md", "data/eval/eval_dataset.jsonl", "data/eval/model_eval.jsonl", "data/eval/rag_concepts.jsonl", "data/eval/rag_retrieve_generate.jsonl", "data/eval/rag_retrieve_only.jsonl", "data/kb/hr_leave_policy.txt", "data/kb/hr_leave_policy.txt.metadata.json", "data/kb/it_security_policy.txt", "data/kb/it_security_policy.txt.metadata.json", "data/kb/sweep_x2_product_faq.txt", "data/kb/sweep_x2_product_faq.txt.metadata.json", "data/kb/travel_expense_policy.txt", "data/kb/travel_expense_policy.txt.metadata.json", "data/kb_concepts/employee_handbook_remote_work.txt", "data/kb_concepts/employee_handbook_remote_work.txt.metadata.json", "data/kb_concepts/hr_leave_policy.txt", "data/kb_concepts/hr_leave_policy.txt.metadata.json", "data/kb_concepts/hr_leave_policy_2024_ARCHIVED.txt", "data/kb_concepts/hr_leave_policy_2024_ARCHIVED.txt.metadata.json", "data/kb_concepts/it_security_policy.txt", "data/kb_concepts/it_security_policy.txt.metadata.json", "data/kb_concepts/sweep_x2_product_faq.txt", "data/kb_concepts/sweep_x2_product_faq.txt.metadata.json", "data/kb_concepts/travel_expense_policy.txt", "data/kb_concepts/travel_expense_policy.txt.metadata.json"];
 
 // 1) hide code / exam lens / break-it behind click-to-expand
 document.querySelectorAll('pre').forEach(p => {
@@ -2682,6 +2902,7 @@ window.addEventListener('beforeprint', () => { sections.forEach(s => s.classList
 const STEPMIN = {
  c1:[5,3,6,5,5,4,5], c2:[3,6,4,6,5,3,4], c3:[6,5,4,6,6,8,3], c4:[5,5,7,5,6,5,7], c5:[6,6,6,6,6,4,10],
  c6:[3,6,6,8,3,6,3], c7:[5,4,6,8,5,3,6], c8:[10,5,6,5,4], c9:[6,5,4,4,8],
+ c10:[5,5,4,6,6,4,5,5], c11:[6,6,6,5,6,4,4,4], c12:[8,4,4,6,3,3,5], c13:[4,6,5,4,6,3,5],
  lab7b:[5,8,4,6,5,6,3,10,8,5], lab7c:[6,5,6,8,7,8], lab9b:[5,10,8,6,8,8,3], lab9c:[3,4,8,6,5,9], lab16b:[5,8,12,10,10,5],
  account:[5,3,2, 5,5,3,3,3,6, 5,3,4,2], billing:[3,2,8,4,2,1], envsetup:[20,3,5,8,4, 5,10],
  lab0:[2,2,5,5,10,5,3], lab1:[5,5,5,5,3,5,7], lab2:[35,10], lab3:[20], lab4:[15,25,20], lab5:[5,5,15,5],
