@@ -1597,12 +1597,19 @@ bedrock-agentcore</code></pre></li>
 Invoke-RestMethod http://localhost:8080/ping          # health check -&gt; Healthy</code></pre>
 <code>BedrockAgentCoreApp</code> is the runtime contract: <code>POST /invocations</code> calls your <code>@app.entrypoint</code>, and <code>GET /ping</code> is the health check. AgentCore Runtime runs exactly this in a container. Stop it with Ctrl+C.</li>
 <li><b>Deploy to AgentCore Runtime</b> in the <b>same Region</b> as your KB and guardrail:
-<pre data-file="labs/12_deploy.sh"><code>cd agentcore
+<pre data-file="labs/12_deploy.sh"><code># macOS / Linux / Git Bash  (Windows PowerShell: use the next box)
+cd agentcore
 agentcore configure --entrypoint agent.py --region ${AWS_REGION:-ap-south-1}   # SAME Region as your KB/guardrail; accept defaults
 agentcore launch            # newer toolkit versions may name this 'agentcore deploy' - check 'agentcore --help'
 agentcore invoke '{"prompt": "I am ZK-10001. How many leave days do I have?"}'
 agentcore status</code></pre>
-PowerShell: <code>agentcore configure --entrypoint agent.py --region ap-south-1</code> → <code>agentcore launch</code> → <code>agentcore invoke '{\"prompt\": \"I am ZK-10001. How many leave days do I have?\"}'</code> → <code>agentcore status</code>.</li>
+<b>Windows PowerShell</b>: use this box, not the one above. PowerShell 5.1 strips plain <code>"</code> inside JSON, so each one is written as <code>\"</code>:
+<pre data-file="PowerShell · Windows"><code>cd agentcore
+$env:AGENTCORE_SUPPRESS_RECOMMENDATION = "1"      # hides the "switch to the new CLI" notice
+agentcore configure --entrypoint agent.py --region us-west-2   # SAME Region as your KB/guardrail
+agentcore launch
+agentcore invoke '{\"prompt\": \"I am ZK-10001. How many leave days do I have?\"}'
+agentcore status</code></pre></li>
 <li><b>Read what <code>launch</code> created</b> (it's all in the launch output and in <code>agentcore/.bedrock_agentcore.yaml</code>):
 <table><tr><th>Resource</th><th>What it is</th></tr>
 <tr><td>AgentCore <b>Memory</b> <code>…_mem-xxxx</code> (STM only)</td><td>Store for conversation events. Created empty; the basic agent doesn't use it yet (step 7).</td></tr>
