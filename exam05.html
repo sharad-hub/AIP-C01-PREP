@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AIP Exam 05">
+<meta name="theme-color" content="#0f766e">
+<title>AIP-C01 · Practice Exam 05 · Weak points &amp; notes</title>
+<style>
+:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#f8fafc;--acc:#0f766e;--acc2:#4f46e5}
+*{box-sizing:border-box}
+body{margin:0;font:15.5px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+header{background:linear-gradient(120deg,#134e4a,#0f766e 50%,#4f46e5);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 20px 16px}
+header h1{margin:0 0 4px;font-size:1.45rem}
+header p{margin:0;opacity:.93;max-width:980px;font-size:.95em}
+header nav{margin-top:8px;font-size:.9em}header nav a{color:#fff;margin-right:14px}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:9px 16px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.bar input[type=search]{flex:1 1 260px;padding:9px 11px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button,.tool{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 11px;font-size:.84em;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.seg.dom button.on{background:var(--acc2);border-color:var(--acc2)}
+.prog{flex-basis:100%;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:.83em;color:var(--muted)}
+.pbar{width:170px;height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#0f766e)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0}
+nav.toc a{font-size:.8em;text-decoration:none;color:#134e4a;background:#ccfbf1;border:1px solid #99f6e4;border-radius:999px;padding:3px 10px}
+main{max-width:1100px;margin:0 auto;padding:6px 16px calc(70px + env(safe-area-inset-bottom))}
+.card0{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.card0 h2{margin:0 0 8px;font-size:1.1rem}
+.doms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.dm{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.88em}
+.dm .b{height:8px;background:#fee2e2;border-radius:99px;overflow:hidden;margin-top:4px;display:flex}.dm .b i{display:block;height:100%;background:#10b981}
+.pat{counter-reset:p;margin:0;padding:0;list-style:none}
+.pat li{counter-increment:p;position:relative;padding:8px 10px 8px 44px;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fff}
+.pat li::before{content:counter(p);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:.8em;display:grid;place-items:center}
+.pat b{color:#134e4a}
+section.topic{background:#fff;border:1px solid var(--line);border-radius:14px;margin:16px 0;overflow:hidden;scroll-margin-top:120px}
+.th{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;background:linear-gradient(180deg,#fff,#f8fafc)}
+.th h2{margin:0;font-size:1.08rem;flex:1 1 60%}
+.th .n{background:var(--acc);color:#fff;border-radius:8px;padding:1px 9px;font-weight:700}
+.chip{font-size:.75em;border-radius:999px;padding:1px 8px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.chip.d{color:#3730a3;border-color:#c7d2fe;background:#eef2ff}.chip.m{color:#9a3412;border-color:#fed7aa;background:#fff7ed}
+.chip.rt{color:#0369a1;border-color:#bae6fd;background:#f0f9ff}.chip.ok{color:#047857;border-color:#a7f3d0;background:#ecfdf5}
+section.collapsed .tb{display:none}
+.tb{padding:12px 14px 14px}
+.miss{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 12px;font-size:.92em;margin-bottom:10px}
+.miss b{color:#9a3412}
+.item{position:relative;border:1px solid var(--line);border-radius:11px;padding:10px 12px 10px 12px;margin:9px 0;background:#fff}
+.item .ih{display:flex;align-items:flex-start;gap:8px}
+.item .ih h3{margin:0;font-size:.98rem;flex:1}
+.kind{font-size:.68em;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 6px;white-space:nowrap;margin-top:2px}
+.k-concept{background:#e0f2fe;color:#075985}.k-remember{background:#dcfce7;color:#166534}.k-rule{background:#ede9fe;color:#5b21b6}
+.k-trap{background:#fee2e2;color:#991b1b}.k-pick{background:#ffedd5;color:#9a3412}.k-lab{background:#e0e7ff;color:#3730a3}
+.item pre{background:#0f172a;color:#e2e8f0;padding:8px 10px;border-radius:8px;overflow:auto;font-size:.82em;line-height:1.45;white-space:pre}.k-check{background:#fef9c3;color:#854d0e}.k-flow{background:#ccfbf1;color:#115e59}
+.item .bd{margin-top:6px}
+.item .bd p{margin:.35em 0}.item .bd ul{margin:.3em 0;padding-left:20px}.item .bd li{margin:2px 0}
+.item table{border-collapse:collapse;width:100%;font-size:.92em;margin:.4em 0}
+.item th,.item td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.item th{background:#f1f5f9}
+code{background:#f1f5f9;border-radius:4px;padding:0 4px;font-size:.92em}
+.mn{background:#fefce8;border-left:4px solid #eab308;padding:6px 10px;border-radius:6px;margin:.4em 0;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.5em 0}
+.flow span{border:1px solid #99f6e4;background:#f0fdfa;border-radius:8px;padding:4px 8px;font-size:.88em}
+.flow i{color:#0f766e;font-style:normal;font-weight:700}
+.ans{display:none;margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.item.open .ans{display:block}
+.reveal{border:1px solid #fde68a;background:#fffbeb;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.88em;margin-top:6px}
+.ctl{display:flex;gap:5px;align-items:center;flex-shrink:0}
+.ctl input{width:20px;height:20px;accent-color:#0f766e;cursor:pointer;margin:0}
+.ctl .bm{border:1px solid var(--line);background:#fff;border-radius:7px;font-size:14px;line-height:22px;padding:0 6px;cursor:pointer;filter:grayscale(1);opacity:.45}
+.ctl .bm.on{filter:none;opacity:1;background:#e0f2fe;border-color:#7dd3fc}
+.stars{display:inline-flex}
+.stars b{cursor:pointer;color:#cbd5e1;font-size:18px;line-height:22px;padding:0 1px;font-weight:400}
+.stars b.on{color:#f59e0b}
+.item.done{background:#f0fdf4;border-color:#a7f3d0}
+.item.bmk{box-shadow:inset 4px 0 0 #0ea5e9}
+.item.st3{box-shadow:inset 4px 0 0 #f59e0b}
+mark{background:#fef08a;border-radius:3px;padding:0 1px}
+#top{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.legend{font-size:.82em;color:var(--muted)}
+@media (max-width:760px){
+ header h1{font-size:1.2rem}
+ .bar{padding:8px 10px}
+ .seg{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+ nav.toc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav.toc a{white-space:nowrap}
+ main{padding:4px 10px 80px}
+ .item{padding:10px}
+ .item .ih{flex-wrap:wrap}.item .ih h3{flex-basis:100%;order:3}
+ .ctl input{width:24px;height:24px}.stars b{font-size:22px}
+ .item table,.item tbody,.item tr,.item td,.item th{font-size:.9em}
+ .pbar{width:100%}
+}
+@media print{.bar,#top,nav.toc,.ctl,.reveal{display:none!important}section.collapsed .tb,.ans{display:block!important}}
+
+.tells{margin:.3em 0;padding-left:1.2em}.tells li{margin:.15em 0}.tells li::marker{content:"✘ ";color:#dc2626}
+.ex{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px}.ex>p{margin:0 0 4px}
+.opts{list-style:none;margin:0;padding:0}.opts li{border:1px solid var(--line);border-radius:8px;padding:5px 8px;margin:4px 0;background:#fff}
+.opts li span{display:none;font-size:.9em;color:#475569}.item.open .opts li span{display:block}
+.item.open .opts li.right{background:#dcfce7;border-color:#86efac}.item.open .opts li.right span{color:#166534;font-weight:600}
+.item.open .opts li.wrong{background:#fef2f2;border-color:#fecaca}
+.dec{border-collapse:collapse;width:100%;font-size:.92em}.dec th,.dec td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.dec td:first-child{font-weight:600}
+/* compact print / PDF */
+@media print{
+ @page{size:A4;margin:9mm 8mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{font-size:9.6px;line-height:1.36;background:#fff}
+ header{padding:7px 10px 6px}header h1{font-size:15px;margin:0 0 2px}header p{font-size:9px;max-width:none}header nav{display:none}
+ .bar,#top,nav.toc,.ctl,.reveal,.chip.ok,.note{display:none!important}
+ main{max-width:none;padding:0}
+ .card0{margin:6px 0;padding:6px 9px;border-radius:6px}.card0 h2{font-size:12px;margin:0 0 4px}
+ .pat li{padding:3px 6px 3px 30px;margin:3px 0}.pat li::before{width:18px;height:18px;top:3px;left:6px}
+ section.topic{margin:6px 0;border-radius:6px;display:block!important}
+ section.collapsed .tb,.ans{display:block!important}
+ .th{padding:4px 8px}.th h2{font-size:12px}.th .n{padding:0 6px}.chip{font-size:8.5px;padding:0 6px}
+ .tb{padding:4px 7px 5px}
+ .miss,.intro{padding:3px 8px;margin-bottom:4px;font-size:9.4px}
+ .item{padding:4px 7px;margin:4px 0;break-inside:avoid;box-shadow:none!important;background:#fff!important;border-color:#e2e8f0!important;display:block!important}
+ .item .ih{flex-wrap:nowrap;gap:6px}.item .ih h3{font-size:10.6px;flex-basis:auto;order:0}
+ .kind{font-size:7.5px;padding:1px 4px}
+ .item .bd{margin-top:2px}.item .bd p,.item .bd ul,.item .bd ol{margin:.2em 0}.item .bd li{margin:0}
+ .item table,.dec{font-size:9px;margin:.25em 0}.item th,.item td,.dec th,.dec td{padding:2px 5px}
+ .mn{padding:2px 7px;margin:.25em 0}.flow{margin:.25em 0;gap:4px}.flow span{padding:1px 6px}
+ .sv h4{margin:.3em 0 .05em;font-size:8px}.sv .not{padding:2px 7px;margin-top:.3em}.one{margin:0 0 .15em}
+ .cap{padding:2px 7px;margin-top:2px}
+ .dgw{overflow:visible}.dg{min-width:0!important;max-width:540px!important;margin:2px auto}
+ .ans{border-top:1px dashed #cbd5e1;padding-top:2px;margin-top:3px}
+ .item[data-kind=pick]{break-inside:auto}.ex{padding:3px 6px;margin-top:3px;break-inside:avoid}.opts li{padding:1px 6px;margin:2px 0}.opts li span{display:inline!important}.opts li span::before{content:' → '}.opts li br{display:none}
+ .opts li.right{background:#dcfce7!important;border-color:#86efac!important}.tells{margin:.15em 0}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>📉 AIP-C01 · Practice Exam 05: weak points &amp; detailed notes</h1>
+<p>Analysis of my 5th full practice exam (75 questions) and detailed notes, in my own words, for every topic I got wrong or skipped. Question numbers refer to my exam result. Tick ✓ when an item is clear, 🔖 bookmark, ★–★★★ to revisit.</p>
+<nav><a href="index.html">🏠 Home</a><a href="notes.html">📚 Notes</a><a href="book.html">📘 Checklist</a><a href="mental-models.html">🧭 Mental models</a><a href="tutorials.html">🎯 Tutorials (exam 1)</a><a href="labs.html">🧪 Labs</a><a href="practice.html">📝 Practice</a></nav>
+</header>
+
+<div class="bar">
+<input id="q" type="search" placeholder="Search… e.g. top_k, CountTokens, guardContent, Glue" autocomplete="off">
+<div class="seg" id="show">
+<button data-v="all" class="on">All</button><button data-v="todo">☐ Not done</button><button data-v="done">✓ Done</button><button data-v="bm">🔖 Bookmarked</button><button data-v="s1">★+ Starred</button><button data-v="s2">★★+</button><button data-v="s3">★★★</button>
+</div>
+<div class="seg dom" id="dom">
+<button data-v="all" class="on">All domains</button><button data-v="1">D1</button><button data-v="2">D2</button><button data-v="3">D3</button><button data-v="4">D4</button><button data-v="5">D5</button>
+</div>
+<div class="seg" id="kindf">
+<button data-v="all" class="on">All types</button><button data-v="concept">Concept</button><button data-v="remember">Remember</button><button data-v="rule">Rule</button><button data-v="trap">Trap</button><button data-v="pick">🎯 How to pick</button><button data-v="lab">🧪 Lab</button><button data-v="check">Self-check</button>
+</div>
+<button class="tool" id="exp">Open all</button><button class="tool" id="col">Close all</button><button class="tool" id="rst">Reset marks</button>
+<div class="prog" id="prog"></div>
+</div>
+<nav class="toc" id="toc"></nav>
+<main id="main"></main>
+<button id="top" aria-label="Back to top">↑</button>
+
+<script>
+/* =============================================================================================
+   CONTENT — topics → items. kind: concept | remember | rule | trap | check  (check has "a" = answer)
+   ============================================================================================= */
+const RESULT = {score: 23, total: 75, answered: 46, skipped: 29, doms: [
+  ["D1 · FM integration, data & compliance", 8, 23, 7], ["D2 · Implementation & integration", 6, 20, 10],
+  ["D3 · AI safety, security & governance", 5, 15, 4], ["D4 · Operational efficiency & optimisation", 1, 9, 5],
+  ["D5 · Testing, validation & troubleshooting", 3, 8, 3]]};
+
+const METHOD = [
+ ["Budget the clock first.", "75 questions in the time you have ≈ 2 min each. Checkpoints: Q25 by about ⅓ of the time, Q50 by ⅔. If a question passes 3 minutes, pick the best guess, flag it and move on. A blank answer is always wrong; a guess is right 25–50% of the time."],
+ ["Underline the constraint words.", "least overhead / no bodies stored / keep the existing X / this week / without reingesting / audit / same Region. They decide between two working answers."],
+ ["Name the layer.", "Is it metrics, logs, guardrail, retrieval, chunking, inference parameter, orchestration, memory, IAM or edge? Each topic below maps the layer to the feature."],
+ ["Cross out options that break a constraint.", "Stores bodies when it mustn't; migrates something that must stay; adds custom code where a setting exists; acts after the fact when the ask is 'before'."],
+ ["Choose TWO = two different layers.", "e.g. reranker + fewer results, Glue catalog + CloudTrail trail, short-term + long-term memory. Two options from the same layer rarely both win."],
+];
+
+const DECODE = [
+ ["must not store prompt or response bodies", "CloudWatch runtime metrics (numbers) or CloudTrail (who/when). Not invocation logging."],
+ ["who called which API, and when", "CloudTrail (trail → S3 for ongoing retention; Event history is only 90 days)."],
+ ["a score the app computes (confidence, rating)", "Custom CloudWatch metric with a dimension (e.g. PromptVersion)."],
+ ["failed requests are missing from Invocations", "Throttles and validation rejects are separate metrics: InvocationThrottles, InvocationClientErrors. Look account-wide too."],
+ ["streaming feels slow to finish, first text on time", "Output got longer (OutputTokenCount) vs slower generation (output tokens per second). Metric math with TimeToFirstToken."],
+ ["PII in tool arguments / tool results", "Guardrails don't see tool payloads → wrap the tools: Comprehend NER + regex."],
+ ["the system/developer prompt must not be flagged", "Check only the user's text with the guardrail (guardContent / validate before assembly)."],
+ ["keep the existing OpenSearch domain", "Add a k-NN index (index.knn + knn_vector) to it. No migration."],
+ ["strong chunks ranked below weak ones", "Reranker. Too much context or latency → fewer results, after checking recall."],
+ ["change chunking", "New data source + re-ingest. Chunking can't be edited in place."],
+ ["fixed cap on how many candidate tokens", "top_k (count). top_p is a probability mass; temperature reshapes the distribution."],
+ ["JSON missing required fields", "Structured outputs: Converse outputConfig.textFormat with a JSON Schema."],
+ ["record each sub-question / custom routing before retrieval", "Own the decomposition: Step Functions + Lambda + Retrieve per sub-question. Managed QUERY_DECOMPOSITION hides it."],
+ ["least code, inspectable workflow of prompts", "Bedrock Flows (Prompt nodes from Prompt Management, Condition, Lambda node)."],
+ ["human approval for days / payload > 256 KiB", "Step Functions Standard + callback task token; large data in S3, pass keys."],
+];
+
+const PATTERNS = [
+ ["I left 29 questions blank.", "Q42 and everything from Q48 to Q75 was unanswered. On the 46 I answered I scored 50%; even random guesses on the rest would have added about 9 points. Pacing alone is the cheapest fix."],
+ ["I picked a custom build over the managed feature.", "DynamoDB + Lambda for preferences instead of AgentCore long-term memory; a Lambda router instead of a Flow with a Condition node; Lambda logs instead of a single custom metric. When a managed feature exists, the custom option is the distractor."],
+ ["I reached for logging when the stem forbade storing bodies.", "requestMetadata and invocation logging both mean storing request/response records. If bodies must not be stored, stay with metrics (numbers) or CloudTrail (who/when)."],
+ ["I applied the right tool to the wrong scope.", "Guardrail on the assembled prompt (flags my own developer prompt); guardrail on the agent while keeping an IAM deny that blocks the agent; field rules for free-text names. Ask: which exact text must be checked?"],
+ ["I chose a bigger change than needed.", "New Serverless collection instead of a k-NN index on the existing domain; Provisioned Throughput instead of Retry/Catch + fallback; read replicas instead of planning shards. 'Least migration' means change the thing in place."],
+ ["I confused look-alike parameters.", "top_p vs top_k; Event history vs a trail; requestMetadata vs structured outputs; additionalModelRequestFields vs additionalModelResponseFieldPaths."],
+];
+
+const TOPICS = [
+/* ---------------------------------------------------------------- 1 */
+{id:"pace", d:[1,2,3,4,5], t:"Pacing: 29 questions left unanswered", missed:"Q42, Q48–Q75 (skipped)", rt:4,
+ why:"I spent too long on the first half. The last 29 questions were never answered, and they included easy wins on Guardrails, Converse and CloudTrail.",
+ items:[
+ {k:"rule", h:"The 2-minute rule with checkpoints", b:`<table><tr><th>Checkpoint</th><th>Where you should be</th></tr>
+<tr><td>⅓ of the time used</td><td>Question 25</td></tr><tr><td>⅔ of the time used</td><td>Question 50</td></tr><tr><td>Last 15 minutes</td><td>Every question has an answer; now revisit flagged ones</td></tr></table>
+<div class="mn">Never leave a blank. Answer → flag → move on. Come back only if time remains.</div>`},
+ {k:"remember", h:"How to answer fast when stuck", b:`<ol><li>Read the <b>last sentence</b> first (what is asked + constraint word).</li><li>Eliminate options that break the constraint (usually 2 go immediately).</li><li>Between the last two, choose the <b>managed / smaller-change</b> option.</li><li>"Choose TWO": pick one per layer.</li></ol>`},
+ {k:"trap", h:"Long stems are not harder", b:`<p>Many skipped questions (Converse messages array, CloudTrail for who-called, denied topic vs word filter) were one-fact questions hidden in long stories. Skim the story, find the constraint, answer.</p>`},
+ {k:"check", h:"You are at question 40 and two-thirds of the time is gone. What do you do?", a:"Switch to fast mode: last sentence first, eliminate, answer every remaining question, flag doubtful ones; revisit only at the end."},
+]},
+/* ---------------------------------------------------------------- 2 */
+{id:"obs", d:[4,5,3], t:"Metrics, logs and audit when bodies must not be stored", missed:"Q3, Q13, Q26, Q38 · skipped Q56, Q58, Q65, Q66, Q69", rt:9,
+ why:"I used invocation logging and requestMetadata when the stem forbade storing bodies, and I didn't know that throttled or rejected requests are not counted in Invocations.",
+ items:[
+ {k:"concept", h:"What each Bedrock runtime metric counts", b:`<table><tr><th>Metric (AWS/Bedrock)</th><th>Counts</th></tr>
+<tr><td>Invocations</td><td>Requests that were <b>processed</b>. Throttled and validation-rejected calls are <b>not</b> in it.</td></tr>
+<tr><td>InvocationThrottles</td><td>Requests rejected for rate/quota.</td></tr>
+<tr><td>InvocationClientErrors / ServerErrors</td><td>4xx (bad request, access) / 5xx failures.</td></tr>
+<tr><td>InvocationLatency</td><td>Total time to the full response.</td></tr>
+<tr><td>TimeToFirstToken</td><td>Streaming: time until the first text arrives.</td></tr>
+<tr><td>InputTokenCount / OutputTokenCount</td><td>Tokens in and out.</td></tr>
+<tr><td>Output tokens per second (OTPS)</td><td>Generation speed. Build it with metric math from OutputTokenCount, InvocationLatency and TimeToFirstToken if needed.</td></tr></table>
+<div class="mn">Attempted requests = your own counter. Bedrock only tells you what happened to the ones it received.</div>`},
+ {k:"rule", h:"Filter by ModelId can hide failures", b:`<p>Some errors happen <b>before</b> Bedrock resolves which model you asked for (bad model ID, access denied, throttling at account level). Dashboards that only look per ModelId miss them. For "requests fail during peaks", alarm on <b>account-wide</b> InvocationThrottles and InvocationLatency.</p>`},
+ {k:"concept", h:"Streaming slower to finish: longer answers or slower model?", b:`<div class="flow"><span>TimeToFirstToken stable</span><i>+</i><span>OTPS stable</span><i>+</i><span>OutputTokenCount ↑</span><i>→</i><span><b>answers got longer</b> → lower maxTokens / ask for shorter answers</span></div>
+<div class="flow"><span>TimeToFirstToken stable</span><i>+</i><span>OTPS ↓</span><i>→</i><span><b>generation slowed</b> → model/capacity issue (latency-optimised, other Region/profile)</span></div>`},
+ {k:"remember", h:"Where each kind of record belongs", b:`<table><tr><th>Need</th><th>Use</th></tr>
+<tr><td>Who called Bedrock runtime APIs and when, no content stored</td><td><b>CloudTrail</b> (trail; runtime calls are recorded)</td></tr>
+<tr><td>A confidence score per prompt version over time</td><td><b>Custom metric</b> with dimension PromptVersion</td></tr>
+<tr><td>Sample prompts/responses for reviewers (allowed, same account + Region)</td><td><b>Invocation logging</b> + requestMetadata for correlation</td></tr>
+<tr><td>A per-decision record (prompt version, doc IDs, score, escalation flag)</td><td><b>Structured app logs in CloudWatch Logs</b> with retention + IAM. Simpler than Firehose, DynamoDB or EventBridge pipelines.</td></tr>
+<tr><td>API Gateway: who called + status</td><td><b>Access logs</b> with chosen <code>$context</code> fields</td></tr>
+<tr><td>API Gateway: processing / validation errors</td><td><b>Execution logs at ERROR level</b> (not full payload logging)</td></tr>
+<tr><td>OpenSearch Serverless: missing results, slow search</td><td>Built-in <b>collection CloudWatch metrics</b> (ingestion, search latency/errors, OCU, searchable docs) + alarms</td></tr></table>`},
+ {k:"trap", h:"\"requestMetadata\" is not a privacy-safe option", b:`<p>requestMetadata only shows up inside <b>invocation logs</b>, which store bodies. If the stem says bodies must not be stored, any option built on requestMetadata or log queries is out. Also: invocation logging "with model data disabled" is not the audit tool for who-called; CloudTrail is.</p>`},
+ {k:"check", h:"A load test must report attempted requests and each failure type, no prompt bodies, least code. What do you build?", a:"One custom metric for attempted requests from the test client, plus Bedrock's Invocations, InvocationThrottles, InvocationClientErrors and InvocationServerErrors."},
+]},
+/* ---------------------------------------------------------------- 3 */
+{id:"guard", d:[3], t:"Guardrails: exactly which text is checked, and where", missed:"Q8, Q20, Q39, Q40 · skipped Q52, Q57, Q62", rt:9,
+ why:"I knew the policies but put them in the wrong place: on the whole assembled prompt, on tool payloads they never see, or next to an IAM deny that broke the agent.",
+ items:[
+ {k:"concept", h:"What a guardrail can and cannot see", b:`<table><tr><th>Text</th><th>Checked by Guardrails?</th><th>Use instead</th></tr>
+<tr><td>User message (input) and model answer (output)</td><td>✅ Yes</td><td>—</td></tr>
+<tr><td>Only part of the input (user text, not your system/developer rules)</td><td>✅ If you mark it: <code>guardContent</code> blocks, or validate the user text before you assemble the prompt</td><td>—</td></tr>
+<tr><td>Tool call arguments and tool results</td><td>❌ No</td><td>Wrap each tool: <b>Comprehend NER</b> (names in free text) + <b>regex</b> (your account-number format)</td></tr>
+<tr><td>Text anywhere in your pipeline, no model call</td><td>✅ <b>ApplyGuardrail</b> API</td><td>—</td></tr></table>`},
+ {k:"rule", h:"RAG: guard both ends with ApplyGuardrail", b:`<div class="flow"><span>user query</span><i>→</i><span><b>ApplyGuardrail INPUT</b> (prompt attack, topics)</span><i>→</i><span>Retrieve</span><i>→</i><span>model</span><i>→</i><span><b>ApplyGuardrail OUTPUT</b> (content, PII, grounding)</span><i>→</i><span>user</span></div>
+<p>Rejected input never reaches retrieval or a model. One guardrail is reused at both points.</p>`},
+ {k:"rule", h:"Agents + IAM condition bedrock:GuardrailIdentifier", b:`<p>An explicit IAM deny "unless guardrail X is passed" on the <b>agent's own role</b> also blocks the model calls the agent service makes internally, so the agent fails. Fix: <b>attach the guardrail to the agent</b> and keep the IAM condition only on roles that call inference APIs directly.</p>`},
+ {k:"concept", h:"Pick the policy by the kind of thing you block", b:`<table><tr><th>Block…</th><th>Policy</th></tr>
+<tr><td>an intent or subject, even if normal words overlap ("how to file a false claim" while "fraud" is a normal word)</td><td><b>Denied topic</b> + sample phrases</td></tr>
+<tr><td>a small exact list (code names)</td><td><b>Word filter</b></td></tr>
+<tr><td>hate/insults/sexual/violence/misconduct in general</td><td><b>Content filter</b> (strength). Too blunt for one specific intent.</td></tr>
+<tr><td>jailbreaks, "ignore your instructions"</td><td><b>Prompt attack</b> filter (input only)</td></tr>
+<tr><td>PII masking in model text</td><td><b>Sensitive information</b> filter</td></tr>
+<tr><td>check answers against formal rules</td><td><b>Automated Reasoning</b>. Not a prompt-injection detector.</td></tr></table>`},
+ {k:"trap", h:"Made-up API names", b:`<p>Options with plausible-sounding APIs (for example "InvokeGuardrailChecks") are distractors. The real ones are <code>ApplyGuardrail</code>, and <code>guardrailConfig</code> on Converse / InvokeModel.</p>`},
+ {k:"check", h:"Names in free-text notes and a bank-specific account format appear in tool results. What masks both?", a:"A wrapper around tool payloads that runs Comprehend NER (names) plus regex for the account-number pattern, before audit storage or the next model turn."},
+]},
+/* ---------------------------------------------------------------- 4 */
+{id:"vec", d:[1,4], t:"OpenSearch as a vector store: enable, scale, monitor", missed:"Q1, Q25 · skipped Q69", rt:6,
+ why:"I moved vectors to a new Serverless collection instead of turning on k-NN on the existing domain, and I tried replicas instead of planning shards.",
+ items:[
+ {k:"concept", h:"Semantic search on an existing managed domain", b:`<p>A domain does keyword search out of the box. For vectors you create an index with <code>"index.knn": true</code> and a field of type <code>knn_vector</code> (dimension = embedding size, method e.g. HNSW). Existing metadata fields and filters keep working. <b>No migration.</b></p>
+<pre>PUT /articles-v2
+{"settings": {"index.knn": true},
+ "mappings": {"properties": {
+   "embedding": {"type": "knn_vector", "dimension": 1024},
+   "section":   {"type": "keyword"}}}}</pre>`},
+ {k:"rule", h:"Scaling k-NN: shards and graph memory", b:`<ul><li>HNSW graphs live in node memory. Nodes near the graph memory limit → bigger or more data nodes.</li><li>Uneven shards → reindex into an index with a <b>planned primary shard count</b> and target shard size.</li><li>Keep <b>replicas</b> for availability (and read throughput), but replicas don't fix oversized primaries.</li></ul>`},
+ {k:"remember", h:"Managed domain vs Serverless collection", b:`<table><tr><th></th><th>Managed domain</th><th>Serverless vector collection</th></tr>
+<tr><td>You manage</td><td>Nodes, shards, replicas</td><td>Nothing; capacity in OCUs</td></tr>
+<tr><td>Pick when</td><td>Existing domain, fine control</td><td>New workloads, no ops</td></tr>
+<tr><td>Monitor</td><td>k-NN stats, JVM/graph memory</td><td>Collection metrics: ingestion, search latency/errors, OCU, searchable documents</td></tr></table>`},
+ {k:"check", h:"\"Keep the domain and its metadata filters; semantic queries return nothing.\" Least migration?", a:"Create a k-NN index (index.knn + knn_vector field) on the existing domain and write the embeddings there."},
+]},
+/* ---------------------------------------------------------------- 5 */
+{id:"rag", d:[1,4,5], t:"Knowledge Base retrieval tuning: rerank, chunking, metadata, decomposition, token budget", missed:"Q6, Q14 · skipped Q49, Q54, Q71, Q73", rt:10,
+ why:"I added filters when the problem was ranking, and I tried token counting when the problem was chunking.",
+ items:[
+ {k:"concept", h:"Symptom → fix", b:`<table><tr><th>Symptom</th><th>Fix</th></tr>
+<tr><td>Strong chunks appear below weak ones</td><td><b>Reranking</b> on Retrieve (text)</td></tr>
+<tr><td>Too much context, slow, costly</td><td><b>Lower numberOfResults</b>, after checking recall on a test set</td></tr>
+<tr><td>Chunk has the step but not the warning above it</td><td><b>Hierarchical</b> chunking (new data source + re-ingest)</td></tr>
+<tr><td>Uniform short articles, paragraph questions, first release</td><td><b>DEFAULT</b> chunking, no Lambda. Simplest baseline.</td></tr>
+<tr><td>Exact codes not matched</td><td><b>Hybrid</b> search</td></tr>
+<tr><td>Long files: later facts dropped, can't log bodies</td><td><b>CountTokens</b> with the same Converse messages → prune or summarise first</td></tr></table>`},
+ {k:"rule", h:"Chunking is fixed per data source", b:`<p>Changing the chunking strategy or parser means <b>creating a new data source</b> (or KB) and re-ingesting. Options that "keep the current data source" and change something else don't fix a chunking problem.</p>`},
+ {k:"concept", h:"Metadata that ranks vs metadata that only filters", b:`<p>In the S3 sidecar file (<code>doc.txt.metadata.json</code>) you can choose per field whether it is <b>included in the embedding</b>. Descriptive fields (product, author) can help ranking. Access labels (tenant, sensitivity) should be <b>filter-only</b>, so they constrain results without changing similarity.</p>
+<pre>{"metadataAttributes": {
+  "product":     {"value": {"type": "STRING", "stringValue": "Sweep X2"}, "includeForEmbedding": true},
+  "tenant":      {"value": {"type": "STRING", "stringValue": "acme"},    "includeForEmbedding": false}}}</pre>
+<p>S3 object tags and user-defined object metadata are <b>not</b> read by Knowledge Bases.</p>`},
+ {k:"rule", h:"Managed decomposition vs owning it", b:`<table><tr><th>Need</th><th>Use</th></tr>
+<tr><td>Better answers to multi-part questions, least code</td><td>RetrieveAndGenerate with <code>QUERY_DECOMPOSITION</code></td></tr>
+<tr><td>Must <b>record each sub-question</b> and apply <b>your own routing rules</b> before retrieval</td><td>Step Functions → Lambda decomposes → <b>Retrieve per sub-question</b> → merge → FM</td></tr></table>`},
+ {k:"trap", h:"CountTokens vs a generic tokenizer", b:`<p>Each model tokenises differently. <code>CountTokens</code> takes the same request you will send (messages + system) and returns that model's count. Generic tokenizers and "last call's usage" are estimates.</p>`},
+ {k:"check", h:"Ranking is poor and latency rose; you can't reingest this week. Which TWO?", a:"Add reranking to Retrieve, and lower the number of retrieved results after checking recall on a prompt set."},
+]},
+/* ---------------------------------------------------------------- 6 */
+{id:"infer", d:[1,2,4,5], t:"Inference parameters and Converse features", missed:"Q9, Q37 · skipped Q56, Q60, Q63, Q70, Q74", rt:9,
+ why:"I mixed up top_p and top_k, and I didn't know the Converse fields for structured output and extra provider fields.",
+ items:[
+ {k:"concept", h:"temperature vs top_p vs top_k", b:`<table><tr><th>Parameter</th><th>Effect</th><th>Exam words</th></tr>
+<tr><td>temperature</td><td>Flattens or sharpens the whole distribution</td><td>"more consistent / more creative"</td></tr>
+<tr><td>top_p</td><td>Keeps the smallest set of tokens whose probabilities add up to p</td><td>"probability mass"</td></tr>
+<tr><td><b>top_k</b></td><td>Keeps only the <b>k</b> most likely tokens</td><td>"<b>fixed number</b> of candidates", "upper bound by count"</td></tr></table>
+<p>top_k is model-specific: send it in <code>additionalModelRequestFields</code> on Converse (e.g. for Claude).</p>`},
+ {k:"remember", h:"Converse fields worth knowing", b:`<table><tr><th>Field</th><th>Use</th></tr>
+<tr><td><code>messages</code> (role + content blocks)</td><td>Conversation history for any chat model. Store turns this way.</td></tr>
+<tr><td><code>output</code>, <code>usage</code>, <code>metrics</code></td><td>Same response shape for every model</td></tr>
+<tr><td><code>outputConfig.textFormat</code> + JSON Schema</td><td><b>Structured outputs</b>: the answer must match the schema</td></tr>
+<tr><td><code>additionalModelRequestFields</code></td><td>Send a provider-only <b>request</b> setting (e.g. top_k)</td></tr>
+<tr><td><code>additionalModelResponseFieldPaths</code></td><td>Get a provider-only <b>response</b> field back (JSON Pointer path)</td></tr>
+<tr><td><code>performanceConfig.latency = "optimized"</code></td><td>Latency-optimised inference on supported models; may fall back to standard, so record what was served</td></tr>
+<tr><td><code>inferenceConfig.maxTokens</code></td><td>Caps output length (and time and cost)</td></tr></table>`},
+ {k:"rule", h:"Feels slow → stream first", b:`<p>Users leave before text appears → <b>ConverseStream</b> (check the model supports streaming) + latency-optimised inference. Caching doesn't help highly personalised answers.</p>`},
+ {k:"trap", h:"Converse vs InvokeModel", b:`<p>Several chat models, one response shape, least code → <b>Converse</b>. InvokeModel with per-provider adapters is the distractor, unless the stem needs something Converse can't do.</p>`},
+ {k:"check", h:"Readable JSON comes back without required fields after prompt edits. Least validation code?", a:"Structured outputs: set outputConfig.textFormat with a JSON Schema on the Converse request."},
+]},
+/* ---------------------------------------------------------------- 7 */
+{id:"prompt", d:[1,5], t:"Prompt refinement and evaluation discipline", missed:"Q12 · skipped Q48, Q68, Q72", rt:6,
+ why:"I chased production feedback instead of keeping a fixed benchmark, and didn't recognise BYO-responses evaluation.",
+ items:[
+ {k:"rule", h:"Avoid prompt overfitting: hold-out set", b:`<div class="flow"><span>expert examples</span><i>→</i><span>split: <b>dev set</b> (iterate) + <b>hold-out set</b> (never touched)</span><i>→</i><span>weekly corrections → dev set</span><i>→</i><span>final check on hold-out before release</span></div>`},
+ {k:"concept", h:"Prompt techniques by failure", b:`<table><tr><th>Failure</th><th>Technique</th></tr>
+<tr><td>Output keys vary; app already has the fields</td><td>Prompt Management <b>variables per field</b> + describe the JSON + low temperature</td></tr>
+<tr><td>Misses a link between several clues</td><td>Named sections (evidence / context / task) + <b>step-by-step reasoning</b></td></tr>
+<tr><td>Wrong tone or format</td><td>Few-shot examples</td></tr></table>`},
+ {k:"remember", h:"Evaluate responses you already have", b:`<p>Bedrock LLM-as-a-judge accepts <b>your own inference responses</b> (bring your own responses), so it doesn't call the generator again. Use it when outputs already exist (e.g. a nightly harness in S3) and throughput is limited. It also returns reasons for each score.</p>`},
+ {k:"check", h:"How do you detect overfitting while improving a prompt weekly?", a:"Keep a stable hold-out set that is never used for iteration, and verify the final prompt on it before release."},
+]},
+/* ---------------------------------------------------------------- 8 */
+{id:"orch", d:[1,2], t:"Orchestration: Flows vs Step Functions vs Lambda", missed:"Q33, Q41, Q45, Q47 · skipped Q51, Q64, Q75", rt:10,
+ why:"I wrote Lambda routers where a Flow fits, and chose capacity purchases where retries with a fallback were asked for.",
+ items:[
+ {k:"concept", h:"Which orchestrator", b:`<table><tr><th>Need</th><th>Use</th></tr>
+<tr><td>Chain Bedrock prompts, route by a condition, reuse versioned prompts, least code, inspectable</td><td><b>Bedrock Flows</b> (Prompt nodes from Prompt Management, Condition node, Lambda node for custom math)</td></tr>
+<tr><td>Explicit auditable steps, retries, catch, human approval that waits days</td><td><b>Step Functions Standard</b></td></tr>
+<tr><td>High-volume short events</td><td>Step Functions Express or Lambda</td></tr></table>`},
+ {k:"rule", h:"Releasing a Flow safely", b:`<div class="flow"><span>prompt <b>version</b> (immutable)</span><i>→</i><span>flow draft references the prompt version ARNs</span><i>→</i><span>create a numbered <b>flow version</b></span><i>→</i><span>point the <b>production alias</b> at it</span></div><p>Clients keep calling the same alias. Rollback = point the alias back.</p>`},
+ {k:"concept", h:"Step Functions patterns the exam likes", b:`<ul><li><b>Retry</b> (bounded) + <b>Catch</b> → return a prepared fallback, queue the request in <b>SQS</b> (same Region) for later.</li>
+<li><b>Callback</b> (<code>.waitForTaskToken</code>) for human approval; your own HTTPS endpoint calls SendTaskSuccess / SendTaskFailure.</li>
+<li>State payload limit <b>256 KiB</b> → store artifacts in S3, pass keys and summaries.</li></ul>`},
+ {k:"rule", h:"SQS → Lambda batches without duplicates", b:`<ul><li>Validate each record; move bad ones to a quarantine queue; report success for the rest (partial batch response).</li><li>Make side effects <b>idempotent</b> with a stable event ID.</li></ul>`},
+ {k:"check", h:"Run 3 review prompts, combine with custom weights, let product teams inspect, lowest overhead?", a:"A Bedrock Flow with the three Prompt nodes and a Lambda function node that computes the weighted decision."},
+]},
+/* ---------------------------------------------------------------- 9 */
+{id:"agent", d:[2], t:"Agents, memory and tool contracts", missed:"Q2 · skipped Q50", rt:5,
+ why:"I built preference storage in DynamoDB instead of using AgentCore long-term memory.",
+ items:[
+ {k:"concept", h:"AgentCore Memory: short-term + long-term", b:`<table><tr><th></th><th>Short-term</th><th>Long-term</th></tr>
+<tr><td>Holds</td><td>Turns of the current session</td><td>Extracted facts, summaries, <b>preferences</b> across sessions</td></tr>
+<tr><td>How</td><td>Write events per session</td><td>Strategies (summary, semantic, user preference) extract from events</td></tr>
+<tr><td>Isolation</td><td colspan="2">Namespaces built from IDs, e.g. <code>/tenant/{t}/workspace/{w}/traveler/{actorId}</code></td></tr></table>`},
+ {k:"rule", h:"Action group contracts", b:`<ul><li>An existing <b>OpenAPI</b> contract in S3 → use it as the action group schema; the agent collects parameters from it.</li><li>Business rules → validate in the <b>Lambda</b> before changing anything.</li></ul>`},
+ {k:"check", h:"Preferences must survive new sessions per tenant/traveler, lowest ops. Which TWO?", a:"Write turns to short-term memory with tenant/workspace/traveler IDs, and configure long-term memory scoped by those IDs."},
+]},
+/* ---------------------------------------------------------------- 10 */
+{id:"gov", d:[1,3], t:"Governance: inventory, PII discovery, model access, reviews, releases", missed:"Q18, Q19, Q32 · skipped Q53, Q55", rt:8,
+ why:"I used CloudTrail Event history (90 days) for an ongoing record, Comprehend for S3 scanning, and custom routing for SageMaker releases.",
+ items:[
+ {k:"concept", h:"Which governance tool", b:`<table><tr><th>Need</th><th>Use</th></tr>
+<tr><td>Inventory of data sources: location, schema, properties</td><td><b>Glue Data Catalog</b> (crawlers or table definitions)</td></tr>
+<tr><td>Ongoing record of who changed it</td><td><b>CloudTrail trail → S3</b> (Event history keeps only 90 days)</td></tr>
+<tr><td>Weekly report of S3 objects with PII, custom pattern, ignore test values</td><td><b>Macie</b> scheduled job: managed identifiers + <b>custom data identifier</b> + <b>allow list</b></td></tr>
+<tr><td>Block unapproved models</td><td>IAM / <b>SCP explicit deny</b> on model ARNs, covering InvokeModel, streaming, Converse and batch actions</td></tr>
+<tr><td>KB must ingest only its department's prefix</td><td>Scope the <b>KB service role</b> to that prefix; trust policy limited to the account and KB ARN</td></tr>
+<tr><td>Repeatable best-practice review, teams keep ownership</td><td><b>Well-Architected Tool</b> with the official <b>Generative AI lens</b>, findings as improvement items</td></tr></table>`},
+ {k:"rule", h:"SageMaker release with rollback", b:`<p>Deploy the approved <b>Model Registry version ARN</b> through the pipeline and update the endpoint with <b>deployment guardrails</b> (canary or linear traffic shifting) plus <b>CloudWatch alarms</b> for automatic rollback. Approval alone doesn't deploy.</p>`},
+ {k:"trap", h:"Subscribing ≠ invoking", b:`<p>Denying <code>aws-marketplace:Subscribe</code> doesn't stop invocation of models already enabled. Control <b>bedrock:Invoke*</b> permissions on the model ARNs.</p>`},
+ {k:"check", h:"Find PII in S3 transcripts weekly, including a company pattern, ignoring synthetic test numbers?", a:"A scheduled Macie sensitive-data discovery job with managed identifiers, a custom data identifier and an allow list."},
+]},
+/* ---------------------------------------------------------------- 11 */
+{id:"edge", d:[2,4], t:"Front end, edge and API delivery", missed:"skipped Q42, Q59, Q61, Q67", rt:5,
+ why:"All skipped: these questions came after the pacing problem.",
+ items:[
+ {k:"concept", h:"Pick by delivery requirement", b:`<table><tr><th>Requirement</th><th>Use</th></tr>
+<tr><td>Accessible UI from Figma designs, customisable without losing changes on resync</td><td><b>Amplify UI</b> + Figma-generated components; extend/override <b>outside</b> generated files</td></tr>
+<tr><td>Process media at the 5G carrier edge, inside a VPC</td><td><b>Wavelength Zone</b> subnet + carrier gateway</td></tr>
+<tr><td>Cache GenAI output that depends only on some query strings</td><td><b>CloudFront cache policy</b> keyed on just those query strings (no cookies, no tracking params)</td></tr>
+<tr><td>Same REST endpoint, partial text, per-chunk processing</td><td>API Gateway REST <b>response streaming</b> + Lambda that reads the Bedrock stream and writes each processed chunk</td></tr>
+<tr><td>Reject bad JSON before Lambda runs</td><td>API Gateway REST <b>body validation</b> with a JSON schema model</td></tr></table>`},
+ {k:"check", h:"Why does including analytics query strings in the cache key hurt?", a:"Every different tracking value creates a different cache key, so cache hits drop and the model is invoked more often."},
+]},
+];
+
+const PICK = {
+obs:{sig:[["bodies must not be stored","CloudWatch metrics / CloudTrail"],["failed requests missing from Invocations","InvocationThrottles + InvocationClientErrors, account-wide"],["answers longer vs generation slower","OutputTokenCount vs output tokens per second"],["score the app computes","Custom metric + dimension"],["per-decision audit record with app fields","Structured CloudWatch Logs with retention"]],
+ tells:["The option queries invocation logs when the stem forbids storing bodies.","The option uses requestMetadata for a privacy-restricted investigation.","The option filters only by ModelId for account-level failures.","The option builds Firehose/DynamoDB/EventBridge pipelines where CloudWatch Logs suffices."],
+ ex:{q:"A streaming chatbot finishes answers slowly after a prompt change. First text appears on time. No bodies may be stored. What tells you if answers simply got longer?",o:["Turn on invocation logging and measure response length","Compare OutputTokenCount with output tokens per second, using TimeToFirstToken for streaming","Add X-Ray to the Lambda function","Alarm on InvocationClientErrors"],a:1,
+ why:["Stores bodies, which is not allowed.","✔ Numbers only, and it separates 'longer' from 'slower'.","Shows app timing, not token counts.","Errors are a different problem."]}},
+guard:{sig:[["PII in tool arguments/results","Tool wrapper: Comprehend NER + regex"],["check before retrieval and after generation","ApplyGuardrail INPUT and OUTPUT"],["system prompt must not be flagged","Guard only the user text (guardContent)"],["intent with normal words overlapping","Denied topic + sample phrases"],["agent fails after IAM guardrail deny","Attach guardrail to the agent; deny only on direct roles"]],
+ tells:["The option expects guardrail PII filters to mask tool payloads.","The option sends the whole assembled prompt to the prompt-attack filter.","The option uses a content filter category for one specific intent.","The option uses an API name that doesn't exist."],
+ ex:{q:"A RAG app must block injection attempts before retrieval and unsafe text after generation, with one reusable config and no model call for rejected input. Best?",o:["Automated Reasoning checks on queries","ApplyGuardrail on the query before retrieval and on the answer after generation","A Lambda keyword filter","Guardrail only on the Converse call that generates the answer"],a:1,
+ why:["Checks answers against rules; not an injection filter.","✔ Same guardrail at both points, independent of the model call.","Custom and brittle.","Runs too late: the injection already reached retrieval."]}},
+rag:{sig:[["good chunks ranked low","Reranker"],["too much context / latency","Lower numberOfResults after a recall check"],["missing surrounding warning or context","Hierarchical chunking (new data source)"],["simple baseline, uniform docs","DEFAULT chunking"],["log sub-questions, custom routing","Step Functions decomposition + Retrieve each"]],
+ tells:["The option adds metadata filters to fix ranking inside an already-filtered set.","The option keeps the current data source to change chunking.","The option uses S3 object tags as KB metadata.","The option uses a generic tokenizer for a model-specific limit."],
+ ex:{q:"Manual chunks contain repair steps without the safety note at the start of each procedure. Re-ingestion is allowed. Least code?",o:["Raise numberOfResults","New data source with hierarchical chunking, re-ingest, check parents include the note","Custom Lambda chunker per chapter","Truncate chat history with CountTokens"],a:1,
+ why:["More chunks, still split badly.","✔ Small child for matching, parent brings the surrounding warning.","Works but it's custom code.","Different problem (context length)."]}},
+infer:{sig:[["fixed number of candidate tokens","top_k"],["JSON must have required fields","outputConfig.textFormat + JSON Schema"],["provider-only response field","additionalModelResponseFieldPaths"],["users leave before text appears","ConverseStream + latency-optimised"],["answers too long","maxTokens + length instruction"]],
+ tells:["The option uses top_p when the stem says 'count'.","The option logs responses to find missing JSON fields.","The option switches to InvokeModel to read one extra field.","The option buys Provisioned Throughput when output length grew."],
+ ex:{q:"Your app uses Converse for 3 models and needs one provider-specific field from one model's response. Avoid a second code path. What?",o:["Call InvokeModel for that model","Add the JSON Pointer path in additionalModelResponseFieldPaths","Put it in additionalModelRequestFields","Read it from invocation logs"],a:1,
+ why:["A second runtime path.","✔ Stays on Converse and returns the field.","That's for request settings.","Too late, and stores bodies."]}},
+orch:{sig:[["chain prompts + condition, least code, inspectable","Bedrock Flows"],["versioned rollback, same client alias","Prompt versions → flow version → alias"],["retry, then degrade within seconds","Retry + Catch fallback + SQS"],["approval waits days","Standard + callback task token"],["payload > 256 KiB","S3 + pass keys"]],
+ tells:["The option puts routing rules in Lambda code where a Condition node exists.","The option creates an alias per version and switches in app config.","The option buys capacity to solve a latency-bound fallback requirement.","The option carries large documents in state data."],
+ ex:{q:"Three category-specific prompts must run after a classifier, prompts reused across workflows and versioned, least code. Which design?",o:["Lambda classifier + if/else","Flow: classifier Prompt node → Condition node → Prompt Management prompts per branch","Step Functions Choice + Lambda per branch","Flow with inline prompts edited in drafts"],a:1,
+ why:["Custom code.","✔ Managed routing and versioned reusable prompts.","Works, more pieces.","No central reuse or versioning."]}},
+gov:{sig:[["inventory with schema/location","Glue Data Catalog"],["ongoing change record","CloudTrail trail → S3"],["PII in S3 weekly + custom pattern","Macie job + custom identifier + allow list"],["block models","IAM/SCP deny on model ARNs"],["best-practice review, no gate","Well-Architected GenAI lens"]],
+ tells:["The option relies on Event history for long-term audit.","The option scans S3 with Comprehend jobs and diffing.","The option denies Marketplace subscribe to stop invocation.","The option builds a custom lens when an official one exists."],
+ ex:{q:"Auditors need a durable record of who changed the data catalog over the next 2 years. Least custom code?",o:["CloudTrail Event history exports","A CloudTrail trail delivering to S3","Glue crawler logs","A DynamoDB change table"],a:1,
+ why:["90 days only.","✔ Durable, complete API history.","Crawler runs, not who changed entries.","Custom code."]}},
+};
+
+const LABS = {
+obs:{after:1, id:"obs-lab", h:"🧪 Try it: Lab C10, observability live", b:`<p>Run <a href="labs.html#c10">Lab C10</a> to see each signal yourself: metrics (numbers only), invocation logs, requestMetadata, CloudTrail, a custom metric and guardrail metrics.</p>`},
+guard:{after:1, id:"guard-lab", h:"🧪 Try it: Labs 7b and 7c", b:`<p><a href="labs.html#lab7b">Lab 7b</a> builds every guardrail policy in the console. <a href="labs.html#lab7c">Lab 7c</a> uses ApplyGuardrail and contextual grounding without a model call.</p>`},
+rag:{after:2, id:"rag-lab", h:"🧪 Try it: Labs C3 and C4", b:`<p><a href="labs.html#c3">C3</a> (chunking options, new data source) and <a href="labs.html#c4">C4</a> (reranking, filters, decomposition) with the concept dataset.</p>`},
+agent:{after:0, id:"agent-lab", h:"🧪 Try it: Labs C6 and C11", b:`<p><a href="labs.html#c6">C6</a> creates AgentCore Memory with long-term strategies and namespaces. <a href="labs.html#c11">C11</a> turns a Lambda into MCP tools with Gateway.</p>`},
+gov:{after:0, id:"gov-lab", h:"🧪 Try it: Labs C12 and C7", b:`<p><a href="labs.html#c12">C12</a> covers AWS Config. <a href="labs.html#c7">C7</a> covers CloudTrail, logging and budgets.</p>`},
+};
+
+TOPICS.forEach(T => {
+  T.items.forEach((x, j) => { x.id = x.id || `${T.id}-${j}`; });
+  const P = PICK[T.id]; if (!P) return;
+  const ans = Array.isArray(P.ex.a) ? P.ex.a : [P.ex.a], L = 'ABCDE';
+  const b = `<p><b>🔑 Clue words → answer</b></p><table><tr><th>If the question says…</th><th>Pick</th></tr>${P.sig.map(s => `<tr><td>${s[0]}</td><td><b>${s[1]}</b></td></tr>`).join('')}</table>
+<p><b>❌ Signs an option is wrong</b></p><ul class="tells">${P.tells.map(t => `<li>${t}</li>`).join('')}</ul>
+<div class="ex"><p><b>📝 Worked example.</b> ${P.ex.q}</p><ul class="opts">${P.ex.o.map((o, i) => `<li class="${ans.includes(i) ? 'right' : 'wrong'}"><b>${L[i]}.</b> ${o}<br><span>${P.ex.why[i]}</span></li>`).join('')}</ul></div>`;
+  const at = T.items.findIndex(x => x.k === 'check');
+  T.items.splice(at < 0 ? T.items.length : at, 0, {k: 'pick', id: `${T.id}-pick`, h: 'How to pick the answer: clue words, wrong-answer signs, worked example', b});
+});
+
+TOPICS.forEach(T => { const L = LABS[T.id]; if (L) T.items.splice(L.after + 1, 0, {k: 'lab', id: L.id, h: L.h, b: L.b}); });
+
+/* =============================================================================================
+   RENDER
+   ============================================================================================= */
+const KEY = 'aip_ex05_state';
+let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => localStorage.setItem(KEY, JSON.stringify(ST));
+const get = k => ST[k] || {};
+const setv = (k, p) => { ST[k] = {...ST[k], ...p}; const s = ST[k]; if (!s.d && !s.b && !s.s) delete ST[k]; save(); };
+const KLBL = {lab:'Hands-on lab', pick:'How to pick', concept:'Concept', remember:'Remember', rule:'Rule', trap:'Trap', check:'Self-check'};
+const words = h => (h.replace(/<[^>]+>/g, ' ').match(/\S+/g) || []).length;
+
+const main = document.getElementById('main'), toc = document.getElementById('toc');
+let H = `<div class="card0"><h2>📊 My result: ${RESULT.score}/${RESULT.total} (${Math.round(100 * RESULT.score / RESULT.total)}%) · answered ${RESULT.answered}, skipped ${RESULT.skipped}</h2><div class="doms">` +
+  RESULT.doms.map(([n, ok, all, sk]) => `<div class="dm"><b>${n}</b>: ${ok}/${all} correct, <span style="color:#b91c1c">${all - ok - sk} wrong</span>, <span style="color:#92400e">${sk} skipped</span><div class="b" style="background:#fde68a"><i style="width:${100 * ok / all}%"></i><i style="width:${100 * (all - ok - sk) / all}%;background:#f87171"></i></div></div>`).join('') +
+  `</div><p class="legend">On the 46 questions I answered I scored <b>50%</b>. All 29 skipped questions were at the end (Q42 and Q48–Q75), so <b>pacing</b> is problem #1. Weakest domain: <b>D4</b> (1 of 9). Bar: green = correct, red = wrong, yellow = skipped.</p></div>`;
+H += `<div class="card0"><h2>🪜 5-step method for every question</h2><ol class="pat">` + METHOD.map(p => `<li><b>${p[0]}</b> ${p[1]}</li>`).join('') + `</ol></div>`;
+H += `<div class="card0"><h2>🔎 Constraint-word decoder</h2><table class="dec"><tr><th>The question says…</th><th>So the answer is usually…</th></tr>` + DECODE.map(d => `<tr><td>${d[0]}</td><td>${d[1]}</td></tr>`).join('') + `</table><p class="legend">Each topic below also has a 🎯 <b>How to pick</b> card with clue words, signs an option is wrong, and a worked example. Use the "🎯 How to pick" filter to see only those.</p></div>`;
+H += `<div class="card0"><h2>🧠 How to pick the right answer: patterns from my mistakes</h2><ol class="pat">` +
+  PATTERNS.map(p => `<li><b>${p[0]}</b> ${p[1]}</li>`).join('') + `</ol></div>`;
+TOPICS.forEach((T, i) => {
+  toc.insertAdjacentHTML('beforeend', `<a href="#${T.id}" id="tc-${T.id}">${i + 1}. ${T.t.split(':')[0]}</a>`);
+  H += `<section class="topic" id="${T.id}" data-dom="${T.d.join(',')}"><div class="th"><span class="n">${i + 1}</span><h2>${T.t}</h2>` +
+    T.d.map(d => `<span class="chip d">D${d}</span>`).join('') + `<span class="chip m">missed ${T.missed}</span><span class="chip rt" id="rt-${T.id}"></span><span class="chip ok" id="ok-${T.id}"></span></div><div class="tb">` +
+    `<div class="miss"><b>Why I missed it:</b> ${T.why}</div>` +
+    T.items.map((it, j) => {
+      const key = it.id;
+      return `<div class="item" data-key="${key}" data-kind="${it.k}" data-w="${words(it.b + (it.a || '')) + (it.k === 'check' ? 25 : 0)}">
+<div class="ih"><span class="kind k-${it.k}">${KLBL[it.k]}</span><h3>${it.h}</h3><span class="ctl"><input type="checkbox" class="done" title="Understood / done"><button class="bm" title="Bookmark">🔖</button><span class="stars" title="Revisit priority">${[1, 2, 3].map(n => `<b data-n="${n}">★</b>`).join('')}</span></span></div>
+<div class="bd">${it.b}</div>${it.k === 'check' ? `<button class="reveal">Show answer</button><div class="ans">✔ ${it.a}</div>` : it.k === 'pick' ? `<button class="reveal">Show answer</button>` : ''}</div>`;
+    }).join('') + `</div></section>`;
+});
+main.innerHTML = H;
+
+const items = [...document.querySelectorAll('.item')];
+items.forEach(el => el.dataset.orig = el.querySelector('.bd').innerHTML + '\u0000' + el.querySelector('h3').innerHTML);
+function paint(el) {
+  const s = get(el.dataset.key);
+  el.querySelector('.done').checked = !!s.d;
+  el.querySelector('.bm').classList.toggle('on', !!s.b);
+  el.querySelectorAll('.stars b').forEach(b => b.classList.toggle('on', (s.s || 0) >= +b.dataset.n));
+  el.classList.toggle('done', !!s.d); el.classList.toggle('bmk', !!s.b); el.classList.toggle('st3', (s.s || 0) === 3);
+}
+const fmt = m => m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`;
+const mins = w => Math.max(1, Math.round(w / 150));
+function stats() {
+  let d = 0, b = 0, s = 0, tw = 0, lw = 0;
+  TOPICS.forEach(T => {
+    const its = items.filter(x => x.dataset.key.startsWith(T.id + '-'));
+    const dn = its.filter(x => get(x.dataset.key).d).length;
+    const w = its.reduce((a, x) => a + +x.dataset.w, 0) + 40;
+    tw += w; lw += its.filter(x => !get(x.dataset.key).d).reduce((a, x) => a + +x.dataset.w, 0);
+    document.getElementById('rt-' + T.id).textContent = `⏱ ${mins(w)} min`;
+    document.getElementById('ok-' + T.id).textContent = `✓ ${dn}/${its.length}`;
+    document.getElementById('tc-' + T.id).style.background = dn === its.length ? '#86efac' : '';
+  });
+  items.forEach(x => { const g = get(x.dataset.key); d += !!g.d; b += !!g.b; s += (g.s || 0) > 0; });
+  const pct = Math.round(100 * d / items.length);
+  document.getElementById('prog').innerHTML = `<div class="pbar"><i style="width:${pct}%"></i></div><span>✓ <b>${d}</b>/${items.length} done (${pct}%)</span><span>🔖 <b>${b}</b></span><span>★ <b>${s}</b> starred</span><span>⏱ total ${fmt(mins(tw))} · left ${fmt(lw ? mins(lw) : 0)}</span>`;
+}
+
+/* filters */
+const F = {show: 'all', dom: 'all', kind: 'all'};
+['show', 'dom', 'kindf'].forEach(id => document.getElementById(id).addEventListener('click', e => {
+  const btn = e.target.closest('button'); if (!btn) return;
+  document.querySelectorAll('#' + id + ' button').forEach(x => x.classList.toggle('on', x === btn));
+  F[id === 'kindf' ? 'kind' : id] = btn.dataset.v; refresh();
+}));
+const q = document.getElementById('q');
+function refresh() {
+  const term = q.value.trim().toLowerCase();
+  items.forEach(el => {
+    const [bd, h] = el.dataset.orig.split('\u0000');
+    el.querySelector('.bd').innerHTML = bd; el.querySelector('h3').innerHTML = h;
+    const s = get(el.dataset.key), sec = el.closest('section');
+    const okShow = F.show === 'all' || (F.show === 'todo' && !s.d) || (F.show === 'done' && s.d) || (F.show === 'bm' && s.b) ||
+      (F.show === 's1' && (s.s || 0) >= 1) || (F.show === 's2' && (s.s || 0) >= 2) || (F.show === 's3' && (s.s || 0) === 3);
+    const okDom = F.dom === 'all' || sec.dataset.dom.split(',').includes(F.dom);
+    const okKind = F.kind === 'all' || el.dataset.kind === F.kind;
+    const okTerm = !term || el.textContent.toLowerCase().includes(term) || sec.querySelector('.th').textContent.toLowerCase().includes(term);
+    const show = okShow && okDom && okKind && okTerm;
+    el.style.display = show ? '' : 'none';
+    if (show && term) {
+      const re = new RegExp('(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      el.querySelectorAll('.bd p,.bd li,.bd td,.bd th,.bd span,.bd div,h3').forEach(n => { if (n.children.length === 0) n.innerHTML = n.innerHTML.replace(re, '<mark>$1</mark>'); });
+    }
+  });
+  const filtering = term || F.show !== 'all' || F.dom !== 'all' || F.kind !== 'all';
+  document.querySelectorAll('section.topic').forEach(sec => {
+    const vis = [...sec.querySelectorAll('.item')].some(x => x.style.display !== 'none');
+    sec.style.display = vis ? '' : 'none';
+    sec.querySelector('.miss').style.display = filtering && F.kind !== 'all' ? 'none' : '';
+    if (filtering && vis) sec.classList.remove('collapsed');
+  });
+}
+main.addEventListener('change', e => { if (e.target.classList.contains('done')) { const el = e.target.closest('.item'); setv(el.dataset.key, {d: e.target.checked}); paint(el); stats(); if (F.show !== 'all') refresh(); } });
+main.addEventListener('click', e => {
+  const t = e.target, el = t.closest('.item');
+  if (t.classList.contains('bm')) { setv(el.dataset.key, {b: !get(el.dataset.key).b}); paint(el); stats(); if (F.show !== 'all') refresh(); return; }
+  if (t.closest('.stars') && t.dataset.n) { const n = +t.dataset.n, cur = get(el.dataset.key).s || 0; setv(el.dataset.key, {s: cur === n ? 0 : n}); paint(el); stats(); if (F.show !== 'all') refresh(); return; }
+  if (t.classList.contains('reveal')) { el.classList.toggle('open'); t.textContent = el.classList.contains('open') ? 'Hide answer' : 'Show answer'; return; }
+  const th = t.closest('.th'); if (th) th.parentElement.classList.toggle('collapsed');
+});
+q.addEventListener('input', refresh);
+document.getElementById('exp').onclick = () => document.querySelectorAll('section.topic').forEach(s => s.classList.remove('collapsed'));
+document.getElementById('col').onclick = () => document.querySelectorAll('section.topic').forEach(s => s.classList.add('collapsed'));
+document.getElementById('rst').onclick = () => { if (confirm('Clear all ✓, 🔖 and ★ marks on this page?')) { ST = {}; save(); items.forEach(paint); stats(); refresh(); } };
+document.getElementById('top').onclick = () => window.scrollTo({top: 0, behavior: 'smooth'});
+document.querySelectorAll('nav.toc a').forEach(a => a.addEventListener('click', () => { const t = document.querySelector(a.getAttribute('href')); if (t) t.classList.remove('collapsed'); }));
+if (matchMedia('(max-width:760px)').matches) document.querySelectorAll('section.topic').forEach(s => s.classList.add('collapsed'));
+items.forEach(paint); stats(); refresh();
+</script>
+<script src="bar.js?v=6"></script>
+<script src="reader.js?v=7"></script>
+</body>
+</html>

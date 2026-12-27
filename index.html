@@ -85,6 +85,16 @@ footer{color:#94a3b8;font-size:.8em;text-align:center;margin-top:20px}
 <div class="prog" id="p-tu"></div>
 <span class="go">Study →</span>
 </a>
+<a class="card" href="exam05.html">
+<div class="ic">📉</div>
+<h2>Practice Exam 05: weak points &amp; notes</h2>
+<p>23/75 (50% of answered), 29 questions left blank. What went wrong and detailed notes for each weak topic.</p>
+<ul><li>Score by domain, a pacing plan, and the mistake patterns behind my wrong picks</li>
+<li>11 topics: metrics without storing bodies, Guardrails scope, OpenSearch k-NN, KB tuning, top_k and Converse, Flows vs Step Functions…</li>
+<li>Clue words, worked examples, self-checks, links to the matching labs</li></ul>
+<div class="prog" id="p-e5"></div>
+<span class="go">Review →</span>
+</a>
 <a class="card" href="labs.html">
 <div class="ic">🧪</div>
 <h2>Bedrock Hands-On Labs</h2>
@@ -113,6 +123,9 @@ try {
   const tu = JSON.parse(localStorage.getItem('aip_tut_state') || '{}');
   const td = Object.values(tu).filter(v => v.d).length, tb = Object.values(tu).filter(v => v.b).length, ts = Object.values(tu).filter(v => v.s).length;
   if (td || tb || ts) document.getElementById('p-tu').textContent = `✓ ${td} done · 🔖 ${tb} · ★ ${ts}`;
+  const e5 = JSON.parse(localStorage.getItem('aip_ex05_state') || '{}');
+  const ed = Object.values(e5).filter(v => v.d).length, eb = Object.values(e5).filter(v => v.b).length, es = Object.values(e5).filter(v => v.s).length;
+  if (ed || eb || es) document.getElementById('p-e5').textContent = `✓ ${ed} done · 🔖 ${eb} · ★ ${es}`;
   const nt = JSON.parse(localStorage.getItem('aip_notes_state') || '{}');
   const nd = Object.values(nt).filter(v => v.d).length, nb = Object.values(nt).filter(v => v.b).length, ns = Object.values(nt).filter(v => v.s).length;
   if (nd || nb || ns) document.getElementById('p-nt').textContent = `✓ ${nd}/100 done · 🔖 ${nb} · ★ ${ns}`;
