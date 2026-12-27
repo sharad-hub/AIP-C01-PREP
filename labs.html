@@ -2726,30 +2726,130 @@ print("Now delete the console-created resources listed in the guide.")</code></p
 </table>
 </section>
 
-<section id="matrix"><h2>Exam coverage matrix</h2>
-<table><tr><th>Exam domain / task</th><th>Labs</th></tr>
-<tr><td><b>D1</b> 1.1 Analyse requirements &amp; design GenAI solutions</td><td>Bridge, 1, 15, 19</td></tr>
-<tr><td>1.2 Select and configure FMs</td><td>1, 2, 5, 16, 19</td></tr>
-<tr><td>1.3 Data validation &amp; processing pipelines</td><td>8, 17</td></tr>
-<tr><td>1.4 Vector store solutions</td><td>8, 9</td></tr>
-<tr><td>1.5 Retrieval mechanisms</td><td>8, 9</td></tr>
-<tr><td>1.6 Prompt engineering &amp; governance</td><td>1, 4, 6</td></tr>
-<tr><td><b>D2</b> 2.1 Agentic AI &amp; tool integrations</td><td>4, 10, 11, 12</td></tr>
-<tr><td>2.2 Model deployment strategies</td><td>5, 12, 19</td></tr>
-<tr><td>2.3 Enterprise integration architectures</td><td>11, 13</td></tr>
-<tr><td>2.4 FM API integrations</td><td>2, 3, 4</td></tr>
-<tr><td>2.5 Application integration patterns &amp; dev tools</td><td>13, 12</td></tr>
-<tr><td><b>D3</b> 3.1 Input/output safety controls</td><td>7, 9</td></tr>
-<tr><td>3.2 Data security &amp; privacy</td><td>7, 13, 17, 18</td></tr>
-<tr><td>3.3 Governance &amp; compliance</td><td>6, 14, 18</td></tr>
-<tr><td>3.4 Responsible AI</td><td>7, 16, 18</td></tr>
-<tr><td><b>D4</b> 4.1 Cost optimisation</td><td>5, 15</td></tr>
-<tr><td>4.2 Performance optimisation</td><td>3, 15</td></tr>
-<tr><td>4.3 Monitoring</td><td>12, 14</td></tr>
-<tr><td><b>D5</b> 5.1 Evaluation systems</td><td>16</td></tr>
-<tr><td>5.2 Troubleshooting</td><td>Every "Break it" box, 9, 10, 14</td></tr>
-</table>
-</section>
+<section id="matrix"><h2>Exam coverage matrix · every skill in the official AIP-C01 exam guide</h2>
+<p>Checked against the <b>official exam guide</b> (5 domains, 20 tasks, 98 skills). For each skill: the labs that practise it, the study page that explains it, and a status. Domain weights: D1 31% · D2 26% · D3 20% · D4 12% · D5 11%.</p>
+<div class="pills" style="margin:6px 0 10px"><span>✅ Hands-on: 47</span><span>🟡 Partial / look-only: 38</span><span>📖 Reading only: 7</span><span>❌ Gap: 6</span></div>
+<div class="warn box"><b>Biggest gaps (no lab yet)</b><ul><li><strong>Step Functions GenAI patterns</strong>: circuit breaker and graceful degradation, human approval (task token), ReAct / prompt chain, stopping conditions and timeouts, content-based routing, query transformation (1.2.3, 1.5.5, 1.6.2, 2.1.2, 2.1.3, 2.1.5, 2.4.4). This was the most-missed area in Practice Exam 05.</li><li><strong>Agent evaluation</strong>: task completion, tool-use effectiveness (5.1.7), and multi-agent (Agent Squad, Strands multi-agent; 2.1.1, 2.1.4).</li><li><strong>CI/CD and release checks</strong>: CodePipeline quality gates, canary/synthetic checks, semantic drift (2.3.5, 5.1.4, 5.1.9).</li><li><strong>Event-driven and real-time APIs</strong>: EventBridge, SQS async, WebSocket / API Gateway streaming, auto KB sync on S3 events (1.4.5, 2.3.1, 2.3.2, 2.4.1, 2.4.2).</li><li><strong>Dynamic model selection and caching</strong>: AppConfig model switch, cascading / intelligent prompt routing, semantic cache, latency-optimised inference (1.2.2, 2.2.3, 4.1.4, 4.2.1).</li><li>Reading only (fine for the exam, no lab needed): WA GenAI Lens, OpenSearch sharding/Neural plugin, LLM containers, Outposts/Wavelength, Q Developer, auto-scaling, API profiling.</li></ul></div>
+<table class="kv"><tr><th>Skill</th><th>What the guide asks</th><th>Labs</th><th>Study page</th><th>Status</th></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 1.1 · Analyse requirements and design GenAI solutions &nbsp; <span style='font-weight:400;color:#475569'>(Domain 1 = 31%)</span></td></tr>
+<tr><td><b>1.1.1</b></td><td>Architecture that fits business needs (FM, integration pattern, deployment)</td><td>Bridge, 1, C1, C9</td><td>Mental models</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>1.1.2</b></td><td>Proof of concept on Bedrock before full build</td><td>0, 1, C1</td><td>Tutorials</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>1.1.3</b></td><td>Standard components: Well-Architected Framework + WA Tool GenAI Lens</td><td>—</td><td>Exam 05 (gov), Notes</td><td style="background:#e0f2fe;white-space:nowrap">📖 Reading only</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 1.2 · Select and configure FMs</td></tr>
+<tr><td><b>1.2.1</b></td><td>Choose FMs by benchmark, capability, limits</td><td>1, C1, 16, 16b, C5</td><td>Mental models</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>1.2.2</b></td><td>Switch model/provider without code changes (Lambda, API Gateway, AppConfig)</td><td>6b (prompt ARN), 5</td><td>Mental models</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>1.2.3</b></td><td>Resilience: Step Functions circuit breaker, cross-Region inference, graceful degradation</td><td>5, C1 (profiles)</td><td>Exam 05 (orch)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>1.2.4</b></td><td>Customisation lifecycle: SageMaker deploy, LoRA/adapters, Model Registry, pipelines, rollback, retire</td><td>19, C9, C13 (look)</td><td>Exam 05 (gov), Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 1.3 · Data validation and processing pipelines</td></tr>
+<tr><td><b>1.3.1</b></td><td>Data validation: Glue Data Quality, Data Wrangler, Lambda checks, CloudWatch metrics</td><td>17 (read)</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>1.3.2</b></td><td>Multimodal processing: Bedrock multimodal, SageMaker Processing, Transcribe</td><td>1, 17, C8, C3 (BDA parser)</td><td>Notes</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>1.3.3</b></td><td>Format input per model: Bedrock JSON, SageMaker payloads, conversation format</td><td>2, 4</td><td>Exam 05 (infer)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>1.3.4</b></td><td>Improve input quality: Bedrock reformat, Comprehend entities, Lambda normalise</td><td>17, C8</td><td>Exam 05 (prompt)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 1.4 · Vector store solutions</td></tr>
+<tr><td><b>1.4.1</b></td><td>Vector architectures: KB hierarchical, OpenSearch Neural plugin, RDS + S3, DynamoDB for metadata</td><td>8, C3, 9c</td><td>Exam 05 (vec)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>1.4.2</b></td><td>Metadata frameworks: timestamps, authorship, domain tags</td><td>8, 9b, C3, C4 (concept data)</td><td>Exam 05 (rag)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>1.4.3</b></td><td>High-performance vectors: OpenSearch sharding, multi-index, hierarchical indexing</td><td>—</td><td>Exam 05 (vec), Notes</td><td style="background:#e0f2fe;white-space:nowrap">📖 Reading only</td></tr>
+<tr><td><b>1.4.4</b></td><td>Connect sources: document systems, wikis (KB connectors)</td><td>C3 (read)</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>1.4.5</b></td><td>Keep vectors current: incremental sync, change detection, scheduled refresh</td><td>8, C3 (incremental sync)</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 1.5 · Retrieval mechanisms</td></tr>
+<tr><td><b>1.5.1</b></td><td>Chunking: Bedrock options, Lambda fixed-size, hierarchical</td><td>9c, C3, 9</td><td>Exam 05 (rag)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>1.5.2</b></td><td>Embeddings: Titan dimensions, model comparison, Lambda batch embedding</td><td>9c, C3</td><td>Notes</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>1.5.3</b></td><td>Vector search: OpenSearch, Aurora pgvector, KB managed store</td><td>8, C3</td><td>Notes</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>1.5.4</b></td><td>Better relevance: hybrid search, reranker models</td><td>9, 9b, C4</td><td>Exam 05 (rag)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>1.5.5</b></td><td>Query handling: Bedrock query expansion, Lambda decomposition, Step Functions transformation</td><td>9b, C4 (managed decomposition)</td><td>Exam 05 (rag)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>1.5.6</b></td><td>Consistent access: function calling for vector search, MCP clients, standard APIs</td><td>4, 10, C11</td><td>Tutorials</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 1.6 · Prompt engineering and governance</td></tr>
+<tr><td><b>1.6.1</b></td><td>Instruction frameworks: Prompt Management roles, Guardrails, response templates</td><td>6, 6b, C2, 7b</td><td>Tutorials</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>1.6.2</b></td><td>Interactive context: Step Functions clarification, Comprehend intent, DynamoDB history</td><td>4 (history)</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>1.6.3</b></td><td>Prompt governance: parameterised templates, approval, S3 repos, CloudTrail, CloudWatch Logs</td><td>6, 6b, C2, C10</td><td>Tutorials</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>1.6.4</b></td><td>Prompt QA: Lambda output checks, Step Functions edge cases, CloudWatch regression</td><td>16</td><td>Tutorials</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>1.6.5</b></td><td>Iterative refinement: structured input, output format, chain-of-thought, feedback loops</td><td>C2, 4 (JSON)</td><td>Exam 05 (prompt)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>1.6.6</b></td><td>Complex prompt systems: Flows chains, conditions, reusable prompts, pre/post-processing</td><td>11, C2</td><td>Exam 05 (orch)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 2.1 · Agentic AI and tool integrations &nbsp; <span style='font-weight:400;color:#475569'>(Domain 2 = 26%)</span></td></tr>
+<tr><td><b>2.1.1</b></td><td>Agents with memory and state: Strands, Agent Squad, MCP</td><td>10, 12, C6, C11</td><td>Exam 05 (agent)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>2.1.2</b></td><td>Structured reasoning: Step Functions ReAct, chain-of-thought</td><td>10 (agent loop)</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>2.1.3</b></td><td>Safeguarded workflows: stopping conditions, timeouts, IAM boundaries, circuit breakers</td><td>—</td><td>Notes</td><td style="background:#fee2e2;white-space:nowrap">❌ Gap</td></tr>
+<tr><td><b>2.1.4</b></td><td>Model coordination: specialised FMs, ensembles, model selection</td><td>11 (router)</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>2.1.5</b></td><td>Human in the loop: Step Functions approvals, API Gateway feedback</td><td>—</td><td>Exam 05 (orch)</td><td style="background:#fee2e2;white-space:nowrap">❌ Gap</td></tr>
+<tr><td><b>2.1.6</b></td><td>Reliable tools: Strands custom behaviour, function definitions, Lambda validation</td><td>4, 10, C11</td><td>Exam 05 (agent)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>2.1.7</b></td><td>Extend models: MCP servers on Lambda / ECS, MCP clients</td><td>C11 (Lambda via Gateway), 12</td><td>Tutorials</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 2.2 · Model deployment strategies</td></tr>
+<tr><td><b>2.2.1</b></td><td>Deploy by need: on-demand, Provisioned Throughput, SageMaker endpoints</td><td>5, 15, C9 (look)</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>2.2.2</b></td><td>LLM-specific deployment: containers, GPU memory, model loading</td><td>19 (read)</td><td>Notes</td><td style="background:#e0f2fe;white-space:nowrap">📖 Reading only</td></tr>
+<tr><td><b>2.2.3</b></td><td>Right-size: smaller models, model cascading for routine queries</td><td>1, 15, 11</td><td>Mental models</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 2.3 · Enterprise integration architectures</td></tr>
+<tr><td><b>2.3.1</b></td><td>Enterprise connectivity: legacy APIs, event-driven loose coupling, data sync</td><td>—</td><td>Notes</td><td style="background:#e0f2fe;white-space:nowrap">📖 Reading only</td></tr>
+<tr><td><b>2.3.2</b></td><td>Add GenAI to apps: API Gateway microservices, Lambda webhooks, EventBridge</td><td>13</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>2.3.3</b></td><td>Secure access: identity federation, RBAC, least-privilege FM access</td><td>Step A, 13, 18</td><td>Notes</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>2.3.4</b></td><td>Cross-environment compliance: Outposts, Wavelength, hybrid routing</td><td>—</td><td>Exam 05 (edge)</td><td style="background:#e0f2fe;white-space:nowrap">📖 Reading only</td></tr>
+<tr><td><b>2.3.5</b></td><td>CI/CD and GenAI gateway: CodePipeline, CodeBuild, tests, security scans, rollback</td><td>—</td><td>Notes</td><td style="background:#fee2e2;white-space:nowrap">❌ Gap</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 2.4 · FM API integrations</td></tr>
+<tr><td><b>2.4.1</b></td><td>Sync + async calls: Bedrock APIs, SDKs, SQS, API Gateway validation</td><td>2, 13</td><td>Exam 05 (edge)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>2.4.2</b></td><td>Real time: streaming APIs, WebSockets / SSE, chunked transfer</td><td>3</td><td>Exam 05 (edge)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>2.4.3</b></td><td>Resilience: SDK backoff, API Gateway rate limits, fallbacks, X-Ray</td><td>5, 13, 14</td><td>Exam 05 (orch)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>2.4.4</b></td><td>Model routing: static config, Step Functions content routing, intelligent prompt routing</td><td>11</td><td>Tutorials</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 2.5 · Application integration patterns and dev tools</td></tr>
+<tr><td><b>2.5.1</b></td><td>GenAI API interfaces: API Gateway streaming, token limits, timeout retries</td><td>13, 5</td><td>Exam 05 (edge)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>2.5.2</b></td><td>Accessible interfaces: Amplify UI, OpenAPI-first, Flows as no-code builder</td><td>11 (Flows)</td><td>Exam 05 (edge)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>2.5.3</b></td><td>Business enhancements: Lambda CRM, Step Functions documents, Bedrock Data Automation</td><td>C8 (BDA), 17</td><td>Exam 05 (orch)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>2.5.4</b></td><td>Developer productivity: Amazon Q Developer</td><td>—</td><td>Mental models</td><td style="background:#e0f2fe;white-space:nowrap">📖 Reading only</td></tr>
+<tr><td><b>2.5.5</b></td><td>Advanced apps: Strands, Agent Squad, Step Functions agent patterns, prompt chaining</td><td>10, 12, 11</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>2.5.6</b></td><td>Troubleshooting tools: Logs Insights on prompts, X-Ray, Q Developer</td><td>C10, 14, 12</td><td>Tutorials</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 3.1 · Input and output safety controls &nbsp; <span style='font-weight:400;color:#475569'>(Domain 3 = 20%)</span></td></tr>
+<tr><td><b>3.1.1</b></td><td>Input safety: guardrails, Step Functions/Lambda moderation, real-time validation</td><td>7, 7b, 7c</td><td>Exam 05 (guard)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>3.1.2</b></td><td>Output safety: guardrails on responses, toxicity evaluations, text-to-SQL determinism</td><td>7b, C5, C3 (read SQL KB)</td><td>Notes</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>3.1.3</b></td><td>Reduce hallucination: KB grounding, confidence scoring, JSON Schema outputs</td><td>7c, 9b, C4, C10</td><td>Exam 05 (infer)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>3.1.4</b></td><td>Defence in depth: Comprehend pre-filter, guardrails, Lambda post-checks, API response filtering</td><td>7c, C8</td><td>Exam 05 (guard)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>3.1.5</b></td><td>Threat detection: prompt-injection/jailbreak detection, sanitisation, adversarial testing</td><td>7, 7b</td><td>Exam 05 (guard)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 3.2 · Data security and privacy</td></tr>
+<tr><td><b>3.2.1</b></td><td>Protected environments: VPC endpoints, IAM, Lake Formation, CloudWatch</td><td>13, 18, C7 (look)</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>3.2.2</b></td><td>Privacy: Comprehend + Macie PII, Bedrock privacy, guardrails, S3 Lifecycle retention</td><td>7c, C8, 18</td><td>Exam 05 (gov)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>3.2.3</b></td><td>Masking and anonymisation with Comprehend and guardrails</td><td>7b, 7c, C7</td><td>Exam 05 (guard)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 3.3 · AI governance and compliance</td></tr>
+<tr><td><b>3.3.1</b></td><td>Compliance: SageMaker model cards, Glue lineage, metadata tagging, decision logs</td><td>C13 (model card), 18</td><td>Exam 05 (obs)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>3.3.2</b></td><td>Source tracking: Glue Data Catalog, attribution metadata, CloudTrail</td><td>C7, C10, C3 (metadata)</td><td>Exam 05 (gov)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>3.3.3</b></td><td>Organisational governance frameworks</td><td>18, C12, Step A</td><td>Notes</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>3.3.4</b></td><td>Continuous monitoring: misuse, drift, bias drift, alerting, remediation, redaction</td><td>C12, C7, C13 (look)</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 3.4 · Responsible AI</td></tr>
+<tr><td><b>3.4.1</b></td><td>Transparency: reasoning display, confidence metrics, source evidence, agent traces</td><td>9b, C4 (citations), C10, 12</td><td>Tutorials</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>3.4.2</b></td><td>Fairness: CloudWatch fairness metrics, A/B with Prompt Mgmt/Flows, LLM-as-a-judge</td><td>16, 16b, C2, C5</td><td>Notes</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>3.4.3</b></td><td>Policy compliance: guardrails, model cards, Lambda compliance checks</td><td>7b, C13</td><td>Notes</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 4.1 · Cost optimisation &nbsp; <span style='font-weight:400;color:#475569'>(Domain 4 = 12%)</span></td></tr>
+<tr><td><b>4.1.1</b></td><td>Token efficiency: estimate/track, context pruning, response limits</td><td>15, C10</td><td>Exam 05 (infer)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>4.1.2</b></td><td>Cost-aware model choice: tiered models, price/performance</td><td>1, C1, 15</td><td>Notes</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>4.1.3</b></td><td>Throughput use: batching, capacity planning, auto-scaling, Provisioned Throughput</td><td>15, C9 (look)</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>4.1.4</b></td><td>Caching: semantic cache, fingerprinting, edge cache, prompt caching</td><td>15</td><td>Exam 05 (edge)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 4.2 · Performance optimisation</td></tr>
+<tr><td><b>4.2.1</b></td><td>Responsiveness: pre-computation, latency-optimised models, parallel calls, streaming</td><td>3</td><td>Exam 05 (infer)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>4.2.2</b></td><td>Retrieval speed/relevance: index tuning, query pre-processing, hybrid scoring</td><td>9, C4</td><td>Exam 05 (rag)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>4.2.3</b></td><td>Throughput: token processing, batch inference, concurrency</td><td>15, C9 (look)</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>4.2.4</b></td><td>Model parameters: temperature, top-k/top-p, A/B tests</td><td>1, C1, C2</td><td>Exam 05 (infer)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>4.2.5</b></td><td>Resource allocation: capacity for tokens, utilisation, GenAI auto-scaling</td><td>—</td><td>Notes</td><td style="background:#e0f2fe;white-space:nowrap">📖 Reading only</td></tr>
+<tr><td><b>4.2.6</b></td><td>System performance: API call profiling, vector query tuning, LLM latency techniques</td><td>—</td><td>—</td><td style="background:#fee2e2;white-space:nowrap">❌ Gap</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 4.3 · Monitoring</td></tr>
+<tr><td><b>4.3.1</b></td><td>Holistic observability: metrics, tracing, business dashboards</td><td>14, C10, C6</td><td>Tutorials</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>4.3.2</b></td><td>GenAI KPIs: tokens, prompt effectiveness, hallucination rate, anomalies, invocation logs</td><td>14, C7, C10</td><td>Exam 05 (obs)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>4.3.3</b></td><td>Integrated insights: dashboards, compliance monitoring, audit logs, user tracking</td><td>C7, C10, C12</td><td>Tutorials</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>4.3.4</b></td><td>Tool performance: call patterns, tool-call observability, multi-agent tracking</td><td>12, C6</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>4.3.5</b></td><td>Vector store operations: monitoring, index optimisation, data quality checks</td><td>C3 (sync history)</td><td>Exam 05 (vec)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>4.3.6</b></td><td>GenAI failure modes: golden datasets, output diffing, reasoning-path tracing</td><td>16, 16b</td><td>Notes</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 5.1 · Evaluation systems &nbsp; <span style='font-weight:400;color:#475569'>(Domain 5 = 11%)</span></td></tr>
+<tr><td><b>5.1.1</b></td><td>Quality metrics: relevance, factual accuracy, consistency, fluency</td><td>16, 16b, C5</td><td>Tutorials</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>5.1.2</b></td><td>Model evaluations, A/B and canary tests, multi-model, cost-performance</td><td>16, C5, C1 (compare)</td><td>Exam 05 (prompt)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>5.1.3</b></td><td>User-centred evaluation: feedback UI, ratings, annotation</td><td>C5 (human, look)</td><td>Exam 05 (edge)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>5.1.4</b></td><td>QA process: continuous evaluation, regression tests, quality gates</td><td>16</td><td>Exam 05 (prompt)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+<tr><td><b>5.1.5</b></td><td>Multi-perspective: RAG evaluation, LLM-as-a-judge, human feedback</td><td>16, 16b, C5</td><td>Tutorials</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>5.1.6</b></td><td>Retrieval testing: relevance scores, context matching, retrieval latency</td><td>9b, C4, C5</td><td>Exam 05 (rag)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>5.1.7</b></td><td>Agent evaluation: task completion, tool-use effectiveness, reasoning quality</td><td>—</td><td>—</td><td style="background:#fee2e2;white-space:nowrap">❌ Gap</td></tr>
+<tr><td><b>5.1.8</b></td><td>Reporting: visualisations, automated reports, model comparison</td><td>C5 (report cards), C10</td><td>Notes</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>5.1.9</b></td><td>Deployment validation: synthetic workflows, hallucination/semantic drift checks</td><td>—</td><td>Notes</td><td style="background:#fee2e2;white-space:nowrap">❌ Gap</td></tr>
+<tr><td colspan="5" style="background:#eef2ff;font-weight:700">Task 5.2 · Troubleshooting</td></tr>
+<tr><td><b>5.2.1</b></td><td>Content handling: context overflow, dynamic chunking, truncation</td><td>C3, C4, 9c</td><td>Exam 05 (rag)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>5.2.2</b></td><td>API integration issues: error logging, request validation, response analysis</td><td>2, 0 (errors), C10</td><td>Tutorials</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>5.2.3</b></td><td>Prompt problems: testing framework, version comparison, refinement</td><td>6b, C2</td><td>Exam 05 (prompt)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>5.2.4</b></td><td>Retrieval issues: relevance, embedding diagnostics, drift, chunking fixes</td><td>9b, 9c, C4</td><td>Exam 05 (rag)</td><td style="background:#dcfce7;white-space:nowrap">✅ Hands-on</td></tr>
+<tr><td><b>5.2.5</b></td><td>Prompt maintenance: template tests, Logs, X-Ray, schema validation</td><td>C10, 14</td><td>Exam 05 (infer)</td><td style="background:#fef9c3;white-space:nowrap">🟡 Partial / look-only</td></tr>
+</table><p class="legend" style="font-size:13px;color:#475569">Labs: numbers = code labs, C1–C13 = console track. Study pages are on the AIP-C01 prep site (Tutorials, Exam 05, Notes, Mental models). "Partial" = the lab shows the screen or does part of the skill.</p></section>
 
 <section id="selfcheck"><h2>Final self-check — can you explain…</h2>
 <ol class="steps">
@@ -2818,7 +2918,7 @@ const AIM = {
  lab19:"Understand customisation options and safe SageMaker deployment patterns.",
  cleanup:"Delete everything that can keep charging your credit.",
  trouble:"Map common errors and symptoms to their fixes.",
- matrix:"Check which labs cover each exam task.",
+ matrix:"Check every skill in the official exam guide against the labs and study pages, and see the gaps.",
  selfcheck:"Confirm you can explain every key concept before the exam."
 };
 const PRINT = location.hash === '#print';
