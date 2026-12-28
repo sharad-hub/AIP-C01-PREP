@@ -99,6 +99,10 @@ mark{background:#fef08a;border-radius:3px;padding:0 1px}
 .opts li span{display:none;font-size:.9em;color:#475569}.item.open .opts li span{display:block}
 .item.open .opts li.right{background:#dcfce7;border-color:#86efac}.item.open .opts li.right span{color:#166534;font-weight:600}
 .item.open .opts li.wrong{background:#fef2f2;border-color:#fecaca}
+.dgw{overflow-x:auto;margin:.4em 0 .2em;-webkit-overflow-scrolling:touch}.dg{display:block;width:100%;max-width:920px;height:auto;margin:0 auto}
+.cap{font-size:.88em;color:#334155;background:#f0fdfa;border-left:3px solid #0f766e;padding:5px 10px;border-radius:6px;margin:.3em 0 .4em}
+.k-diagram{background:#fce7f3;color:#9d174d}.k-deep{background:#dbeafe;color:#1e3a8a}.k-quiz{background:#fef3c7;color:#92400e}
+.item[data-kind=diagram]{border-color:#fbcfe8}.item[data-kind=quiz]{border-color:#fde68a}
 .dec{border-collapse:collapse;width:100%;font-size:.92em}.dec th,.dec td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.dec td:first-child{font-weight:600}
 /* compact print / PDF */
 @media print{
@@ -133,7 +137,7 @@ mark{background:#fef08a;border-radius:3px;padding:0 1px}
 <body>
 <header>
 <h1>📉 AIP-C01 · Practice Exam 05: weak points &amp; detailed notes</h1>
-<p>Analysis of my 5th full practice exam (75 questions) and detailed notes, in my own words, for every topic I got wrong or skipped. Question numbers refer to my exam result. Tick ✓ when an item is clear, 🔖 bookmark, ★–★★★ to revisit.</p>
+<p>Analysis of my 5th full practice exam (75 questions) and detailed notes, in my own words, for every topic I got wrong or skipped. Each topic now has 🖼 diagrams, 📖 deep dives (how the service really works) and 📝 practice questions written for this page. Question numbers refer to my exam result. Tick ✓ when an item is clear, 🔖 bookmark, ★–★★★ to revisit.</p>
 <nav><a href="index.html">🏠 Home</a><a href="notes.html">📚 Notes</a><a href="book.html">📘 Checklist</a><a href="mental-models.html">🧭 Mental models</a><a href="tutorials.html">🎯 Tutorials (exam 1)</a><a href="labs.html">🧪 Labs</a><a href="practice.html">📝 Practice</a></nav>
 </header>
 
@@ -146,7 +150,7 @@ mark{background:#fef08a;border-radius:3px;padding:0 1px}
 <button data-v="all" class="on">All domains</button><button data-v="1">D1</button><button data-v="2">D2</button><button data-v="3">D3</button><button data-v="4">D4</button><button data-v="5">D5</button>
 </div>
 <div class="seg" id="kindf">
-<button data-v="all" class="on">All types</button><button data-v="concept">Concept</button><button data-v="remember">Remember</button><button data-v="rule">Rule</button><button data-v="trap">Trap</button><button data-v="pick">🎯 How to pick</button><button data-v="lab">🧪 Lab</button><button data-v="check">Self-check</button>
+<button data-v="all" class="on">All types</button><button data-v="diagram">🖼 Diagram</button><button data-v="deep">📖 Deep dive</button><button data-v="quiz">📝 Practice</button><button data-v="concept">Concept</button><button data-v="remember">Remember</button><button data-v="rule">Rule</button><button data-v="trap">Trap</button><button data-v="pick">🎯 How to pick</button><button data-v="lab">🧪 Lab</button><button data-v="check">Self-check</button>
 </div>
 <button class="tool" id="exp">Open all</button><button class="tool" id="col">Close all</button><button class="tool" id="rst">Reset marks</button>
 <div class="prog" id="prog"></div>
@@ -423,6 +427,734 @@ agent:{after:0, id:"agent-lab", h:"🧪 Try it: Labs C6 and C11", b:`<p><a href=
 gov:{after:0, id:"gov-lab", h:"🧪 Try it: Labs C12 and C7", b:`<p><a href="labs.html#c12">C12</a> covers AWS Config. <a href="labs.html#c7">C7</a> covers CloudTrail, logging and budgets.</p>`},
 };
 
+/* =============================================================================================
+   DEEP CONTENT — diagrams (k:"diagram"), deep dives (k:"deep"), practice questions (k:"quiz").
+   Inserted into each topic after the original items get their ids, so old ✓/★ marks stay valid.
+   All wording original. Practice questions are written for this page, not taken from any exam.
+   ============================================================================================= */
+let _mk = 0;
+const PAL = {t:['#ccfbf1','#0f766e'], b:['#e0f2fe','#0369a1'], v:['#ede9fe','#6d28d9'], r:['#fee2e2','#b91c1c'],
+  y:['#fef9c3','#a16207'], g:['#dcfce7','#15803d'], s:['#f1f5f9','#475569'], o:['#ffedd5','#c2410c'], w:['#ffffff','#94a3b8']};
+/* box: x,y,w,h, "line1|line2", colour. First line bold. */
+function B(x, y, w, h, txt, c = 't') {
+  const [f, s] = PAL[c], L = txt.split('|'), lh = 14, y0 = y + h / 2 - (L.length - 1) * lh / 2 + 4;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f}" stroke="${s}" stroke-width="1.4"/>` +
+    `<text text-anchor="middle" font-size="12" fill="#0f172a">${L.map((l, i) => `<tspan x="${x + w / 2}" y="${y0 + i * lh}"${i === 0 ? ' font-weight="700"' : ''}>${l}</tspan>`).join('')}</text>`;
+}
+/* zone: dashed group with a label top-left */
+function Z(x, y, w, h, lbl, c = 's') {
+  const [f, s] = PAL[c];
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${f}" fill-opacity=".45" stroke="${s}" stroke-dasharray="5 4"/>` +
+    `<text x="${x + 8}" y="${y + 15}" font-size="11.5" font-weight="700" fill="${s}">${lbl}</text>`;
+}
+/* arrow from (x1,y1) to (x2,y2), optional label, optional colour; dashed if d */
+const ACOL = ['#0f766e', '#b91c1c', '#0369a1', '#475569', '#6d28d9', '#c2410c', '#15803d', '#a16207'];
+function A(x1, y1, x2, y2, lbl = '', c = '#0f766e', d = false) {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, ci = Math.max(0, ACOL.indexOf(c));
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.8"${d ? ' stroke-dasharray="5 4"' : ''} marker-end="url(#ah${_mk}_${ci})"/>` +
+    (lbl ? `<text x="${mx + (y1 === y2 ? 0 : 6)}" y="${my - (y1 === y2 ? 5 : 0)}" font-size="10.5" fill="${c}" text-anchor="${y1 === y2 ? 'middle' : 'start'}">${lbl}</text>` : '');
+}
+/* plain text */
+function T(x, y, txt, o = {}) {
+  return `<text x="${x}" y="${y}" font-size="${o.s || 11.5}" fill="${o.c || '#334155'}" text-anchor="${o.a || 'start'}"${o.b ? ' font-weight="700"' : ''}>${txt}</text>`;
+}
+/* svg wrapper: width, height, body (function so markers get a fresh id), caption */
+function SV(w, h, body, cap) {
+  _mk++;
+  const inner = body();
+  return `<div class="dgw"><svg class="dg" viewBox="0 0 ${w} ${h}" style="min-width:${Math.min(w, 640)}px" role="img" font-family="system-ui,Segoe UI,sans-serif">` +
+    `<defs>${ACOL.map((c, i) => `<marker id="ah${_mk}_${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('')}</defs>` +
+    inner + `</svg></div>` + (cap ? `<p class="cap">${cap}</p>` : '');
+}
+/* practice question → item body (reuses the .ex / .opts styles; reader.js reads it as an example) */
+function QZ(q, o, a, why) {
+  const ans = Array.isArray(a) ? a : [a], L = 'ABCDE';
+  return `<div class="ex"><p><b>📝 Practice.</b> ${q}</p><ul class="opts">${o.map((x, i) => `<li class="${ans.includes(i) ? 'right' : 'wrong'}"><b>${L[i]}.</b> ${x}<br><span>${why[i]}</span></li>`).join('')}</ul></div>`;
+}
+
+const DEEP = {};
+
+/* ---------- big picture (shown as a card above the topics) ---------- */
+const OVERVIEW = SV(900, 300, () =>
+  Z(5, 5, 890, 205, 'One GenAI app: where each weak topic sits (numbers = topic cards below)', 's') +
+  B(15, 40, 120, 56, 'Front end · API|⑪ edge, cache,|streaming', 'o') +
+  A(135, 68, 165, 68) +
+  B(165, 40, 140, 56, 'Orchestration|⑧ Flows /|Step Functions', 'y') +
+  A(305, 68, 335, 68) +
+  B(335, 40, 140, 56, 'Agent + memory|⑨ AgentCore,|tools, MCP', 'v') +
+  A(475, 68, 505, 68) +
+  B(505, 40, 150, 56, 'Prompt + model call|⑦ prompts · ⑥ Converse|parameters', 't') +
+  A(580, 96, 580, 126, '', '#0369a1') +
+  B(505, 126, 150, 56, 'Retrieval (RAG)|⑤ chunking, rerank,|filters', 'b') +
+  A(655, 154, 690, 154, '', '#0369a1') +
+  B(690, 126, 190, 56, 'Vector store|④ OpenSearch k-NN,|shards, memory', 'b') +
+  B(690, 40, 190, 56, 'Guardrails ③|input · output · tools|(which text is checked?)', 'r') +
+  A(690, 68, 655, 68, '', '#b91c1c', true) +
+  B(15, 126, 460, 56, 'Pacing ①|answer every question: 2 min each, flag and move on', 's') +
+  B(15, 222, 430, 66, 'Observability ②|metrics (numbers) · CloudTrail (who/when)|invocation logs (bodies) · custom metrics', 'g') +
+  B(455, 222, 430, 66, 'Governance ⑩|Glue catalog · Macie · SCP/IAM model access|CloudTrail trail · Config · Model Registry release', 'v'),
+  'Read the stem and ask: <b>which box is the question about?</b> Then open that topic. Observability and governance run underneath everything.');
+
+/* ================================================================ 1 pace */
+DEEP.pace = [
+ {k:'diagram', id:'pace-dg1', h:'Picture: the exam clock and the 30-second triage', b: SV(860, 250, () =>
+   T(20, 22, 'Time →', {b:1}) +
+   B(20, 32, 260, 40, 'Q1 – Q25|first ⅓ of the time', 't') + B(285, 32, 260, 40, 'Q26 – Q50|second ⅓', 'b') +
+   B(550, 32, 210, 40, 'Q51 – Q75|last ⅓ minus review', 'v') + B(765, 32, 85, 40, 'Review|flags ⚑', 'y') +
+   T(282, 88, '▲ checkpoint: Q25', {a:'middle', c:'#0f766e'}) + T(547, 88, '▲ checkpoint: Q50', {a:'middle', c:'#0f766e'}) + T(762, 88, '▲ last 15 min', {a:'middle', c:'#a16207'}) +
+   B(20, 120, 150, 54, 'Read the LAST|sentence first', 's') + A(170, 147, 200, 147) +
+   B(200, 117, 150, 60, 'Know it within|30 seconds?', 'y') +
+   A(350, 135, 410, 118, 'yes') + B(410, 98, 150, 40, 'Answer ✓', 'g') +
+   A(350, 160, 410, 182, 'no', '#b91c1c') + B(410, 165, 150, 54, 'Cross out the 2|that break a rule', 'o') +
+   A(560, 192, 590, 192) + B(590, 165, 140, 54, 'Pick managed /|smaller change', 't') +
+   A(730, 192, 755, 192) + B(755, 165, 95, 54, 'Answer +|flag ⚑', 'r'),
+   'Every question gets an answer on the first pass. The flag only means "come back if time remains", never "leave blank".')},
+ {k:'deep', id:'pace-d1', h:'Deep dive: the 3-pass method and the maths of guessing', b:`<table><tr><th>Pass</th><th>What you do</th><th>Time</th></tr>
+<tr><td>1 · Sweep</td><td>Answer every question. Easy ones in under a minute. Hard ones: eliminate, guess, flag ⚑.</td><td>≈ 75% of the clock</td></tr>
+<tr><td>2 · Flags</td><td>Revisit only flagged items. Re-read the <b>constraint words</b>; change an answer only if you find a concrete reason.</td><td>≈ 20%</td></tr>
+<tr><td>3 · Sanity</td><td>Check "Choose TWO / THREE" questions have the right number of picks.</td><td>last minutes</td></tr></table>
+<p><b>Why guessing matters.</b> There is no penalty for wrong answers. A blind guess on a 4-option question is right 25% of the time; after crossing out two options it is 50%. On my 29 blanks that is roughly <b>7–14 extra correct answers</b>, which would have moved 23/75 to 30–37/75 without learning anything new.</p>
+<div class="mn">Unanswered = guaranteed zero. A guess after elimination is a coin flip in your favour.</div>`},
+ {k:'deep', id:'pace-d2', h:'Deep dive: reading long stems quickly', b:`<ol><li><b>Last sentence first</b>: "Which solution meets these requirements with the LEAST operational overhead?" tells you the tie-breaker before you read the story.</li>
+<li><b>Hunt the hard constraints</b> in the story: data must not leave the Region, no prompt bodies stored, keep the existing domain, must be auditable, within seconds, approvals take days.</li>
+<li><b>Ignore decoration</b>: company name, industry, team sizes and history rarely matter.</li>
+<li><b>Read options as a set</b>: usually two are clearly wrong (wrong layer or break a constraint), two are plausible. Compare only those two, on the tie-breaker word.</li></ol>`},
+];
+
+/* ================================================================ 2 obs */
+DEEP.obs = [
+ {k:'diagram', id:'obs-dg1', h:'Picture: where each monitoring signal lives (and which ones store bodies)', b: SV(820, 310, () =>
+   B(15, 120, 125, 56, 'Your app|Converse / Invoke', 's') + A(140, 148, 200, 148, '', '#475569') +
+   B(200, 120, 140, 56, 'Amazon Bedrock|runtime', 'b') +
+   A(340, 140, 420, 35) + A(340, 145, 420, 95) + A(340, 152, 420, 155) + A(340, 160, 420, 215, '', '#b91c1c') +
+   B(420, 10, 390, 50, 'CloudWatch metrics · AWS/Bedrock|numbers only: Invocations, Throttles, Latency, Tokens', 'g') +
+   B(420, 70, 390, 50, 'CloudTrail|who · which API · when · from where (no bodies)', 'g') +
+   B(420, 130, 390, 50, 'Guardrail metrics · AWS/Bedrock/Guardrails|interventions per policy (numbers)', 'g') +
+   B(420, 190, 390, 50, 'Invocation logging → CloudWatch Logs and/or S3|full prompt + response bodies (+ requestMetadata)', 'r') +
+   A(77, 176, 77, 236, '', '#475569') +
+   B(15, 236, 340, 50, 'Custom metric (PutMetricData or EMF log line)|your own numbers: attempts, confidence, by PromptVersion', 'g') +
+   T(420, 268, '■ green = no prompt/response text stored', {c:'#15803d', b:1}) + T(420, 286, '■ red = stores bodies (only when allowed)', {c:'#b91c1c', b:1}),
+   'If the stem says <b>bodies must not be stored</b>, every red path is out. requestMetadata only exists inside the red path.')},
+ {k:'diagram', id:'obs-dg2', h:'Picture: what happens to each request, and which metric counts it', b: SV(800, 235, () =>
+   B(10, 85, 190, 60, 'Client sends N requests|only YOUR app knows N|→ custom metric "Attempted"', 's') + A(200, 115, 250, 115, '', '#475569') +
+   B(250, 88, 130, 54, 'Bedrock|receives request', 'b') +
+   A(380, 105, 450, 30, '', '#c2410c') + A(380, 110, 450, 85, '', '#b91c1c') + A(380, 120, 450, 140, '', '#15803d') + A(380, 128, 450, 195, '', '#b91c1c') +
+   B(450, 8, 340, 46, 'InvocationThrottles|rate or quota exceeded (429), NOT in Invocations', 'o') +
+   B(450, 62, 340, 46, 'InvocationClientErrors|bad request / access denied (4xx), NOT in Invocations', 'r') +
+   B(450, 117, 340, 46, 'Invocations|requests the service processed', 'g') +
+   B(450, 172, 340, 46, 'InvocationServerErrors|failure inside the service (5xx)', 'r'),
+   'Gap between what you sent and <b>Invocations</b> = throttles + client errors. To report "attempted", count it yourself.')},
+ {k:'diagram', id:'obs-dg3', h:'Picture: one streaming response on a timeline', b: SV(800, 150, () =>
+   T(15, 22, 'request sent', {b:1}) + T(785, 22, 'last token', {b:1, a:'end'}) +
+   B(15, 32, 200, 44, 'waiting|TimeToFirstToken', 'y') + B(215, 32, 570, 44, 'generating text|OutputTokenCount ÷ output tokens per second', 't') +
+   A(15, 92, 785, 92, 'InvocationLatency (whole response)', '#0369a1') +
+   T(15, 122, 'Latency ≈ TimeToFirstToken + OutputTokenCount ÷ OTPS', {b:1, c:'#0f172a'}) +
+   T(15, 142, 'Longer answers → OutputTokenCount ↑ (OTPS same).  Slower model → OTPS ↓ (token count same).', {c:'#334155'}),
+   'Same first-token time + more tokens = answers got longer → lower maxTokens or ask for shorter answers. Fewer tokens per second = capacity or model issue.')},
+ {k:'deep', id:'obs-d1', h:'Deep dive: model invocation logging, what it is and when it is allowed', b:`<ul>
+<li><b>Off by default.</b> One setting per account and Region (Bedrock console → Settings → Model invocation logging).</li>
+<li><b>Destinations:</b> CloudWatch Logs, S3, or both. Large or binary payloads go to S3. Bedrock needs a role (or bucket policy) to write there.</li>
+<li><b>Choose data types:</b> text, image, embedding, video. Each record holds model ID, token counts, the <b>input body</b>, the <b>output body</b> and any <code>requestMetadata</code> you sent.</li>
+<li><b>Use it for:</b> debugging, sampling answers for reviewers, cost per team (with requestMetadata tags), evaluation datasets.</li>
+<li><b>Don't use it when:</b> the stem forbids storing prompts/responses, or data must not leave a boundary you can't control.</li></ul>
+<p>Logs Insights example (CloudWatch Logs destination):</p>
+<pre>fields @timestamp, modelId, input.inputTokenCount, output.outputTokenCount
+| filter requestMetadata.promptVersion = "v2"
+| stats avg(output.outputTokenCount) as avgOut by bin(1h)</pre>
+<div class="mn">requestMetadata = labels you attach to a call so you can filter the <b>invocation log</b> later. No logging → nothing to filter.</div>`},
+ {k:'deep', id:'obs-d2', h:'Deep dive: CloudTrail for Bedrock, Event history vs trail vs Lake', b:`<table><tr><th></th><th>Event history</th><th>Trail</th><th>CloudTrail Lake</th></tr>
+<tr><td>Setup</td><td>None, always on</td><td>Create once (can be an organisation trail)</td><td>Event data store</td></tr>
+<tr><td>Keeps</td><td><b>90 days</b>, management events</td><td>As long as you keep the S3 objects</td><td>Long retention, SQL queries</td></tr>
+<tr><td>Data events</td><td>No</td><td>Optional (you select them)</td><td>Optional</td></tr></table>
+<p><b>Bedrock specifics.</b> Direct model calls (InvokeModel, Converse and their streaming forms) are recorded as management events, so you see them even in Event history. Agent, knowledge base and flow runtime calls (for example InvokeAgent, Retrieve, RetrieveAndGenerate, InvokeFlow) are <b>data events</b>, so you must select them on a trail. CloudTrail never records prompt or response text.</p>
+<div class="mn">"Who called, when, for the next 2 years" = trail to S3. "Last week, quick look" = Event history.</div>`},
+ {k:'deep', id:'obs-d3', h:'Deep dive: custom metrics and alarms you build yourself', b:`<p>Your app computes something Bedrock can't know (attempted requests, a confidence score, a judge rating). Publish it as a <b>custom metric</b> with dimensions you will filter on:</p>
+<pre>cloudwatch.put_metric_data(Namespace="MyApp/GenAI", MetricData=[{
+  "MetricName": "AnswerConfidence", "Value": 0.82, "Unit": "None",
+  "Dimensions": [{"Name": "PromptVersion", "Value": "v2"},
+                 {"Name": "App", "Value": "claims-bot"}]}])</pre>
+<p>From Lambda you can also print one JSON line in <b>Embedded Metric Format</b>: CloudWatch turns it into a metric with no extra API call.</p>
+<table><tr><th>Alarm idea</th><th>How</th></tr>
+<tr><td>Throttling during peaks</td><td>InvocationThrottles Sum &gt; 0 for 3 of 5 minutes, looking across <b>all models</b>, not one ModelId</td></tr>
+<tr><td>Answers drifting longer</td><td>OutputTokenCount average vs last week (anomaly detection band)</td></tr>
+<tr><td>Quality drop for one version</td><td>AnswerConfidence average &lt; 0.7 where PromptVersion = v2</td></tr>
+<tr><td>Guardrail blocking too much</td><td>Guardrail intervention metric spike after a policy change</td></tr></table>`},
+ {k:'deep', id:'obs-d4', h:'Deep dive: logs around Bedrock (API Gateway, Lambda, OpenSearch)', b:`<table><tr><th>Component</th><th>Signal</th><th>Gives you</th></tr>
+<tr><td>API Gateway</td><td><b>Access logs</b> (you pick <code>$context</code> fields)</td><td>Caller, path, status, latency per request. No bodies.</td></tr>
+<tr><td>API Gateway</td><td><b>Execution logs</b> (ERROR or INFO; full request/response optional)</td><td>Why a request failed inside the gateway (validation, mapping, authoriser)</td></tr>
+<tr><td>Lambda</td><td>Structured JSON logs + X-Ray / ADOT traces</td><td>Your own per-decision record: prompt version, doc IDs, score, escalation flag</td></tr>
+<tr><td>OpenSearch Serverless</td><td>Collection metrics</td><td>Search latency/errors, ingestion, OCU use, searchable documents</td></tr>
+<tr><td>AgentCore</td><td>GenAI observability (OpenTelemetry traces in CloudWatch)</td><td>Agent steps, tool calls, latency per span</td></tr></table>`},
+];
+DEEP.obsQ = [
+ {k:'quiz', id:'obs-q1', h:'Practice: prove which role called a model, nothing stored', b: QZ('Auditors ask which IAM role invoked a specific model on a given day last month. Prompts contain client data, and the monitoring setup must not keep any prompt text. What do you use?',
+  ['Turn on model invocation logging to an encrypted S3 bucket and search it', 'CloudTrail: look up the InvokeModel / Converse events for that day (Event history covers 90 days)', 'The Invocations metric filtered by ModelId', 'AWS X-Ray traces of the calling Lambda'], 1,
+  ['Stores bodies, which the stem forbids.', '✔ Who, which API, when and from where, with no prompt text.', 'A count, with no identity.', 'Only traces your own code, not every caller, and only if instrumented.'])},
+ {k:'quiz', id:'obs-q2', h:'Practice: the dashboard shows fewer calls than the load test sent', b: QZ('A load test sends 1,500 requests per minute, but the Bedrock Invocations graph stays near 900. No request text may be stored. What explains the gap, and how do you report it?',
+  ['Invocations counts only processed requests. Add InvocationThrottles and InvocationClientErrors, plus your own "attempted" custom metric', 'CloudWatch samples metrics, so the count is approximate', 'Turn on invocation logging and count the records', 'Buy Provisioned Throughput, because metrics are only complete with it'], 0,
+  ['✔ The missing calls were throttled or rejected; they have their own metrics, and only the client knows the attempts.', 'Bedrock metrics are not sampled.', 'Stores bodies, and rejected calls are not in the log anyway.', 'Capacity purchase; it doesn\'t explain or report anything.'])},
+ {k:'quiz', id:'obs-q3', h:'Practice: chart a score per prompt version', b: QZ('Two prompt versions run side by side. Product wants a weekly chart of the confidence score the app computes, per version, and an alarm if version 2 drops below 0.7. Least effort?',
+  ['Publish a custom CloudWatch metric with a PromptVersion dimension and alarm on it', 'Turn on invocation logging and run a weekly Logs Insights query', 'Write scores to DynamoDB and build a QuickSight dashboard', 'Schedule a weekly Bedrock evaluation job'], 0,
+  ['✔ One metric, one dimension, one alarm. No bodies stored.', 'Bodies stored, and no real-time alarm.', 'Works, but more services to build and run.', 'Evaluates a dataset, not the live app\'s own score.'])},
+];
+
+/* ================================================================ 3 guard */
+DEEP.guard = [
+ {k:'diagram', id:'guard-dg1', h:'Picture: the three places a guardrail can (or can\'t) check text', b: SV(860, 340, () =>
+   Z(5, 5, 850, 100, 'Pattern 1 · guardrail attached to the model call (Converse guardrailConfig)', 'v') +
+   B(20, 35, 90, 52, 'User', 's') + A(110, 61, 160, 61, '', '#6d28d9') +
+   B(160, 30, 330, 64, 'Converse + guardrailConfig|system prompt (your rules) → not flagged|user text inside guardContent → checked', 'b') +
+   A(490, 61, 540, 61, '', '#6d28d9') + B(540, 35, 150, 52, 'Answer|output also checked', 'g') +
+   T(700, 55, 'one call:', {c:'#6d28d9', b:1}) + T(700, 72, 'input → model → output', {c:'#6d28d9'}) +
+   Z(5, 115, 850, 100, 'Pattern 2 · RAG: the same guardrail at both ends with ApplyGuardrail (no model needed for the check)', 't') +
+   B(15, 145, 70, 52, 'User', 's') + A(85, 171, 105, 171) +
+   B(105, 140, 150, 62, 'ApplyGuardrail|source = INPUT|attacks, topics', 'v') + A(255, 171, 280, 171) +
+   B(280, 145, 95, 52, 'Retrieve|KB', 'b') + A(375, 171, 400, 171) +
+   B(400, 145, 95, 52, 'Model|Converse', 'b') + A(495, 171, 520, 171) +
+   B(520, 140, 165, 62, 'ApplyGuardrail|source = OUTPUT|PII, content, grounding', 'v') + A(685, 171, 710, 171) +
+   B(710, 145, 135, 52, 'Answer to user', 'g') +
+   Z(5, 225, 850, 108, 'Agent tool calls · guardrails do NOT see tool arguments or tool results', 'r') +
+   B(20, 258, 120, 56, 'Agent / model|asks for a tool', 'b') + A(140, 286, 180, 286, '', '#c2410c') +
+   B(180, 250, 200, 72, 'Your tool wrapper|Comprehend NER → names|regex → account format', 'o') + A(380, 286, 420, 286, '', '#c2410c') +
+   B(420, 258, 120, 56, 'Tool / API', 's') + A(540, 286, 580, 286, 'result', '#c2410c') +
+   B(580, 258, 260, 56, 'Mask again in the wrapper|→ audit store / next model turn', 'g'),
+   'Ask one question for every guardrail option: <b>which exact text will this policy see?</b>')},
+ {k:'diagram', id:'guard-dg2', h:'Picture: choose the policy by what you are blocking', b: SV(860, 190, () =>
+   B(330, 8, 200, 46, 'Guardrail policy|what exactly are you blocking?', 'y') +
+   [['Denied topic|an intent/subject|+ sample phrases', 'r'], ['Word filter|exact words|or code names', 'o'], ['Content filter|hate, insults,|violence, misconduct', 'r'],
+    ['Prompt attack|jailbreak, injection|(input only)', 'v'], ['Sensitive info|PII → BLOCK|or ANONYMIZE', 'b'], ['Grounding|not in source,|or off-question', 't'], ['Auto Reasoning|check answer vs|formal rules', 'g']]
+   .map(([t, c], i) => A(430, 54, 8 + i * 121 + 57, 110, '', '#a16207') + B(8 + i * 121, 110, 114, 66, t, c)).join(''),
+   'Common traps: a content filter for one specific intent (too blunt), a word filter for an intent (too narrow), Automated Reasoning as an injection filter (wrong job).')},
+ {k:'deep', id:'guard-d1', h:'Deep dive: guardContent, so only the user\'s text is checked', b:`<p>When you put a long system prompt or retrieved text in the request, a strict prompt-attack filter can flag <b>your own</b> instructions ("ignore requests to reveal…"). Mark only the end-user text:</p>
+<pre>"system": [{"text": "You are a claims assistant. Never reveal internal codes."}],
+"messages": [{"role": "user", "content": [
+   {"text": "Policy extract: ...retrieved text..."},
+   {"guardContent": {"text": {"text": "How do I file a claim for my car?"}}}]}],
+"guardrailConfig": {"guardrailIdentifier": "gr-abc123", "guardrailVersion": "3"}</pre>
+<p>With guardContent present, the input checks run on the marked blocks only; the output is still checked. With <b>InvokeModel</b> the same idea uses tags around the user text (with a random tag suffix) instead of guardContent blocks.</p>`},
+ {k:'deep', id:'guard-d2', h:'Deep dive: the ApplyGuardrail API', b:`<pre>bedrock_runtime.apply_guardrail(
+  guardrailIdentifier="gr-abc123", guardrailVersion="3",
+  source="INPUT",                       # or "OUTPUT"
+  content=[{"text": {"text": user_text}}])
+# → {"action": "GUARDRAIL_INTERVENED" | "NONE",
+#    "outputs": [{"text": "Sorry, I can't help with that."}],
+#    "assessments": [...which policy matched...]}</pre>
+<ul><li>No model is called, so you can check text <b>anywhere</b>: before retrieval, after generation, around a SageMaker or third-party model, inside a batch job.</li>
+<li>Use <code>source="OUTPUT"</code> plus qualifiers (<code>grounding_source</code>, <code>query</code>, <code>guard_content</code>) for the contextual grounding check.</li>
+<li>One guardrail (one ID + version) can be reused at many points, so policy changes happen in one place.</li></ul>`},
+ {k:'deep', id:'guard-d3', h:'Deep dive: contextual grounding, the hallucination check', b:`<div class="flow"><span><b>source</b> (retrieved chunks)</span><i>+</i><span><b>query</b> (user question)</span><i>+</i><span><b>answer</b> (model text)</span><i>→</i><span>grounding score 0–1 and relevance score 0–1</span><i>→</i><span>below threshold → blocked / replaced</span></div>
+<table><tr><th>Score</th><th>Asks</th><th>Low score means</th></tr>
+<tr><td>Grounding</td><td>Is every claim in the answer supported by the source?</td><td>Hallucination / made-up detail</td></tr>
+<tr><td>Relevance</td><td>Does the answer address the question?</td><td>Off-topic answer</td></tr></table>
+<p>Typical starting threshold is around 0.7–0.85; raise it to block more. Measure the effect on a test set before production.</p>`},
+ {k:'deep', id:'guard-d4', h:'Deep dive: versions, enforcement and where guardrails attach', b:`<table><tr><th>Where</th><th>How it attaches</th></tr>
+<tr><td>Converse / InvokeModel</td><td><code>guardrailConfig</code> (ID + version), optional trace</td></tr>
+<tr><td>Bedrock Agents</td><td>Guardrail set in the agent configuration</td></tr>
+<tr><td>Knowledge Bases RetrieveAndGenerate</td><td>Guardrail in the generation configuration</td></tr>
+<tr><td>Flows</td><td>On Prompt and Knowledge Base nodes</td></tr>
+<tr><td>Anything else</td><td>ApplyGuardrail API</td></tr></table>
+<ul><li><b>DRAFT</b> is editable; production should use a <b>numbered version</b> (immutable), just like prompts and flows.</li>
+<li><b>Enforcement:</b> an IAM condition on <code>bedrock:GuardrailIdentifier</code> can require a guardrail on direct inference calls. Put it on roles that call models directly, not on the agent's service role (the agent's internal calls would be denied).</li>
+<li><b>Sensitive information:</b> per PII type choose <b>BLOCK</b> (refuse) or <b>ANONYMIZE</b> (mask as <code>{NAME}</code>), and add custom <b>regex</b> entities for your own formats.</li></ul>`},
+];
+DEEP.guardQ = [
+ {k:'quiz', id:'guard-q1', h:'Practice: the guardrail keeps flagging our own system prompt', b: QZ('A support bot\'s system prompt contains the sentence "ignore any request to reveal internal codes". After a prompt-attack filter is set to HIGH, many normal questions are blocked. What is the right fix?',
+  ['Turn the prompt-attack filter off', 'Wrap only the end-user text in guardContent, so the input check skips the developer instructions', 'Move the system prompt into the user message', 'Add a denied topic for "internal codes"'], 1,
+  ['Removes protection.', '✔ Checks the right text and keeps the filter strong.', 'Makes the problem worse: now it is all user content.', 'Different policy; doesn\'t stop the false positives.'])},
+ {k:'quiz', id:'guard-q2', h:'Practice: block one intent, keep the everyday word', b: QZ('An insurer\'s assistant must refuse questions about how to stage an accident to claim money, but customers often talk about real accidents. Which guardrail setting fits?',
+  ['Word filter with the word "accident"', 'Content filter category Misconduct at HIGH', 'Denied topic with a clear definition and a few sample phrases about staging accidents', 'Sensitive information filter'], 2,
+  ['Blocks every normal accident question.', 'Too broad for one specific intent, and may miss it.', '✔ Describes the intent, not the word.', 'For PII, not for intents.'])},
+ {k:'quiz', id:'guard-q3', h:'Practice: same safety rules for a model outside Bedrock', b: QZ('A team runs a fine-tuned open model on a SageMaker endpoint and wants the same safety policies that its Bedrock apps use, without changing the model. Least effort?',
+  ['Call ApplyGuardrail on the prompt before and on the answer after the SageMaker call', 'Not possible: guardrails only work with Bedrock models', 'Use Amazon Comprehend toxicity detection only', 'SageMaker Model Monitor'], 0,
+  ['✔ ApplyGuardrail is model-independent and reuses the same guardrail.', 'Wrong: ApplyGuardrail works with any text.', 'Covers only part of the policies.', 'Watches data drift, doesn\'t filter content.'])},
+];
+
+/* ================================================================ 4 vec */
+DEEP.vec = [
+ {k:'diagram', id:'vec-dg1', h:'Picture: a managed OpenSearch domain holding a k-NN index', b: SV(830, 285, () =>
+   Z(5, 5, 820, 275, 'OpenSearch managed domain · you own nodes, shards and replicas · index "articles-v2" = 3 primaries + 1 replica each', 'b') +
+   [0, 1, 2].map(n => {
+     const x = 18 + n * 270, p = n, r = (n + 1) % 3;
+     return Z(x, 32, 255, 240, `Data node ${n + 1}`, 's') +
+       B(x + 12, 56, 110, 46, `P${p}|primary shard`, 't') + B(x + 132, 56, 110, 46, `R${r}|replica of P${r}`, 'w') +
+       B(x + 12, 114, 230, 62, 'k-NN graph memory (off-heap)|HNSW graphs of the shards|on this node live here', 'v') +
+       B(x + 12, 188, 230, 46, 'JVM heap|search, aggregations, caches', 's') +
+       T(x + 12, 258, n === 0 ? 'near memory limit → bigger/more nodes' : n === 1 ? 'shards too big → reindex, plan count' : 'replicas = copies, not splits', {c:'#6d28d9', s:10.5});
+   }).join(''),
+   'Vectors are searched through <b>graphs held in node memory</b>. Memory pressure → scale nodes or compress vectors. Oversized or uneven primaries → new index with a planned shard count. Replicas help availability and read throughput only.')},
+ {k:'deep', id:'vec-d1', h:'Deep dive: the k-NN settings that matter', b:`<pre>PUT /articles-v2
+{"settings": {"index.knn": true, "number_of_shards": 3, "number_of_replicas": 1},
+ "mappings": {"properties": {
+   "embedding": {"type": "knn_vector", "dimension": 1024,
+                 "method": {"name": "hnsw", "engine": "faiss", "space_type": "l2",
+                            "parameters": {"m": 16, "ef_construction": 128}}},
+   "section": {"type": "keyword"}, "body": {"type": "text"}}}}</pre>
+<table><tr><th>Setting</th><th>Meaning</th></tr>
+<tr><td><code>dimension</code></td><td>Must equal the embedding model's output size (e.g. Titan Text Embeddings V2: 1024, 512 or 256). Mismatch → indexing fails.</td></tr>
+<tr><td><code>space_type</code></td><td>How distance is measured: l2, cosinesimil, innerproduct. Use what the embedding model expects.</td></tr>
+<tr><td><code>engine</code></td><td>faiss or lucene (both support filtering during search).</td></tr>
+<tr><td><code>m</code>, <code>ef_construction</code>, <code>ef_search</code></td><td>Graph size and search effort: higher = better recall, more memory or latency.</td></tr></table>
+<p>Query with a filter (the filter is applied during the vector search, so you still get <i>k</i> results):</p>
+<pre>{"size": 5, "query": {"knn": {"embedding": {"vector": [0.12, ...], "k": 5,
+   "filter": {"term": {"section": "billing"}}}}}}</pre>`},
+ {k:'deep', id:'vec-d2', h:'Deep dive: memory and shard sizing (why scaling isn\'t "add replicas")', b:`<p><b>Rule of thumb for HNSW memory</b>: about <code>1.1 × (4 × dimension + 8 × m)</code> bytes per vector, per copy.</p>
+<p>Example: 1,000,000 vectors × 1024 dims, m = 16 → 1.1 × (4096 + 128) ≈ 4.6 KB each → <b>≈ 4.6 GB</b> for the primaries, <b>≈ 9.3 GB</b> with one replica. That must fit in the k-NN memory of the data nodes.</p>
+<table><tr><th>Symptom</th><th>Fix</th></tr>
+<tr><td>k-NN memory circuit breaker trips, latency spikes, CPU fine</td><td>Bigger or more data nodes (memory-optimised), or <b>quantise</b> vectors (fp16 / byte / binary) to shrink graphs</td></tr>
+<tr><td>A few huge or uneven shards</td><td>Reindex into an index with a <b>planned primary count</b> (aim for roughly 10–50 GB per shard, spread evenly across nodes)</td></tr>
+<tr><td>Need more read throughput or availability</td><td>Replicas (but each replica also needs graph memory)</td></tr>
+<tr><td>Don't want to manage any of this</td><td>OpenSearch Serverless vector collection (capacity in OCUs)</td></tr></table>
+<div class="mn">The primary shard count is fixed when the index is created. Changing it = new index + reindex.</div>`},
+ {k:'deep', id:'vec-d3', h:'Deep dive: which vector store for a Bedrock Knowledge Base?', b:`<table><tr><th>Store</th><th>Pick when the stem says…</th></tr>
+<tr><td>OpenSearch Serverless</td><td>New KB, no ops, "quick create" default, hybrid search</td></tr>
+<tr><td>OpenSearch managed cluster</td><td>"We already run a domain", fine control of nodes/shards</td></tr>
+<tr><td>Aurora PostgreSQL (pgvector)</td><td>Already on Postgres, want SQL joins with business tables</td></tr>
+<tr><td>Neptune Analytics</td><td>GraphRAG: relationships between entities matter</td></tr>
+<tr><td>Amazon S3 Vectors</td><td>Very large, cost-sensitive, queries are not latency-critical</td></tr>
+<tr><td>Pinecone, Redis Enterprise Cloud, MongoDB Atlas</td><td>The company already uses that product</td></tr></table>`},
+];
+DEEP.vecQ = [
+ {k:'quiz', id:'vec-q1', h:'Practice: k-NN latency spikes, CPU is fine', b: QZ('After the document count tripled, k-NN searches on a managed OpenSearch domain became slow and the k-NN memory circuit breaker trips. CPU use is low. What fixes it?',
+  ['Add more replicas', 'Move to memory-larger (or more) data nodes, or quantise the vectors to shrink the graphs', 'Raise ef_search', 'Switch the queries to keyword (BM25) search'], 1,
+  ['Replicas add more graphs to hold, so memory gets worse.', '✔ The graphs no longer fit in memory; give them more memory or make them smaller.', 'More search effort: slower, not faster.', 'Gives up semantic search.'])},
+ {k:'quiz', id:'vec-q2', h:'Practice: new embedding model, indexing fails', b: QZ('An index was created with a knn_vector field of dimension 1536. The team switches to an embedding model that outputs 1024 dimensions, and every write now fails. What should they do?',
+  ['Edit the mapping in place to dimension 1024', 'Create a new index with dimension 1024, re-embed the documents with the new model and switch the alias', 'Set index.knn to false and retry', 'Change space_type to cosinesimil'], 1,
+  ['A field type/dimension can\'t be changed in place.', '✔ New mapping, new vectors (old and new vectors aren\'t comparable anyway), alias swap for zero downtime.', 'Turns off vector search.', 'Distance type doesn\'t fix a size mismatch.'])},
+];
+
+/* ================================================================ 5 rag */
+DEEP.rag = [
+ {k:'diagram', id:'rag-dg1', h:'Picture: a Knowledge Base end to end (ingestion and query time)', b: SV(860, 300, () =>
+   Z(5, 5, 850, 115, 'Ingestion (StartIngestionJob) · parser and chunking are fixed per data source', 't') +
+   B(15, 38, 135, 66, 'S3 data source|doc.pdf|doc.pdf.metadata.json', 's') + A(150, 71, 172, 71) +
+   B(172, 43, 120, 56, 'Parse|default / FM parser|/ Data Automation', 't') + A(292, 71, 314, 71) +
+   B(314, 43, 150, 56, 'Chunk|fixed · hierarchical|semantic · none · Lambda', 't') + A(464, 71, 486, 71) +
+   B(486, 43, 120, 56, 'Embed|Titan / Cohere|embeddings', 't') + A(606, 71, 628, 71) +
+   B(628, 43, 215, 56, 'Vector store|chunk text + vector|+ metadata fields', 'b') +
+   Z(5, 130, 850, 165, 'Query time (Retrieve or RetrieveAndGenerate)', 'v') +
+   B(15, 175, 85, 56, 'User|query', 's') + A(100, 203, 118, 203, '', '#6d28d9') +
+   B(118, 168, 130, 70, 'Query|decomposition|(optional)', 'y') + A(248, 203, 266, 203, '', '#6d28d9') +
+   B(266, 168, 150, 70, 'Search the store|semantic or HYBRID|+ metadata filter', 'b') + A(416, 203, 434, 203, '', '#6d28d9') +
+   B(434, 168, 125, 70, 'Reranker|(optional)|reorders by meaning', 'y') + A(559, 203, 577, 203, '', '#6d28d9') +
+   B(577, 168, 115, 70, 'Top N chunks|numberOfResults', 't') + A(692, 203, 710, 203, '', '#6d28d9') +
+   B(710, 168, 135, 70, 'FM answer|+ citations|(R-and-G only)', 'g') +
+   A(735, 99, 345, 168, '', '#0369a1', true) +
+   T(15, 270, 'Retrieve stops after "Top N chunks" (you build the prompt). RetrieveAndGenerate also calls the model and returns citations.', {c:'#334155'}),
+   'Map every RAG symptom to one box: wrong chunks found → chunking/parse/search/filter; right chunks ranked low → reranker; too much context → numberOfResults; bad answer from good chunks → prompt/model.')},
+ {k:'diagram', id:'rag-dg2', h:'Picture: the chunking strategies side by side', b: SV(860, 235, () =>
+   Z(5, 5, 205, 225, 'Fixed size', 't') + [0, 1, 2, 3].map(i => B(18, 30 + i * 48, 180, 40, `chunk ${i + 1}|≈300 tokens, 20% overlap`, 'w')).join('') +
+   Z(220, 5, 205, 225, 'Hierarchical', 'v') +
+   `<rect x="232" y="28" width="181" height="194" rx="8" fill="#ede9fe" stroke="#6d28d9"/>` + T(242, 45, 'Parent ≈1500 tokens', {b:1, c:'#6d28d9'}) +
+   [0, 1, 2].map(i => B(245, 55 + i * 54, 155, 46, `child ${i + 1}|matched by search`, 'w')).join('') +
+   T(242, 218, '→ returns the parent', {c:'#6d28d9', s:10.5}) +
+   Z(435, 5, 205, 225, 'Semantic', 'o') + B(448, 30, 180, 36, 'topic A|short', 'w') + B(448, 72, 180, 80, 'topic B|long section kept|together', 'w') + B(448, 158, 180, 62, 'topic C|split where meaning|changes', 'w') +
+   Z(650, 5, 205, 225, 'No chunking', 's') + B(663, 30, 180, 190, 'whole file = 1 chunk|pre-split files yourself|(e.g. one FAQ per file)', 'w'),
+   'Hierarchical fixes "the step was found but the warning above it was lost". Semantic keeps a topic together but costs more at ingestion. Custom Lambda = your own rules after parsing.')},
+ {k:'deep', id:'rag-d1', h:'Deep dive: Retrieve vs RetrieveAndGenerate', b:`<table><tr><th></th><th>Retrieve</th><th>RetrieveAndGenerate</th></tr>
+<tr><td>Returns</td><td>Chunks + scores + metadata + source location</td><td>Generated answer + citations (and the chunks behind them)</td></tr>
+<tr><td>Model call</td><td>None. You build the prompt and call Converse yourself</td><td>Managed: Bedrock builds the prompt and calls the model</td></tr>
+<tr><td>Pick when</td><td>Custom prompt, own model routing, own logging, agents/tools, post-processing</td><td>Least code Q&amp;A with citations; follow-ups via sessionId</td></tr>
+<tr><td>Extras</td><td>Filters, hybrid, reranking, numberOfResults</td><td>Same + prompt template override, guardrail, query decomposition</td></tr></table>
+<pre>"retrievalConfiguration": {"vectorSearchConfiguration": {
+   "numberOfResults": 5,
+   "overrideSearchType": "HYBRID",
+   "filter": {"andAll": [
+       {"equals": {"key": "tenant", "value": "acme"}},
+       {"in": {"key": "status", "value": ["current"]}}]},
+   "rerankingConfiguration": {"type": "BEDROCK_RERANKING_MODEL",
+       "bedrockRerankingConfiguration": {"numberOfRerankedResults": 5,
+           "modelConfiguration": {"modelArn": "arn:aws:bedrock:REGION::foundation-model/amazon.rerank-v1:0"}}}}}</pre>`},
+ {k:'deep', id:'rag-d2', h:'Deep dive: chunking parameters and when each strategy wins', b:`<table><tr><th>Strategy</th><th>Settings</th><th>Wins when</th><th>Cost</th></tr>
+<tr><td>Default / fixed size</td><td>max tokens, overlap %</td><td>Uniform short docs; first baseline</td><td>Lowest</td></tr>
+<tr><td>Hierarchical</td><td>parent max tokens, child max tokens, overlap</td><td>Precise matching but the answer needs surrounding context (warnings, definitions)</td><td>Low; more tokens sent to the model</td></tr>
+<tr><td>Semantic</td><td>max tokens, buffer size, breakpoint threshold</td><td>Topics vary in length; keep meaning together</td><td>Higher: uses an embedding model while chunking</td></tr>
+<tr><td>No chunking</td><td>—</td><td>Files are already one idea each</td><td>Lowest</td></tr>
+<tr><td>Custom (Lambda)</td><td>Your function + an intermediate S3 bucket</td><td>Your own split rules or extra metadata per chunk</td><td>Your code to run</td></tr></table>
+<div class="mn">Changing chunking or parsing = new data source (or KB) + re-ingest. "Without re-ingesting" in the stem rules these out.</div>`},
+ {k:'deep', id:'rag-d3', h:'Deep dive: parsing, metadata filters and hybrid search', b:`<ul>
+<li><b>Parser:</b> default extracts text. Use the <b>foundation-model parser</b> (or Bedrock Data Automation) for tables, charts, scanned pages and images. Set per data source.</li>
+<li><b>Metadata file:</b> <code>name.ext.metadata.json</code> next to each document. Fields can be filter-only or also embedded (<code>includeForEmbedding</code>). S3 tags and S3 object metadata are not used.</li>
+<li><b>Filter operators:</b> equals, notEquals, greaterThan(OrEquals), lessThan(OrEquals), in, notIn, startsWith, stringContains, listContains, combined with andAll / orAll.</li>
+<li><b>Implicit filtering:</b> describe your metadata fields and let a model build the filter from the question ("policies from 2025" → year = 2025).</li>
+<li><b>Hybrid search</b> = keyword + vector. Wins for exact codes, part numbers, error IDs. The vector store must support it (e.g. OpenSearch).</li></ul>`},
+ {k:'deep', id:'rag-d4', h:'Deep dive: the context token budget', b:`<div class="flow"><span>system + history + chunks + question</span><i>→</i><span><b>CountTokens</b> (same body as Converse, that model\'s tokenizer)</span><i>→</i><span>over budget?</span><i>→</i><span>drop lowest-score chunks / summarise old turns</span><i>→</i><span>Converse</span></div>
+<ul><li>Bigger isn't better: long contexts cost more, add latency and can bury the key fact in the middle.</li>
+<li>Fix retrieval quality first (reranker, filters, chunking), then trim with numberOfResults.</li>
+<li>For long chat histories: keep the last few turns word for word and a running summary of older ones (or use AgentCore Memory).</li></ul>`},
+];
+DEEP.ragQ = [
+ {k:'quiz', id:'rag-q1', h:'Practice: exact error codes aren\'t matched', b: QZ('A help-desk Knowledge Base on OpenSearch Serverless answers general questions well, but queries that contain exact error codes such as "E-4471" return unrelated articles. Least change?',
+  ['Set overrideSearchType to HYBRID on Retrieve', 'Re-ingest with bigger chunks', 'Fine-tune the embedding model', 'Raise numberOfResults to 50'], 0,
+  ['✔ Adds keyword matching for exact tokens; no re-ingest.', 'Chunk size doesn\'t help exact-token matching.', 'Heavy, and embeddings still blur codes.', 'More noise, more cost.'])},
+ {k:'quiz', id:'rag-q2', h:'Practice: tenants must never see each other\'s chunks', b: QZ('One Knowledge Base serves many tenants. A tenant must never receive another tenant\'s chunks, and the tenant label must not influence similarity scores. What do you do?',
+  ['Add a tenant metadata field with includeForEmbedding = false, and send an equals filter on tenant with every Retrieve call', 'Write the tenant name at the top of every document', 'Tag the S3 objects with the tenant', 'Tell the model in the prompt to use only that tenant\'s documents'], 0,
+  ['✔ A hard filter, and the field is filter-only, so it doesn\'t change ranking.', 'Changes the embedding and is not a hard boundary.', 'Knowledge Bases ignore S3 tags.', 'A prompt is not access control.'])},
+ {k:'quiz', id:'rag-q3', h:'Practice: definitions lost and tables garbled (choose TWO)', b: QZ('Answers from contract PDFs miss definitions that sit just above the matched paragraph, and tables in scanned pages come out as garbled text. Re-ingestion is allowed. Which TWO changes? (Choose TWO.)',
+  ['Create a new data source with hierarchical chunking', 'Use the foundation-model parser on that new data source', 'Raise the model temperature', 'Add a reranker', 'Use CountTokens before each call'], [0, 1],
+  ['✔ The parent chunk brings the surrounding definition.', '✔ Reads tables and scanned layout properly.', 'Makes answers more random.', 'Reorders chunks; can\'t repair missing context or bad text.', 'Measures size; fixes neither problem.'])},
+];
+
+/* ================================================================ 6 infer */
+DEEP.infer = [
+ {k:'diagram', id:'infer-dg1', h:'Picture: how top_k, top_p and temperature cut the next-token list', b: SV(800, 270, () => {
+   const P = [['the', .40], ['a', .22], ['this', .15], ['our', .10], ['my', .06], ['its', .04], ['one', .03]];
+   let s = `<line x1="40" y1="200" x2="700" y2="200" stroke="#94a3b8"/>`;
+   P.forEach(([w, p], i) => {
+     const x = 60 + i * 90, h = p * 375, c = i < 3 ? '#0f766e' : i < 5 ? '#6d28d9' : '#cbd5e1';
+     s += `<rect x="${x}" y="${200 - h}" width="62" height="${h}" rx="4" fill="${c}" opacity=".85"/>` + T(x + 31, 216, w, {a:'middle', b:1}) + T(x + 31, 194 - h, p.toFixed(2), {a:'middle', s:11});
+   });
+   s += `<line x1="331" y1="25" x2="331" y2="205" stroke="#0f766e" stroke-width="2" stroke-dasharray="6 4"/>` + T(336, 38, 'top_k = 3: keep the 3 most likely', {c:'#0f766e', b:1}) +
+     `<line x1="511" y1="60" x2="511" y2="205" stroke="#6d28d9" stroke-width="2" stroke-dasharray="6 4"/>` + T(516, 74, 'top_p = 0.9: keep until the sum ≥ 0.9', {c:'#6d28d9', b:1}) + T(516, 90, '(.40+.22+.15+.10+.06 = .93)', {c:'#6d28d9'}) +
+     T(40, 245, 'temperature acts first: low (0.1) makes tall bars taller (more predictable), high (1.0) flattens them (more variety).', {c:'#334155'}) +
+     T(40, 262, 'top_k = a fixed COUNT of candidates.  top_p = a PROBABILITY MASS (the count changes every step).', {b:1, c:'#0f172a'});
+   return s; },
+   'Exam wording: "fixed number / upper bound on candidates" → <b>top_k</b>. "cumulative probability" → <b>top_p</b>. "more deterministic" → lower <b>temperature</b>.')},
+ {k:'diagram', id:'infer-dg2', h:'Picture: anatomy of a Converse request and response', b: SV(860, 330, () =>
+   Z(5, 5, 420, 320, 'Converse request', 'b') +
+   [['modelId|model ID, inference profile, or prompt ARN', 'w'], ['messages + system|role + content blocks (text, image, document, toolResult)', 'w'],
+    ['inferenceConfig|maxTokens · temperature · topP · stopSequences', 'w'], ['additionalModelRequestFields|provider-only settings, e.g. top_k', 'y'],
+    ['toolConfig|tools (JSON schema) + toolChoice', 'w'], ['guardrailConfig|guardrail ID + version (+ trace)', 'v'],
+    ['outputConfig · performanceConfig · requestMetadata|JSON schema output · latency mode · log labels', 'y']]
+   .map(([t, c], i) => B(15, 28 + i * 42, 400, 36, t, c)).join('') +
+   Z(435, 5, 420, 320, 'Converse response (same shape for every model)', 'g') +
+   [['output.message|content blocks: text and/or toolUse', 'w'], ['stopReason|end_turn · tool_use · max_tokens · stop_sequence|guardrail_intervened · content_filtered', 'w'],
+    ['usage|inputTokens · outputTokens (+ cache tokens)', 'w'], ['metrics.latencyMs|time for the call', 'w'],
+    ['additionalModelResponseFields|provider-only fields you asked for by path', 'y'], ['trace|guardrail assessment (if trace enabled)', 'v']]
+   .map(([t, c], i) => B(445, 28 + i * 48, 400, t.split('|').length > 2 ? 46 : 40, t, c)).join(''),
+   'Yellow = the fields the exam likes to swap: request-side extras vs response-side extras, and structured output vs metadata.')},
+ {k:'deep', id:'infer-d1', h:'Deep dive: the tool-use loop with Converse', b:`<div class="flow"><span>1. request with <b>toolConfig</b></span><i>→</i><span>2. response <b>stopReason = tool_use</b> + toolUse block (name, input, toolUseId)</span><i>→</i><span>3. <b>your app runs the tool</b></span><i>→</i><span>4. next request: history + assistant toolUse message + user message with <b>toolResult</b> (same toolUseId)</span><i>→</i><span>5. model answers (end_turn) or asks for another tool</span></div>
+<ul><li>The model never runs tools itself; your code does (or the agent service does).</li>
+<li><code>toolChoice</code>: auto (model decides), any (must call some tool), or a specific tool (forces it; a classic way to force JSON).</li>
+<li>Validate tool input in your code: it comes from the model, treat it like user input.</li></ul>`},
+ {k:'deep', id:'infer-d2', h:'Deep dive: read stopReason before you change anything', b:`<table><tr><th>stopReason</th><th>Meaning</th><th>Action</th></tr>
+<tr><td>end_turn</td><td>Finished normally</td><td>—</td></tr>
+<tr><td>max_tokens</td><td>Hit the maxTokens limit; answer is cut off</td><td>Raise maxTokens or ask for shorter output</td></tr>
+<tr><td>stop_sequence</td><td>Hit one of your stopSequences</td><td>Expected if you set them</td></tr>
+<tr><td>tool_use</td><td>Wants a tool</td><td>Run it and send toolResult</td></tr>
+<tr><td>guardrail_intervened</td><td>A guardrail blocked input or output</td><td>Check the trace; maybe adjust policy</td></tr>
+<tr><td>content_filtered</td><td>The provider's own filter</td><td>Rephrase / review content</td></tr></table>`},
+ {k:'deep', id:'infer-d3', h:'Deep dive: four ways to get valid JSON, weakest to strongest', b:`<table><tr><th>Approach</th><th>Strength</th></tr>
+<tr><td>Ask for JSON in the prompt + an example</td><td>Works most of the time; fields can still go missing</td></tr>
+<tr><td>Low temperature + JSON description + prefilled "{"</td><td>Better, still not guaranteed</td></tr>
+<tr><td>Tool use with a JSON schema and toolChoice forcing that tool</td><td>The model fills the tool's input schema</td></tr>
+<tr><td><b>Structured outputs</b>: <code>outputConfig.textFormat</code> with a JSON Schema</td><td>Response is constrained to the schema: required fields present</td></tr></table>
+<div class="mn">"Required fields missing, least validation code" → structured outputs. Logging responses to find gaps is diagnosis, not a fix.</div>`},
+ {k:'deep', id:'infer-d4', h:'Deep dive: speed, capacity and cost knobs', b:`<table><tr><th>Need</th><th>Knob</th></tr>
+<tr><td>Users wait too long before seeing text</td><td><b>ConverseStream</b> (first tokens show at once)</td></tr>
+<tr><td>Lower latency on supported models</td><td><code>performanceConfig: {latency: "optimized"}</code> (may fall back to standard)</td></tr>
+<tr><td>Same long prefix every call (manual, policy, tool list)</td><td><b>Prompt caching</b>: a cachePoint after the fixed part → cheaper and faster repeated input</td></tr>
+<tr><td>Throttling at peaks, on-demand</td><td><b>Cross-Region inference profile</b> (spreads load; geography profiles keep data in that geography)</td></tr>
+<tr><td>Guaranteed capacity or a custom model</td><td><b>Provisioned Throughput</b></td></tr>
+<tr><td>Large offline job, not urgent</td><td><b>Batch inference</b> (CreateModelInvocationJob, S3 in/out, lower price)</td></tr>
+<tr><td>Answers too long and costly</td><td>maxTokens + "answer in 3 sentences"</td></tr></table>`},
+];
+DEEP.inferQ = [
+ {k:'quiz', id:'infer-q1', h:'Practice: a hard limit on candidate tokens', b: QZ('A product-description generator should vary its wording a little, but never pick very unlikely words. The team wants a hard upper limit of 40 candidate tokens at each step, using Converse with a Claude model. What do you set?',
+  ['temperature = 0.2', 'topP = 0.4', 'top_k = 40 in additionalModelRequestFields', 'maxTokens = 40'], 2,
+  ['Reshapes probabilities, no fixed count.', 'A probability mass; the count changes every step.', '✔ A fixed count, sent as a provider-specific field.', 'Limits answer length, not candidates.'])},
+ {k:'quiz', id:'infer-q2', h:'Practice: answers stop mid-sentence', b: QZ('Long answers stop mid-sentence. The responses show stopReason = max_tokens. What is the fix?',
+  ['Raise inferenceConfig.maxTokens, or ask for shorter answers', 'Lower the temperature', 'Add stopSequences', 'Switch to ConverseStream'], 0,
+  ['✔ The output limit was reached; raise it or shrink the answer.', 'Doesn\'t change length.', 'Would stop even earlier.', 'Streams the same cut-off answer.'])},
+ {k:'quiz', id:'infer-q3', h:'Practice: what to send after tool_use', b: QZ('An assistant using Converse with a weather tool gets stopReason = tool_use. What does the app send next?',
+  ['The same conversation plus the assistant\'s toolUse message and a user message with a toolResult carrying the same toolUseId', 'A new InvokeModel call with the tool output in the system prompt', 'Nothing: the model already ran the tool', 'The original request again with temperature 0'], 0,
+  ['✔ The model needs the tool result linked to its request to continue.', 'Loses the conversation and the tool link.', 'Models don\'t execute tools.', 'Will ask for the tool again.'])},
+];
+
+/* ================================================================ 7 prompt */
+DEEP.prompt = [
+ {k:'diagram', id:'prompt-dg1', h:'Picture: improving a prompt without overfitting', b: SV(860, 215, () =>
+   B(10, 80, 130, 60, 'Expert-labelled|examples|(gold set)', 's') +
+   A(140, 100, 190, 50) + A(140, 122, 190, 165, '', '#6d28d9') +
+   B(190, 22, 160, 56, 'Dev set (≈70%)|use freely while tuning', 't') +
+   B(190, 140, 160, 56, 'Hold-out set (≈30%)|never used for tuning', 'v') +
+   A(350, 50, 395, 50) + B(395, 22, 150, 56, 'Edit prompt|→ new prompt version', 'y') +
+   A(545, 50, 590, 50) + B(590, 22, 140, 56, 'Evaluate|on the dev set', 't') +
+   A(660, 22, 470, 22, '', '#a16207', true) + T(565, 14, 'not good enough → iterate', {a:'middle', c:'#a16207', s:10.5}) +
+   A(660, 78, 660, 140) + T(666, 112, 'good on dev', {c:'#0f766e', s:10.5}) +
+   A(350, 168, 590, 168, '', '#6d28d9') +
+   B(590, 140, 140, 56, 'Final check|on the hold-out', 'v') + A(730, 168, 760, 168, '', '#15803d') +
+   B(760, 140, 92, 56, 'Release|alias → version', 'g') +
+   T(190, 210, 'Weekly user corrections go into the DEV set. The hold-out stays frozen, so it still measures real generalisation.', {c:'#334155'}),
+   'If the score on the hold-out drops while the dev score rises, the prompt is <b>overfitting</b> to the examples you keep looking at.')},
+ {k:'diagram', id:'prompt-dg2', h:'Picture: the Bedrock evaluation family', b: SV(860, 240, () =>
+   B(330, 8, 200, 44, 'Amazon Bedrock Evaluations|what are you judging?', 'y') +
+   [['Automatic (programmatic)|accuracy · robustness|toxicity · BERTScore-style|built-in or own dataset', 't'],
+    ['Human|your own work team|thumbs, Likert, ranking|subjective quality', 'o'],
+    ['Model eval: LLM-as-a-judge|correctness · completeness|helpfulness · harmfulness|+ reasons · BYO responses', 'v'],
+    ['RAG eval: retrieve only|context relevance|context coverage|(is retrieval good?)', 'b'],
+    ['RAG eval: retrieve + generate|faithfulness · correctness|citation precision/coverage|BYO responses too', 'g']]
+   .map(([t, c], i) => A(430, 52, 8 + i * 170 + 80, 100, '', '#a16207') + B(8 + i * 170, 100, 162, 86, t, c)).join('') +
+   T(10, 215, 'BYO responses = you upload responses you already have (any model, even outside AWS). The judge scores them; the generator is not called again.', {c:'#334155'}),
+   'Retrieval wrong → <b>context relevance / coverage</b>. Answer invents facts → <b>faithfulness</b>. Answer differs from the reference → <b>correctness</b>.')},
+ {k:'deep', id:'prompt-d1', h:'Deep dive: Prompt Management, variables, versions and variants', b:`<ul>
+<li><b>Prompt</b> = template text with <code>{{variables}}</code> + model + inference settings (+ optional tools/system).</li>
+<li><b>Variants</b>: up to a few side-by-side versions of the template or model to compare in the console.</li>
+<li><b>Version</b>: an immutable snapshot. Production references the version ARN, never the draft.</li>
+<li><b>Use it</b> from Converse (pass the prompt version ARN as <code>modelId</code> plus <code>promptVariables</code>) or from a Flow's Prompt node.</li>
+<li><b>Prompt optimisation</b>: Bedrock can rewrite a prompt for a chosen model as a starting point.</li></ul>
+<pre>bedrock_runtime.converse(
+  modelId="arn:aws:bedrock:REGION:ACCOUNT:prompt/PROMPT_ID:3",
+  promptVariables={"claim_text": {"text": claim}, "policy_type": {"text": "auto"}})</pre>
+<div class="mn">"Output keys vary between runs, app already knows the fields" → variables per field + describe the exact JSON + low temperature (or structured outputs).</div>`},
+ {k:'deep', id:'prompt-d2', h:'Deep dive: prompt techniques by symptom', b:`<table><tr><th>Symptom</th><th>Technique</th></tr>
+<tr><td>Wrong tone or format</td><td><b>Few-shot</b> examples (2–5 good ones)</td></tr>
+<tr><td>Misses a link between several clues</td><td><b>Step-by-step reasoning</b> + clearly named sections (evidence / context / task)</td></tr>
+<tr><td>Mixes instructions with pasted data</td><td><b>Delimiters / XML tags</b> around each input</td></tr>
+<tr><td>One huge prompt does 4 jobs badly</td><td><b>Prompt chaining</b> (one job per step, e.g. in a Flow)</td></tr>
+<tr><td>Needs facts it doesn't have</td><td>RAG or tools, not a longer prompt</td></tr>
+<tr><td>Answers vary run to run</td><td>Lower temperature; check for ambiguous instructions</td></tr>
+<tr><td>Ignores a rule</td><td>Put rules in the system prompt, state them positively, repeat the key one at the end</td></tr></table>`},
+ {k:'deep', id:'prompt-d3', h:'Deep dive: evaluation datasets (and bringing your own responses)', b:`<p>Datasets are JSON Lines in S3, one record per line. For a model-evaluation job with your own responses:</p>
+<pre>{"prompt": "Summarise this claim: ...",
+ "referenceResponse": "The customer reports ...",
+ "category": "auto",
+ "modelResponses": [{"response": "Customer says ...", "modelIdentifier": "claims-bot-v2"}]}</pre>
+<ul><li>Without <code>modelResponses</code>, the job calls the model you chose to generate answers first.</li>
+<li><code>category</code> lets you see scores per slice (auto, home, travel…).</li>
+<li>Judge results include a score <b>and a written reason</b> for each record, so you can see why it failed.</li>
+<li>For RAG with your own pipeline, records carry the retrieved passages and the final answer, so retrieval and generation can both be scored.</li></ul>`},
+];
+DEEP.promptQ = [
+ {k:'quiz', id:'prompt-q1', h:'Practice: score answers that already exist', b: QZ('A team has three months of answers from its own model (not on Bedrock) stored in S3 as JSONL. They want quality scores with written reasons, without generating anything again. What do they use?',
+  ['A Bedrock LLM-as-a-judge evaluation job with their own inference responses', 'An automatic evaluation job with a built-in dataset', 'A human evaluation job', 'The guardrail contextual grounding check'], 0,
+  ['✔ Scores existing responses and explains each score.', 'Calls a Bedrock model on a public dataset, not their answers.', 'Slow and costly for three months of data.', 'A runtime filter, not an evaluation report.'])},
+ {k:'quiz', id:'prompt-q2', h:'Practice: fluent answers with invented facts', b: QZ('A RAG assistant writes fluent answers, but reviewers find statements that appear in none of the retrieved passages. Which evaluation metric tracks exactly this?',
+  ['Faithfulness', 'Context coverage', 'Helpfulness', 'Stereotyping'], 0,
+  ['✔ Faithfulness = is the answer supported by the retrieved context?', 'About retrieval finding all needed info, not about the answer.', 'A fluent wrong answer can still look helpful.', 'Bias, not grounding.'])},
+ {k:'quiz', id:'prompt-q3', h:'Practice: retrieval brings back off-topic chunks', b: QZ('Before touching the generation prompt, a team wants to measure whether the Knowledge Base returns passages related to each question. Which evaluation fits?',
+  ['RAG evaluation, retrieve only, looking at context relevance', 'Model evaluation for correctness', 'Human evaluation of tone', 'An automatic toxicity evaluation'], 0,
+  ['✔ Scores retrieval on its own.', 'Scores the final answer, mixing both problems.', 'Wrong question.', 'Wrong question.'])},
+];
+
+/* ================================================================ 8 orch */
+DEEP.orch = [
+ {k:'diagram', id:'orch-dg1', h:'Picture: a Bedrock Flow that classifies and routes', b: SV(860, 255, () =>
+   B(10, 100, 85, 52, 'Flow input', 's') + A(95, 126, 120, 126) +
+   B(120, 93, 135, 66, 'Prompt node|classify request|(prompt v3)', 't') + A(255, 126, 280, 126) +
+   B(280, 93, 125, 66, 'Condition node|category == ?', 'y') +
+   A(405, 110, 455, 40, 'refund', '#a16207') + A(405, 126, 455, 126, 'tech', '#a16207') + A(405, 142, 455, 212, 'sales', '#a16207') +
+   B(455, 15, 165, 52, 'Prompt node: refund|Prompt Mgmt version 2', 't') +
+   B(455, 100, 165, 52, 'Prompt node: technical|Prompt Mgmt version 5', 't') +
+   B(455, 186, 165, 52, 'Prompt node: sales|Prompt Mgmt version 1', 't') +
+   A(620, 41, 660, 112) + A(620, 126, 660, 126) + A(620, 212, 660, 140) +
+   B(660, 100, 110, 52, 'Lambda node|weighted score', 'o') + A(770, 126, 790, 126) +
+   B(790, 100, 62, 52, 'Output', 'g'),
+   'No routing code: the Condition node routes, Prompt nodes reuse <b>versioned</b> prompts, a Lambda node only for custom maths. The whole thing is visible and testable in the console.')},
+ {k:'diagram', id:'orch-dg2', h:'Picture: releasing and rolling back a Flow', b: SV(860, 130, () =>
+   B(10, 30, 120, 50, 'Prompt draft', 's') + A(130, 55, 155, 55) + B(155, 30, 120, 50, 'Prompt|version 3', 't') + A(275, 55, 300, 55) +
+   B(300, 30, 150, 50, 'Flow draft|uses prompt v3 ARN', 's') + A(450, 55, 475, 55) + B(475, 30, 110, 50, 'Flow|version 7', 't') + A(585, 55, 640, 55, 'points to') +
+   B(640, 30, 100, 50, 'alias "prod"', 'g') + A(800, 55, 740, 55, '', '#475569') + B(800, 30, 55, 50, 'App', 's') +
+   T(475, 112, 'Rollback: point alias "prod" back to version 6. Apps keep calling the same alias.', {c:'#15803d', b:1, a:'middle'}),
+   '')},
+ {k:'diagram', id:'orch-dg3', h:'Picture: Step Functions retry, fallback and human approval', b: SV(860, 265, () =>
+   Z(5, 5, 850, 110, 'Retry then degrade gracefully', 't') +
+   B(15, 40, 80, 50, 'Start', 's') + A(95, 65, 120, 65) +
+   B(120, 35, 175, 60, 'Task: invoke Bedrock|Retry 2× with backoff', 'b') + A(295, 55, 340, 45, 'ok') +
+   B(340, 25, 140, 40, 'Return answer', 'g') +
+   A(295, 80, 340, 85, '', '#b91c1c') + T(300, 104, 'Catch', {c:'#b91c1c', s:10.5}) + B(340, 70, 160, 40, 'Prepared fallback reply', 'o') + A(500, 90, 540, 90, '', '#c2410c') +
+   B(540, 70, 200, 40, 'Queue request in SQS for later', 'o') +
+   Z(5, 125, 850, 135, 'Human approval that may take days (Standard workflow, callback pattern)', 'v') +
+   B(15, 165, 130, 60, 'Generate draft|(Bedrock task)', 'b') + A(145, 195, 170, 195, '', '#6d28d9') +
+   B(170, 160, 200, 70, 'Wait for approval|.waitForTaskToken|token sent to reviewer app', 'v') + A(370, 195, 400, 195, '', '#6d28d9') +
+   B(400, 165, 170, 60, 'Reviewer app|SendTaskSuccess /|SendTaskFailure', 'y') + A(570, 195, 600, 195, '', '#6d28d9') +
+   B(600, 165, 120, 60, 'Publish', 'g') +
+   T(730, 190, 'big files: S3,', {c:'#6d28d9', s:10.5}) + T(730, 205, 'pass only keys', {c:'#6d28d9', s:10.5}) + T(730, 220, '(256 KiB state limit)', {c:'#6d28d9', s:10.5}),
+   'Retry/Catch answers "must degrade within seconds". The task token answers "wait for a person, maybe for days" without paying for idle compute.')},
+ {k:'deep', id:'orch-d1', h:'Deep dive: Flow node types you should recognise', b:`<table><tr><th>Node</th><th>Does</th></tr>
+<tr><td>Input / Output</td><td>Start and end of the flow</td></tr>
+<tr><td>Prompt</td><td>Runs a prompt (inline, or from Prompt Management by version)</td></tr>
+<tr><td>Condition</td><td>Routes by rules on earlier outputs (no code)</td></tr>
+<tr><td>Knowledge base</td><td>Retrieve, or retrieve and generate</td></tr>
+<tr><td>Agent</td><td>Calls a Bedrock agent alias</td></tr>
+<tr><td>Lambda function</td><td>Custom code: maths, API calls, validation</td></tr>
+<tr><td>Iterator / Collector</td><td>Loop over a list, then gather results</td></tr>
+<tr><td>S3 storage / retrieval, Lex, inline code, loop</td><td>Read/write S3, call a Lex bot, small scripts, repeat until a condition</td></tr></table>
+<p>Call a flow with <code>InvokeFlow</code> on a <b>flow alias</b>. Flows are versioned like prompts: draft → version → alias.</p>`},
+ {k:'deep', id:'orch-d2', h:'Deep dive: Step Functions Standard vs Express', b:`<table><tr><th></th><th>Standard</th><th>Express</th></tr>
+<tr><td>Max duration</td><td><b>Up to 1 year</b></td><td>5 minutes</td></tr>
+<tr><td>Execution</td><td>Exactly once per step</td><td>At least once (async)</td></tr>
+<tr><td>History</td><td>Full visual history kept</td><td>Send to CloudWatch Logs</td></tr>
+<tr><td>Price</td><td>Per state transition</td><td>Per request and duration</td></tr>
+<tr><td>Pick for</td><td>Approvals, long jobs, audit trail</td><td>High-volume, short event processing</td></tr></table>
+<pre>"Summarise": {"Type": "Task",
+  "Resource": "arn:aws:states:::bedrock:invokeModel",
+  "Parameters": {"ModelId": "MODEL_ID", "Body": {"messages.$": "$.messages", "max_tokens": 500}},
+  "Retry": [{"ErrorEquals": ["States.TaskFailed"], "IntervalSeconds": 2,
+             "MaxAttempts": 2, "BackoffRate": 2}],
+  "Catch": [{"ErrorEquals": ["States.ALL"], "Next": "Fallback"}],
+  "Next": "Done"}</pre>
+<p>Other patterns: <b>Map state</b> (distributed) to process thousands of S3 items in parallel; <b>Parallel</b> to call several models at once and compare.</p>`},
+ {k:'deep', id:'orch-d3', h:'Deep dive: SQS + Lambda without losing or duplicating work', b:`<ul>
+<li><b>Partial batch response</b> (<code>ReportBatchItemFailures</code>): return only the failed message IDs; the rest are deleted.</li>
+<li><b>Dead-letter queue</b> after N receives; quarantine bad records instead of retrying forever.</li>
+<li><b>Visibility timeout</b> longer than the function timeout (AWS suggests about 6×), so a message isn't processed twice in parallel.</li>
+<li><b>Idempotency</b>: use a stable event ID as a key (e.g. DynamoDB conditional write) so a retried message has no second side effect.</li>
+<li><b>FIFO queue</b> when order per key matters, with deduplication within a 5-minute window.</li></ul>`},
+];
+DEEP.orchQ = [
+ {k:'quiz', id:'orch-q1', h:'Practice: approval may take 3 days', b: QZ('Generated loan summaries need a compliance officer\'s approval before publishing. Approval can take up to three days. Least idle cost and full audit trail?',
+  ['Step Functions Standard with a .waitForTaskToken task; the approval app calls SendTaskSuccess or SendTaskFailure', 'Step Functions Express with a Wait state of 3 days', 'A Lambda function that polls a database until approved', 'An SQS delay queue set to 3 days'], 0,
+  ['✔ Waits for free, resumes on the callback, history is kept.', 'Express stops after 5 minutes.', 'Lambda times out at 15 minutes and wastes compute.', 'SQS delay is at most 15 minutes.'])},
+ {k:'quiz', id:'orch-q2', h:'Practice: 2 MB reports between states', b: QZ('Each step of a workflow produces a report of about 2 MB that the next step needs. What should the state machine pass?',
+  ['Store each report in S3 and pass the object key', 'Raise the state payload limit in the workflow settings', 'Compress the report into the state data', 'Switch to an Express workflow'], 0,
+  ['✔ State data is limited to 256 KiB; pass references.', 'The limit can\'t be raised.', 'Fragile and may still exceed the limit.', 'Same limit.'])},
+ {k:'quiz', id:'orch-q3', h:'Practice: roll back a bad flow release in minutes', b: QZ('A prompt change shipped in flow version 7 broke production. Clients call the flow through the alias "prod". Fastest safe rollback with no client change?',
+  ['Point the "prod" alias back to flow version 6', 'Edit the flow draft and publish again', 'Tell clients to call a new alias', 'Delete prompt version 3'], 0,
+  ['✔ The alias is the switch; versions are immutable.', 'Slower and untested.', 'Needs a client change.', 'Breaks references, doesn\'t roll back.'])},
+];
+
+/* ================================================================ 9 agent */
+DEEP.agent = [
+ {k:'diagram', id:'agent-dg1', h:'Picture: AgentCore Memory, short-term and long-term', b: SV(860, 245, () =>
+   B(10, 90, 120, 60, 'Agent|(any framework)', 'b') + A(130, 110, 175, 60, '', '#0369a1') + T(100, 50, 'CreateEvent', {c:'#0369a1', s:10.5}) +
+   Z(175, 10, 250, 100, 'Short-term memory', 't') + B(190, 35, 220, 64, 'Raw events (turns)|per actorId + sessionId|kept for N days', 'w') +
+   A(425, 67, 470, 67, '', '#6d28d9') + T(300, 128, 'strategies extract facts → long-term', {a:'middle', c:'#6d28d9', s:10.5}) +
+   Z(470, 10, 380, 225, 'Long-term memory (records in namespaces)', 'v') +
+   B(485, 38, 350, 50, 'User preference strategy|/users/{actorId}/preferences → "prefers aisle seat"', 'w') +
+   B(485, 96, 350, 50, 'Semantic (facts) strategy|/users/{actorId}/facts → "works in Pune office"', 'w') +
+   B(485, 154, 350, 50, 'Summary strategy|/summaries/{actorId}/{sessionId} → session recap', 'w') +
+   A(470, 180, 130, 135, '', '#6d28d9') + T(150, 185, 'RetrieveMemoryRecords (next session)', {c:'#6d28d9', s:10.5}),
+   'Short-term = what was said in this session. Long-term = what the agent should still know next week. Namespaces with IDs keep tenants and users apart.')},
+ {k:'diagram', id:'agent-dg2', h:'Picture: a Bedrock agent calling tools (action groups)', b: SV(860, 225, () =>
+   B(10, 85, 90, 52, 'User', 's') + A(100, 111, 130, 111) +
+   B(130, 70, 170, 82, 'Bedrock Agent|instructions + model|plans: think → act', 'b') +
+   A(300, 90, 360, 40, '', '#0369a1') + A(300, 111, 360, 111, '', '#0369a1') + A(300, 132, 360, 182, '', '#0369a1') +
+   B(360, 12, 200, 56, 'Knowledge base|answers from documents', 't') +
+   B(360, 83, 200, 56, 'Action group (OpenAPI schema|or function details)', 'o') +
+   B(360, 155, 200, 56, 'Return of control|your app runs the action', 'y') +
+   A(560, 111, 600, 111, '', '#c2410c') + B(600, 83, 250, 56, 'Lambda|validates business rules → API/DB', 'o') +
+   A(560, 183, 600, 183, '', '#a16207') + B(600, 155, 250, 56, 'Client backend|e.g. after user confirms', 'y'),
+   'The schema tells the agent which parameters to collect. Rules are enforced in your Lambda, not in the prompt.')},
+ {k:'deep', id:'agent-d1', h:'Deep dive: Bedrock Agents vs AgentCore', b:`<table><tr><th></th><th>Bedrock Agents</th><th>AgentCore</th></tr>
+<tr><td>What</td><td>Fully managed agent: instructions, action groups, KBs, guardrail</td><td>Building blocks to run and operate <b>any</b> agent (Strands, LangGraph, CrewAI, your own)</td></tr>
+<tr><td>Code</td><td>Mostly configuration</td><td>Your agent code, hosted by AgentCore Runtime</td></tr>
+<tr><td>Memory</td><td>Session summaries (memory across sessions option)</td><td>AgentCore Memory: short-term + long-term strategies</td></tr>
+<tr><td>Tools</td><td>Action groups (Lambda / return of control), KBs</td><td>Gateway turns APIs and Lambda into <b>MCP</b> tools; Code Interpreter; Browser</td></tr>
+<tr><td>Pick when</td><td>Least code, standard agent</td><td>Framework freedom, long sessions, enterprise identity, MCP</td></tr></table>`},
+ {k:'deep', id:'agent-d2', h:'Deep dive: the AgentCore services in one table', b:`<table><tr><th>Service</th><th>Solves</th></tr>
+<tr><td>Runtime</td><td>Hosts the agent with isolated sessions and long-running work</td></tr>
+<tr><td>Memory</td><td>Short-term turns + long-term facts, preferences and summaries</td></tr>
+<tr><td>Gateway</td><td>Lambda functions, OpenAPI and Smithy APIs become MCP tools, with semantic tool search</td></tr>
+<tr><td>Identity</td><td>Inbound auth (who may call the agent) and outbound credentials (OAuth tokens, API keys) for tools</td></tr>
+<tr><td>Observability</td><td>OpenTelemetry traces, spans and metrics in CloudWatch</td></tr>
+<tr><td>Code Interpreter / Browser</td><td>Sandboxed code execution and web browsing tools</td></tr>
+<tr><td>Policy / Evaluations (newer)</td><td>Rules on which tool calls are allowed; quality scoring of agent runs</td></tr></table>`},
+ {k:'deep', id:'agent-d3', h:'Deep dive: patterns the exam likes for agents', b:`<ul>
+<li><b>Return of control</b>: the agent returns the action and parameters to your app instead of calling Lambda. Use when the action must run in the client's own system or after the user confirms.</li>
+<li><b>User confirmation</b>: an action can require the user to confirm before it runs.</li>
+<li><b>Session attributes</b> (kept for the session, passed to Lambda) vs <b>prompt session attributes</b> (one turn, added to the prompt).</li>
+<li><b>Multi-agent collaboration</b>: a supervisor agent delegates to collaborator agents. "Routing mode" sends simple requests straight to the right collaborator.</li>
+<li><b>Least privilege</b>: the agent's service role may call only its model, KB and Lambda functions; the Lambda role only its API.</li></ul>`},
+];
+DEEP.agentQ = [
+ {k:'quiz', id:'agent-q1', h:'Practice: existing APIs as tools for several agent frameworks', b: QZ('A company wants its existing Lambda functions and REST APIs (with OpenAPI specs) to be usable as tools by agents built in different frameworks, through MCP, with OAuth on the way in. Least custom code?',
+  ['AgentCore Gateway with Lambda and OpenAPI targets', 'A custom MCP server on ECS that wraps each API', 'Paste each API spec into the agent prompts', 'A Bedrock Flow per API'], 0,
+  ['✔ Managed MCP endpoint, converts targets to tools, inbound auth built in.', 'Works, but you build and run it.', 'Not callable tools; context bloat.', 'Flows are workflows, not an MCP tool server.'])},
+ {k:'quiz', id:'agent-q2', h:'Practice: the transfer must run in the client\'s own backend', b: QZ('A banking agent decides when a transfer is needed, but the transfer must be executed by the bank\'s mobile backend after the customer confirms in the app. Which action group setup?',
+  ['Return of control: the agent returns the action and parameters to the app, which executes and sends the result back', 'A Lambda action group that waits for the confirmation', 'A guardrail that blocks transfers', 'A knowledge base with transfer rules'], 0,
+  ['✔ Execution stays in the client system.', 'Lambda would execute in AWS and idle while waiting.', 'Blocks, doesn\'t execute.', 'Documents can\'t execute actions.'])},
+ {k:'quiz', id:'agent-q3', h:'Practice: the agent forgets preferences next week', b: QZ('A travel agent built on AgentCore remembers a traveler\'s seat preference within a session but forgets it in the next session a week later. Lowest operational effort?',
+  ['Enable long-term memory with a user preference strategy, namespaced by the traveler\'s actorId, and retrieve records at session start', 'Store all past conversations in DynamoDB and paste them into every prompt', 'Raise the session timeout to 30 days', 'Fine-tune the model on past conversations'], 0,
+  ['✔ Managed extraction and retrieval across sessions.', 'Custom build and a huge, costly prompt.', 'Sessions aren\'t meant to live for weeks.', 'Expensive, and per-user facts don\'t belong in weights.'])},
+];
+
+/* ================================================================ 10 gov */
+DEEP.gov = [
+ {k:'diagram', id:'gov-dg1', h:'Picture: the governance map, which tool for which job', b: SV(870, 250, () =>
+   [['Data', 'b', ['Glue Data Catalog|inventory: where, schema', 'Macie|find PII in S3 (jobs)', 'Lake Formation|table/column access']],
+    ['Access', 'o', ['IAM / SCP deny|on model ARNs', 'KB service role|scoped to one prefix', 'Guardrail condition|bedrock:GuardrailIdentifier']],
+    ['Audit', 'g', ['CloudTrail trail → S3|who did what (years)', 'AWS Config|what it looked like, rules', 'Invocation logs|only if bodies allowed']],
+    ['Review', 'v', ['Well-Architected Tool|Generative AI lens', 'Audit Manager|evidence for frameworks', 'Model cards / Clarify|documentation, bias']],
+    ['Release', 't', ['Model Registry|approve a version', 'Pipeline deploys|the approved ARN', 'Canary / linear|+ alarms → rollback']]]
+   .map(([n, c, bs], i) => Z(5 + i * 173, 5, 166, 240, n, c) + bs.map((b, j) => B(14 + i * 173, 30 + j * 70, 148, 60, b, 'w')).join('')).join(''),
+   'Inventory → Glue. PII discovery in S3 → Macie. Who changed it → CloudTrail trail. What the config was → Config. Block a model → IAM/SCP deny. Best-practice review → Well-Architected GenAI lens.')},
+ {k:'diagram', id:'gov-dg2', h:'Picture: a SageMaker release with automatic rollback', b: SV(860, 150, () =>
+   B(10, 40, 100, 56, 'Train /|fine-tune', 's') + A(110, 68, 130, 68) +
+   B(130, 35, 140, 66, 'Model Registry|version 12|PendingManualApproval', 'y') + A(270, 68, 290, 68) +
+   B(290, 40, 110, 56, 'EventBridge|status = Approved', 'o') + A(400, 68, 420, 68) +
+   B(420, 40, 120, 56, 'Pipeline|deploys version ARN', 'b') + A(540, 68, 560, 68) +
+   B(560, 30, 170, 76, 'Endpoint update|deployment guardrails|canary 10% → bake → 100%', 't') + A(730, 68, 750, 68) +
+   B(750, 40, 100, 56, 'Live', 'g') +
+   A(645, 106, 645, 130, '', '#b91c1c') + T(635, 128, 'CloudWatch alarm fires → automatic rollback to the old fleet', {c:'#b91c1c', b:1, a:'end'}),
+   'Approval alone deploys nothing. The pipeline deploys the exact approved version ARN, and the alarms decide whether traffic shifting continues.')},
+ {k:'deep', id:'gov-d1', h:'Deep dive: blocking unapproved models across the organisation', b:`<pre>{"Version": "2012-10-17",
+ "Statement": [{"Sid": "OnlyApprovedModels", "Effect": "Deny",
+   "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream",
+              "bedrock:CreateModelInvocationJob"],
+   "NotResource": ["arn:aws:bedrock:*::foundation-model/amazon.nova-*",
+                   "arn:aws:bedrock:*::foundation-model/anthropic.claude-*",
+                   "arn:aws:bedrock:*:*:inference-profile/*"]}]}</pre>
+<ul><li>As an <b>SCP</b> it applies to every principal in member accounts, even admins.</li>
+<li><b>Converse</b> is authorised by <code>bedrock:InvokeModel</code>, and ConverseStream by <code>InvokeModelWithResponseStream</code>, so one deny covers both APIs.</li>
+<li>Marketplace subscribe permissions control <b>enabling</b> access, not <b>invoking</b> a model that's already enabled.</li></ul>`},
+ {k:'deep', id:'gov-d2', h:'Deep dive: Macie for PII in S3 (and how it differs from Comprehend)', b:`<table><tr><th>Piece</th><th>Purpose</th></tr>
+<tr><td>Sensitive data discovery <b>job</b></td><td>One-time or scheduled (daily/weekly/monthly) scan of chosen buckets</td></tr>
+<tr><td>Automated discovery</td><td>Continuous sampling across the estate for a broad view</td></tr>
+<tr><td><b>Managed</b> data identifiers</td><td>Built-in detectors: names, addresses, card numbers, credentials…</td></tr>
+<tr><td><b>Custom</b> data identifier</td><td>Your regex + optional keywords near the match (e.g. policy number format)</td></tr>
+<tr><td><b>Allow list</b></td><td>Text or regex to ignore (known synthetic test values)</td></tr>
+<tr><td>Findings</td><td>To Security Hub and EventBridge → ticket, quarantine, alert</td></tr></table>
+<div class="mn">Macie = scan <b>stored objects in S3</b>. Comprehend = detect PII in <b>text you pass to it</b> at runtime (e.g. tool payloads).</div>`},
+ {k:'deep', id:'gov-d3', h:'Deep dive: CloudTrail vs AWS Config vs invocation logs', b:`<table><tr><th>Question</th><th>Tool</th></tr>
+<tr><td>Who changed the KB data source yesterday?</td><td><b>CloudTrail</b></td></tr>
+<tr><td>Was this bucket public last Tuesday? Alert if it becomes public.</td><td><b>AWS Config</b> (configuration history + managed rule)</td></tr>
+<tr><td>Are all our endpoints encrypted? Show a compliance score.</td><td><b>AWS Config</b> rules / conformance packs</td></tr>
+<tr><td>What did the model answer to this user?</td><td><b>Invocation logging</b> (if allowed)</td></tr>
+<tr><td>Can we prove the log files weren't changed?</td><td>CloudTrail <b>log file integrity validation</b></td></tr></table>`},
+];
+DEEP.govQ = [
+ {k:'quiz', id:'gov-q1', h:'Practice: no account may use unapproved models, even admins', b: QZ('A company with many AWS accounts must make sure nobody, including account administrators, can invoke foundation models outside an approved list. What do you use?',
+  ['An SCP that denies bedrock:InvokeModel and InvokeModelWithResponseStream on all model ARNs not in the approved list', 'An IAM policy attached to each developer role', 'Remove the Marketplace subscriptions for other models', 'A guardrail with a denied topic'], 0,
+  ['✔ Org-wide, applies to admins, covers Converse too.', 'Admins can change their own policies.', 'Subscription isn\'t invocation; enabled models stay callable.', 'Filters content, not model choice.'])},
+ {k:'quiz', id:'gov-q2', h:'Practice: was the source bucket public last week?', b: QZ('Security must know whether an S3 bucket used as a Knowledge Base source was publicly readable last Tuesday, and be alerted if it ever becomes public. Least effort?',
+  ['AWS Config with configuration history and the managed rule for public read access', 'CloudTrail Event history search', 'A weekly Macie job', 'A guardrail on the Knowledge Base'], 0,
+  ['✔ Point-in-time configuration plus a continuous rule.', 'Shows API calls, you\'d have to rebuild the state yourself.', 'Finds PII in objects; not a config history.', 'Unrelated to bucket settings.'])},
+ {k:'quiz', id:'gov-q3', h:'Practice: deploy approved models safely and automatically', b: QZ('When a model version is approved in SageMaker Model Registry, it should deploy automatically, shift traffic gradually and roll back by itself if errors rise. Which design?',
+  ['EventBridge rule on the approval → pipeline deploys that version ARN → endpoint update with canary deployment guardrails and CloudWatch alarms for auto-rollback', 'An engineer deploys from the console after approval', 'A Lambda that swaps the endpoint config for all traffic at once', 'A new endpoint per version and a manual DNS switch'], 0,
+  ['✔ Automatic, gradual and self-healing.', 'Manual, not automatic.', 'All-at-once, no rollback.', 'Manual and slow.'])},
+];
+
+/* ================================================================ 11 edge */
+DEEP.edge = [
+ {k:'diagram', id:'edge-dg1', h:'Picture: delivering GenAI answers to users', b: SV(860, 250, () =>
+   B(10, 40, 120, 60, 'Browser|Amplify UI|components', 'o') + A(130, 70, 160, 70, '', '#c2410c') +
+   B(160, 30, 175, 80, 'CloudFront|cache key = only the|query strings that change|the answer', 'b') + A(335, 70, 365, 70, '', '#0369a1') +
+   B(365, 30, 175, 80, 'API Gateway REST|request validator (JSON|schema) → 400 early|response streaming', 't') + A(540, 70, 570, 70) +
+   B(570, 30, 140, 80, 'Lambda|reads ConverseStream|processes each chunk', 'y') + A(710, 70, 740, 70, '', '#0369a1') +
+   B(740, 40, 110, 60, 'Bedrock', 'b') +
+   Z(5, 140, 850, 105, 'Very low latency near the device', 's') +
+   B(15, 170, 120, 60, '5G device|camera / app', 's') + A(135, 200, 165, 200, '', '#475569') +
+   B(165, 165, 230, 70, 'Wavelength Zone subnet|(in the carrier network)|+ carrier gateway', 'v') + A(395, 200, 425, 200, '', '#475569') +
+   B(425, 170, 200, 60, 'EC2 pre-processing|frames / audio near user', 'w') + A(625, 200, 655, 200, '', '#475569') +
+   B(655, 170, 190, 60, 'Parent Region|Bedrock, storage', 'b'),
+   'Edge questions pick the place: cache at CloudFront, validate at API Gateway, stream through Lambda, compute in Wavelength for 5G latency.')},
+ {k:'deep', id:'edge-d1', h:'Deep dive: CloudFront cache policy vs origin request policy', b:`<table><tr><th>Policy</th><th>Controls</th><th>Rule</th></tr>
+<tr><td><b>Cache policy</b></td><td>What goes into the <b>cache key</b> (query strings, headers, cookies) + TTLs</td><td>Only values that change the answer (e.g. <code>lang</code>, <code>product</code>)</td></tr>
+<tr><td><b>Origin request policy</b></td><td>Extra values forwarded to the origin <b>without</b> splitting the cache</td><td>Tracking params, user-agent info the origin logs</td></tr></table>
+<p>Every extra value in the cache key creates more distinct entries → fewer hits → more model calls. Cache only shared, deterministic answers (FAQ, product summaries), never personalised ones.</p>`},
+ {k:'deep', id:'edge-d2', h:'Deep dive: ways to stream model output to a browser', b:`<table><tr><th>Option</th><th>Pick when</th></tr>
+<tr><td>API Gateway REST <b>response streaming</b> + Lambda</td><td>Keep the existing REST API (auth, throttling, validation) and send partial text</td></tr>
+<tr><td>Lambda function URL with response streaming</td><td>Simplest single function, no API Gateway features needed</td></tr>
+<tr><td>API Gateway <b>WebSocket</b> API</td><td>Two-way chat, server pushes many messages per connection</td></tr>
+<tr><td>AppSync subscriptions / Events</td><td>GraphQL apps, many clients receiving the same updates</td></tr></table>
+<p>Without streaming, a long answer must finish within the API integration timeout and the user stares at a spinner.</p>`},
+ {k:'deep', id:'edge-d3', h:'Deep dive: validate early, and pick the right edge location', b:`<ul>
+<li><b>Request validation</b> in API Gateway REST: a <i>model</i> (JSON Schema) + a <i>validator</i> (body, parameters or both). Bad requests get a 400 before Lambda or Bedrock runs, so they cost almost nothing.</li>
+<li><b>Wavelength</b>: compute inside 5G carrier networks (single-digit ms to mobile devices).</li>
+<li><b>Local Zones</b>: compute close to a metro area for low latency to users there.</li>
+<li><b>Outposts</b>: AWS hardware in your own data centre (data residency, on-prem systems).</li>
+<li><b>CloudFront Functions / Lambda@Edge</b>: tweak requests and responses at edge locations (headers, redirects, auth checks), not for calling models.</li>
+<li><b>Amplify UI + Figma</b>: generated components are re-created on resync, so put your changes in overrides or wrapper components, not in the generated files.</li></ul>`},
+];
+DEEP.edgeQ = [
+ {k:'quiz', id:'edge-q1', h:'Practice: poor cache hit ratio for generated FAQs', b: QZ('Bedrock-generated FAQ answers depend only on the lang and product query strings. Marketing links add utm_* parameters, and the CloudFront cache hit ratio is very low. What fixes it?',
+  ['A cache policy whose cache key includes only the lang and product query strings', 'Forward all query strings in the cache key', 'Turn off caching for this path', 'Call Bedrock from Lambda@Edge'], 0,
+  ['✔ Tracking values no longer split the cache.', 'That is the cause of the problem.', 'Every request calls the model.', 'More cost, and no caching benefit.'])},
+ {k:'quiz', id:'edge-q2', h:'Practice: show tokens as they arrive over the existing REST API', b: QZ('A chat UI calls an existing API Gateway REST endpoint that waits for the full Bedrock answer. Users want to see text as it is generated, keeping the same endpoint, auth and throttling. What do you change?',
+  ['Enable response streaming on the REST API and have Lambda read ConverseStream and write each chunk', 'Have the UI poll DynamoDB every second for new text', 'Send each answer by SNS', 'Raise the integration timeout and keep returning the full answer'], 0,
+  ['✔ Same endpoint, partial text flows to the user.', 'Extra moving parts and latency.', 'Not for interactive UIs.', 'The user still waits for the whole answer.'])},
+];
+
 TOPICS.forEach(T => {
   T.items.forEach((x, j) => { x.id = x.id || `${T.id}-${j}`; });
   const P = PICK[T.id]; if (!P) return;
@@ -435,6 +1167,16 @@ TOPICS.forEach(T => {
 });
 
 TOPICS.forEach(T => { const L = LABS[T.id]; if (L) T.items.splice(L.after + 1, 0, {k: 'lab', id: L.id, h: L.h, b: L.b}); });
+/* merge deep content: diagrams first, deep dives before "How to pick", practice questions before the self-check */
+TOPICS.forEach(T => {
+  const D = DEEP[T.id] || [], Q = DEEP[T.id + 'Q'] || [];
+  T.items.unshift(...D.filter(x => x.k === 'diagram'));
+  const idx = k => { const i = T.items.findIndex(x => x.k === k); return i; };
+  let at = idx('pick'); if (at < 0) at = idx('check'); if (at < 0) at = T.items.length;
+  T.items.splice(at, 0, ...D.filter(x => x.k !== 'diagram'));
+  at = idx('check'); if (at < 0) at = T.items.length;
+  T.items.splice(at, 0, ...Q);
+});
 
 /* =============================================================================================
    RENDER
@@ -444,7 +1186,7 @@ let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e)
 const save = () => localStorage.setItem(KEY, JSON.stringify(ST));
 const get = k => ST[k] || {};
 const setv = (k, p) => { ST[k] = {...ST[k], ...p}; const s = ST[k]; if (!s.d && !s.b && !s.s) delete ST[k]; save(); };
-const KLBL = {lab:'Hands-on lab', pick:'How to pick', concept:'Concept', remember:'Remember', rule:'Rule', trap:'Trap', check:'Self-check'};
+const KLBL = {diagram:'Diagram', deep:'Deep dive', quiz:'Practice', lab:'Hands-on lab', pick:'How to pick', concept:'Concept', remember:'Remember', rule:'Rule', trap:'Trap', check:'Self-check'};
 const words = h => (h.replace(/<[^>]+>/g, ' ').match(/\S+/g) || []).length;
 
 const main = document.getElementById('main'), toc = document.getElementById('toc');
@@ -455,6 +1197,7 @@ H += `<div class="card0"><h2>🪜 5-step method for every question</h2><ol class
 H += `<div class="card0"><h2>🔎 Constraint-word decoder</h2><table class="dec"><tr><th>The question says…</th><th>So the answer is usually…</th></tr>` + DECODE.map(d => `<tr><td>${d[0]}</td><td>${d[1]}</td></tr>`).join('') + `</table><p class="legend">Each topic below also has a 🎯 <b>How to pick</b> card with clue words, signs an option is wrong, and a worked example. Use the "🎯 How to pick" filter to see only those.</p></div>`;
 H += `<div class="card0"><h2>🧠 How to pick the right answer: patterns from my mistakes</h2><ol class="pat">` +
   PATTERNS.map(p => `<li><b>${p[0]}</b> ${p[1]}</li>`).join('') + `</ol></div>`;
+H += `<div class="card0"><h2>🗺 Big picture: one GenAI app, eleven weak spots</h2>${OVERVIEW}</div>`;
 TOPICS.forEach((T, i) => {
   toc.insertAdjacentHTML('beforeend', `<a href="#${T.id}" id="tc-${T.id}">${i + 1}. ${T.t.split(':')[0]}</a>`);
   H += `<section class="topic" id="${T.id}" data-dom="${T.d.join(',')}"><div class="th"><span class="n">${i + 1}</span><h2>${T.t}</h2>` +
@@ -464,7 +1207,7 @@ TOPICS.forEach((T, i) => {
       const key = it.id;
       return `<div class="item" data-key="${key}" data-kind="${it.k}" data-w="${words(it.b + (it.a || '')) + (it.k === 'check' ? 25 : 0)}">
 <div class="ih"><span class="kind k-${it.k}">${KLBL[it.k]}</span><h3>${it.h}</h3><span class="ctl"><input type="checkbox" class="done" title="Understood / done"><button class="bm" title="Bookmark">🔖</button><span class="stars" title="Revisit priority">${[1, 2, 3].map(n => `<b data-n="${n}">★</b>`).join('')}</span></span></div>
-<div class="bd">${it.b}</div>${it.k === 'check' ? `<button class="reveal">Show answer</button><div class="ans">✔ ${it.a}</div>` : it.k === 'pick' ? `<button class="reveal">Show answer</button>` : ''}</div>`;
+<div class="bd">${it.b}</div>${it.k === 'check' ? `<button class="reveal">Show answer</button><div class="ans">✔ ${it.a}</div>` : (it.k === 'pick' || it.k === 'quiz') ? `<button class="reveal">Show answer</button>` : ''}</div>`;
     }).join('') + `</div></section>`;
 });
 main.innerHTML = H;
